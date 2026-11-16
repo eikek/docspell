@@ -11,6 +11,7 @@ module Messages.Comp.ScanMailboxManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -92,4 +93,19 @@ ja tb =
     , taskUpdated = "タスクを更新しました。"
     , taskStarted = "タスクを開始しました。"
     , taskDeleted = "タスクを削除しました。"
+    }
+
+
+pt : TimeZone -> Texts
+pt tb =
+    { basics = Messages.Basics.pt
+    , form = Messages.Comp.ScanMailboxForm.pt tb
+    , table = Messages.Comp.ScanMailboxTable.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , newTask = "Nova tarefa"
+    , createNewTask = "Criar uma nova tarefa de verificação de caixa de e-mail"
+    , taskCreated = "Tarefa criada."
+    , taskUpdated = "Tarefa atualizada."
+    , taskStarted = "Tarefa iniciada."
+    , taskDeleted = "Tarefa excluída."
     }

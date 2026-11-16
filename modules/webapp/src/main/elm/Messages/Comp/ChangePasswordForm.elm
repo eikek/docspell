@@ -11,6 +11,7 @@ module Messages.Comp.ChangePasswordForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -94,4 +95,20 @@ ja =
     , passwordMismatch = "パスワードが一致しません。"
     , fillRequiredFields = "必須項目を入力してください。"
     , passwordChangeSuccessful = "パスワードを変更しました。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , currentPassword = "Senha atual"
+    , newPassword = "Nova senha"
+    , repeatPassword = "Nova senha (repetir)"
+    , currentPasswordPlaceholder = "Senha"
+    , newPasswordPlaceholder = "Senha"
+    , repeatPasswordPlaceholder = "Senha"
+    , passwordMismatch = "As senhas não coincidem."
+    , fillRequiredFields = "Por favor, preencha os campos obrigatórios."
+    , passwordChangeSuccessful = "A senha foi alterada."
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxUploadView exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Messages.Comp.UploadForm
 
@@ -42,4 +42,11 @@ ja : Texts
 ja =
     { uploadForm = Messages.Comp.UploadForm.ja
     , moreOptions = "その他のオプション…"
+    }
+
+
+pt : Texts
+pt =
+    { uploadForm = Messages.Comp.UploadForm.pt
+    , moreOptions = "Mais opções…"
     }

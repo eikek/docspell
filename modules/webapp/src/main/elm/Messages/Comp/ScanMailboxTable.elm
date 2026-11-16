@@ -11,6 +11,7 @@ module Messages.Comp.ScanMailboxTable exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -62,4 +63,14 @@ ja =
     , connection = "接続"
     , folders = "フォルダ"
     , receivedSince = "受信日:"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , summary = "Resumo"
+    , connection = "Conexão"
+    , folders = "Pastas"
+    , receivedSince = "Recebidos desde"
     }

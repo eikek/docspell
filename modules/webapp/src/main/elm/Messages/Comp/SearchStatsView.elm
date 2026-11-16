@@ -11,6 +11,7 @@ module Messages.Comp.SearchStatsView exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 
@@ -65,4 +66,15 @@ ja =
     , avg = "平均"
     , min = "最小"
     , max = "最大"
+    }
+
+
+pt : Texts
+pt =
+    { items = "Itens"
+    , count = "Contagem"
+    , sum = "Soma"
+    , avg = "Média"
+    , min = "Mín"
+    , max = "Máx"
     }

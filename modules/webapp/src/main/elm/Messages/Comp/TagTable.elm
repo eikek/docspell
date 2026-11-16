@@ -11,6 +11,7 @@ module Messages.Comp.TagTable exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -47,4 +48,11 @@ ja : Texts
 ja =
     { basics = Messages.Basics.ja
     , category = "カテゴリ"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , category = "Categoria"
     }

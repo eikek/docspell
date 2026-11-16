@@ -11,6 +11,7 @@ module Messages.Comp.ItemDetail.SingleAttachment exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -119,4 +120,25 @@ ja tz =
     , exitSelectMode = "選択モードを終了"
     , deleteAttachments = "添付ファイルを削除"
     , showQrCode = "URLをQRコードで表示"
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { attachmentMeta = Messages.Comp.AttachmentMeta.pt tz
+    , confirmModal = Messages.Comp.ItemDetail.ConfirmModal.pt
+    , noName = "Sem nome"
+    , openFileInNewTab = "Abrir arquivo em nova aba"
+    , downloadFile = "Baixar arquivo"
+    , renameFile = "Renomear arquivo"
+    , downloadOriginalArchiveFile = "Baixar arquivo compactado original"
+    , originalFile = "Arquivo original"
+    , renderPdfByBrowser = "Renderizar PDF no navegador"
+    , viewExtractedData = "Ver dados extraídos"
+    , reprocessFile = "Reprocessar este arquivo"
+    , deleteThisFile = "Excluir este arquivo"
+    , selectModeTitle = "Modo de seleção"
+    , exitSelectMode = "Sair do modo de seleção"
+    , deleteAttachments = "Excluir anexos"
+    , showQrCode = "Exibir URL como código QR"
     }

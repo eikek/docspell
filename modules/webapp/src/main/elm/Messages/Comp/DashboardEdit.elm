@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.DashboardEdit exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Messages.Basics
 import Messages.Comp.BoxEdit
@@ -85,4 +85,19 @@ ja =
     , newBox = "新規ボックス"
     , defaultDashboard = "デフォルトのダッシュボード"
     , gap = "間隔"
+    }
+
+
+pt : Texts
+pt =
+    { boxView = Messages.Comp.BoxEdit.pt
+    , boxContent = Messages.Data.BoxContent.pt
+    , basics = Messages.Basics.pt
+    , accountScope = Messages.Data.AccountScope.pt
+    , namePlaceholder = "Nome do dashboard"
+    , columns = "Colunas"
+    , dashboardBoxes = "Blocos do dashboard"
+    , newBox = "Novo bloco"
+    , defaultDashboard = "Dashboard padrão"
+    , gap = "Espaçamento"
     }

@@ -11,6 +11,7 @@ module Messages.Comp.ItemDetail.MultiEditMenu exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.Direction exposing (Direction)
@@ -106,4 +107,22 @@ ja =
     , changeTagMode = "タグ編集モードの変更"
     , dueDateTab = "期限"
     , direction = Messages.Data.Direction.ja
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , customFieldMultiInput = Messages.Comp.CustomFieldMultiInput.pt
+    , tagDropdown = Messages.Comp.TagDropdown.pt
+    , tagModeAddInfo = "As etiquetas escolhidas aqui são *adicionadas* a todos os itens selecionados."
+    , tagModeRemoveInfo = "As etiquetas escolhidas aqui são *removidas* de todos os itens selecionados."
+    , tagModeReplaceInfo = "As etiquetas escolhidas aqui *substituem* as dos itens selecionados."
+    , chooseDirection = "Escolha uma direção…"
+    , confirmUnconfirm = "Confirmar/Desfazer confirmar metadados"
+    , confirm = "Confirmar"
+    , unconfirm = "Reverter"
+    , changeTagMode = "Alterar modo de edição de etiquetas"
+    , dueDateTab = "Data de vencimento"
+    , direction = Messages.Data.Direction.pt
     }

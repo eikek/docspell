@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.DownloadAll exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Messages.Data.DownloadFileType
 import Util.Size
@@ -138,4 +138,31 @@ ja =
     , downloadCreateText = "サーバー上でダウンロードファイルを生成します。準備ができると、ボタンからzipファイルをダウンロードできます。"
     , downloadCreate = "ダウンロードを作成"
     , downloadNow = "今すぐダウンロード"
+    }
+
+
+pt : Texts
+pt =
+    { downloadFileType = Messages.Data.DownloadFileType.pt
+    , downloadFileTypeLabel = "Quais arquivos"
+    , noResults = "Nenhum resultado para baixar."
+    , summary = \files -> \size -> "O download consiste em " ++ String.fromInt files ++ " arquivos (" ++ size ++ ")."
+    , close = "Fechar"
+    , downloadPreparing = "O download está sendo preparado…"
+    , downloadTooLarge = "O download é grande demais."
+    , downloadConfigText =
+        \maxNum ->
+            \maxSize ->
+                \curSize ->
+                    "O número máximo de arquivos permitido é "
+                        ++ String.fromInt maxNum
+                        ++ " e o tamanho máximo é "
+                        ++ byteStr maxSize
+                        ++ " (o tamanho atual seria "
+                        ++ byteStr curSize
+                        ++ "). "
+    , downloadReady = "O donwload está pronto!"
+    , downloadCreateText = "Você pode criar o download no servidor. Assim que estiver pronto, o botão baixará o arquivo zip."
+    , downloadCreate = "Criar download"
+    , downloadNow = "Baixar agora!"
     }

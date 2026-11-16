@@ -11,6 +11,7 @@ module Messages.Comp.EquipmentTable exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.EquipmentUse exposing (EquipmentUse)
@@ -54,4 +55,12 @@ ja =
     { basics = Messages.Basics.ja
     , use = "使用"
     , equipmentUseLabel = Messages.Data.EquipmentUse.ja
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , use = "Uso"
+    , equipmentUseLabel = Messages.Data.EquipmentUse.pt
     }

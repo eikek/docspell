@@ -11,6 +11,7 @@ module Messages.Comp.EquipmentManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -86,4 +87,18 @@ ja =
     , reallyDeleteEquipment = "この機器を本当に削除しますか？"
     , deleteThisEquipment = "この機器を削除"
     , correctFormErrors = "フォームの誤りを修正してください。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , equipmentTable = Messages.Comp.EquipmentTable.pt
+    , equipmentForm = Messages.Comp.EquipmentForm.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , createNewEquipment = "Criar novo equipamento"
+    , newEquipment = "Novo equipamento"
+    , reallyDeleteEquipment = "Realmente excluir este equipamento?"
+    , deleteThisEquipment = "Excluir este equipamento"
+    , correctFormErrors = "Por favor, corrija os erros no formulário."
     }

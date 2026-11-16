@@ -6,7 +6,7 @@
 
 
 module Messages.Data.ChannelType exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Data.ChannelType exposing (ChannelType)
 
@@ -65,6 +65,22 @@ fr ct =
 
 ja : Texts
 ja ct =
+    case ct of
+        Data.ChannelType.Matrix ->
+            "Matrix"
+
+        Data.ChannelType.Gotify ->
+            "Gotify"
+
+        Data.ChannelType.Mail ->
+            "E-Mail"
+
+        Data.ChannelType.Http ->
+            "JSON"
+
+
+pt : Texts
+pt ct =
     case ct of
         Data.ChannelType.Matrix ->
             "Matrix"

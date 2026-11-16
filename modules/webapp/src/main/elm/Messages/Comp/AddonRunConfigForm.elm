@@ -11,6 +11,7 @@ module Messages.Comp.AddonRunConfigForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -128,4 +129,26 @@ ja tz =
     , argumentsUpdated = "引数を更新しました"
     , configureTitle = "このアドオンを設定する"
     , configureLabel = "設定"
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { basics = Messages.Basics.pt
+    , calEventInput = Messages.Comp.CalEventInput.pt tz
+    , enableDisable = "Ative ou desative esta configuração de execução."
+    , chooseName = "Escolha um nome…"
+    , impersonateUser = "Executar em nome do usuário"
+    , triggerRun = "Disparar execução"
+    , schedule = "Agendamento"
+    , addons = "Addons"
+    , includedAddons = "Addons incluídos"
+    , add = "Adicionar"
+    , readMore = "Ler mais"
+    , readLess = "Ler menos"
+    , arguments = "Argumentos"
+    , update = "Atualizar"
+    , argumentsUpdated = "Argumentos atualizados"
+    , configureTitle = "Configurar este complemento"
+    , configureLabel = "Configurar"
     }

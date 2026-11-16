@@ -6,7 +6,7 @@
 
 
 module Messages.Data.DownloadFileType exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Data.DownloadFileType exposing (DownloadFileType(..))
 
@@ -53,3 +53,13 @@ ja ft =
 
         Originals ->
             "元のファイル"
+
+
+pt : Texts
+pt ft =
+    case ft of
+        Converted ->
+            "Arquivos PDF convertidos"
+
+        Originals ->
+            "Arquivos originais"

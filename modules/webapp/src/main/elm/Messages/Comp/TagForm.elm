@@ -11,6 +11,7 @@ module Messages.Comp.TagForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -52,4 +53,12 @@ ja =
     { basics = Messages.Basics.ja
     , selectDefineCategory = "カテゴリを選択または定義..."
     , category = "カテゴリ"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , selectDefineCategory = "Selecionar ou definir categoria..."
+    , category = "Categoria"
     }

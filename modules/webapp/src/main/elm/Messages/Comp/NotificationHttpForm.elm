@@ -11,6 +11,7 @@ module Messages.Comp.NotificationHttpForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -47,4 +48,11 @@ ja : Texts
 ja =
     { basics = Messages.Basics.ja
     , httpUrl = "HTTP URL"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , httpUrl = "URL HTTP"
     }

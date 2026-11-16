@@ -11,6 +11,7 @@ module Messages.Comp.ClassifierSettingsForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -127,4 +128,29 @@ Use an empty whitelist to disable auto tagging.
     , itemCount = "Item Count"
     , schedule = "スケジュール"
     , itemCountHelp = "The maximum number of items to learn from, order by date newest first. Use 0 to mean all."
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { basics = Messages.Basics.pt
+    , calEventInput = Messages.Comp.CalEventInput.pt tz
+    , autoTaggingText =
+        """
+
+A etiquetação automática funciona aprendendo com documentos existentes. Quanto
+mais documentos você tiver etiquetado corretamente, melhor. O aprendizado é feito
+periodicamente com base em um agendamento. Você pode especificar grupos de
+etiquetas que devem ser usados (whitelist) ou não usados (blacklist) para o
+aprendizado.
+
+Use uma whitelist vazia para desativar a etiquetação automática.
+
+            """
+    , blacklistOrWhitelist = "A lista a seguir é uma blacklist ou whitelist?"
+    , whitelistLabel = "Incluir categorias de etiquetas no aprendizado"
+    , blacklistLabel = "Excluir categorias de etiquetas do aprendizado"
+    , itemCount = "Quantidade de itens"
+    , schedule = "Agendamento"
+    , itemCountHelp = "O número máximo de itens para aprendizagem, ordenados pela data mais recente primeiro. Use 0 para todos."
     }

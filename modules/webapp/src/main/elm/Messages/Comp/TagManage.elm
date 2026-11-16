@@ -11,6 +11,7 @@ module Messages.Comp.TagManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -86,4 +87,18 @@ ja =
     , reallyDeleteTag = "このタグを本当に削除しますか？"
     , deleteThisTag = "このタグを削除"
     , correctFormErrors = "フォームの入力内容を修正してください。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , tagTable = Messages.Comp.TagTable.pt
+    , tagForm = Messages.Comp.TagForm.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , createNewTag = "Criar uma nova etiqueta"
+    , newTag = "Nova etiqueta"
+    , reallyDeleteTag = "Deseja realmente excluir esta etiqueta?"
+    , deleteThisTag = "Excluir esta etiqueta"
+    , correctFormErrors = "Por favor, corrija os erros no formulário."
     }

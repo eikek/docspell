@@ -11,6 +11,7 @@ module Messages.Comp.OrgTable exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.OrgUse exposing (OrgUse)
@@ -64,4 +65,14 @@ ja =
     , contact = "連絡先"
     , use = "使用状況"
     , orgUseLabel = Messages.Data.OrgUse.ja
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , address = "Endereço"
+    , contact = "Contato"
+    , use = "Uso"
+    , orgUseLabel = Messages.Data.OrgUse.pt
     }

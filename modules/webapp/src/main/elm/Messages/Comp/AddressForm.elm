@@ -11,6 +11,7 @@ module Messages.Comp.AddressForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 
@@ -60,4 +61,14 @@ ja =
     , zipCode = "郵便番号"
     , city = "市区町村"
     , country = "国"
+    }
+
+
+pt : Texts
+pt =
+    { selectCountry = "Selecionar país"
+    , street = "Rua"
+    , zipCode = "CEP"
+    , city = "Cidade"
+    , country = "País"
     }

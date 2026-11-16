@@ -11,6 +11,7 @@ module Messages.Comp.BookmarkQueryForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -72,4 +73,16 @@ ja =
     , collectiveLocation = "共通範囲"
     , collectiveLocationText = "ブックマークした検索はすべてのユーザーが利用および編集できます"
     , nameExistsWarning = "この名前のブックマークは既に存在します。別の名前を選択してください。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , queryLabel = "Consulta"
+    , userLocation = "Escopo do usuário"
+    , userLocationText = "A consulta favoritada é apenas para você"
+    , collectiveLocation = "Escopo do coletivo"
+    , collectiveLocationText = "A consulta favoritada pode ser usada e editada por todos os usuários"
+    , nameExistsWarning = "Já existe um favorito com este nome! Escolha outro nome."
     }

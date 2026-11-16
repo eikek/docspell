@@ -11,9 +11,11 @@ module Messages.Comp.ItemDetail.Notes exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
+import Messages.Comp.MarkdownInput
 
 
 type alias Texts =
@@ -21,6 +23,7 @@ type alias Texts =
     , notes : String
     , preview : String
     , supportsMarkdown : String
+    , markdownInput : Messages.Comp.MarkdownInput.Texts
     }
 
 
@@ -30,6 +33,7 @@ gb =
     , notes = "Notes"
     , preview = "Preview"
     , supportsMarkdown = "Supports Markdown"
+    , markdownInput = Messages.Comp.MarkdownInput.gb
     }
 
 
@@ -39,6 +43,7 @@ de =
     , notes = "Notizen"
     , preview = "Vorschau"
     , supportsMarkdown = "Unterstützt Markdown"
+    , markdownInput = Messages.Comp.MarkdownInput.de
     }
 
 
@@ -48,6 +53,17 @@ fr =
     , notes = "Notes"
     , preview = "Aperçu"
     , supportsMarkdown = "Markdown supporté"
+    , markdownInput = Messages.Comp.MarkdownInput.fr
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , notes = "Notas"
+    , preview = "Pré-visualização"
+    , supportsMarkdown = "Suporta Markdown"
+    , markdownInput = Messages.Comp.MarkdownInput.pt
     }
 
 
@@ -57,4 +73,5 @@ ja =
     , notes = "メモ"
     , preview = "プレビュー"
     , supportsMarkdown = "Markdown対応"
+    , markdownInput = Messages.Comp.MarkdownInput.ja
     }

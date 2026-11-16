@@ -11,6 +11,7 @@ module Messages.Comp.ShareManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -144,4 +145,29 @@ ja tz =
     , sendViaMail = "E-Mailで送信"
     , notOwnerInfo = "この共有を作成したユーザーのみが、そのプロパティを編集できます。"
     , showOwningSharesOnly = "自分の共有のみを表示"
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { basics = Messages.Basics.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , shareTable = Messages.Comp.ShareTable.pt tz
+    , shareForm = Messages.Comp.ShareForm.pt
+    , shareView = Messages.Comp.ShareView.pt tz
+    , shareMail = Messages.Comp.ShareMail.pt
+    , newShare = "Novo compartilhamento"
+    , copyToClipboard = "Copiar para a área de transferência"
+    , openInNewTab = "Abrir em nova aba/janela"
+    , publicUrl = "URL pública"
+    , reallyDeleteShare = "Deseja realmente excluir este compartilhamento?"
+    , createNewShare = "Criar novo compartilhamento"
+    , deleteThisShare = "Excluir este compartilhamento"
+    , errorGeneratingQR = "Erro ao gerar código QR"
+    , correctFormErrors = "Por favor, corrija os erros no formulário."
+    , noName = "Sem nome"
+    , shareInformation = "Informações do compartilhamento"
+    , sendViaMail = "Enviar por e-mail"
+    , notOwnerInfo = "Apenas o usuário que criou este compartilhamento pode editar suas propriedades."
+    , showOwningSharesOnly = "Mostrar apenas meus compartilhamentos"
     }

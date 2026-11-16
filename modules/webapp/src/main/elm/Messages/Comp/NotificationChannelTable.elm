@@ -49,3 +49,11 @@ ja =
     , eventType = Messages.Data.EventType.ja
     , channelType = "チャネルの種類"
     }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , eventType = Messages.Data.EventType.pt
+    , channelType = "Tipo de canal"
+    }

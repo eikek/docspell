@@ -11,6 +11,7 @@ module Messages.Comp.NotificationMailForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -72,4 +73,16 @@ ja =
     , recipients = "宛先"
     , recipientsInfo = "1つ以上のメールアドレスを入力してください。各アドレスの入力後は「Return」キーを押して確定します。"
     , recipientsRequired = "少なくとも1つの宛先が必要です。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , selectConnection = "Selecionar conexão..."
+    , sendVia = "Enviar via"
+    , sendViaInfo = "A conexão SMTP a ser usada ao enviar e-mails de notificação."
+    , recipients = "Destinatário(s)"
+    , recipientsInfo = "Um ou mais endereços de e-mail, confirme cada um pressionando 'Enter'."
+    , recipientsRequired = "É necessário pelo menos um destinatário."
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.ItemDetail.RunAddonForm exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Messages.Basics
 
@@ -56,4 +56,13 @@ ja =
     , runAddon = "アドオンを実行"
     , addonRunConfig = "アドオン実行設定"
     , runAddonTitle = "このアイテムに選択したアドオンを実行します。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , runAddon = "Executar um addon"
+    , addonRunConfig = "Configuração de execução do addon"
+    , runAddonTitle = "Executar o addon selecionado neste item."
     }

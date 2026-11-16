@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxStatsView exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Http
 import Messages.Basics
@@ -55,4 +55,13 @@ ja =
     , errorOccurred = "データの取得中にエラーが発生しました。"
     , statsView = Messages.Comp.SearchStatsView.ja
     , basics = Messages.Basics.ja
+    }
+
+
+pt : Texts
+pt =
+    { httpError = Messages.Comp.HttpError.pt
+    , errorOccurred = "Erro ao recuperar dados."
+    , statsView = Messages.Comp.SearchStatsView.pt
+    , basics = Messages.Basics.pt
     }

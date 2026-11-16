@@ -11,6 +11,7 @@ module Messages.Comp.NotificationGotifyForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -62,4 +63,14 @@ ja =
     , appKey = "App Key"
     , priority = "優先度"
     , priorityInfo = "通知の挙動を制御するメッセージの重要度を示す数値です。数値が高いほど重要度が高くなります。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , gotifyUrl = "URL do Gotify"
+    , appKey = "Chave do App"
+    , priority = "Prioridade"
+    , priorityInfo = "Um número que indica a importância de uma mensagem e controla o comportamento das notificações. Quanto maior, mais importante."
     }

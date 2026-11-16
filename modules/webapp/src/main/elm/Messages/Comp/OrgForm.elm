@@ -11,6 +11,7 @@ module Messages.Comp.OrgForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.ContactType exposing (ContactType)
@@ -97,4 +98,20 @@ ja =
     , contacts = "連絡先"
     , contactTypeLabel = Messages.Data.ContactType.ja
     , notes = "備考"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , addressForm = Messages.Comp.AddressForm.pt
+    , orgUseLabel = Messages.Data.OrgUse.pt
+    , shortName = "Nome abreviado"
+    , use = "Uso"
+    , useAsCorrespondent = "Usar como correspondente"
+    , dontUseForSuggestions = "Não usar para sugestões."
+    , address = "Endereço"
+    , contacts = "Contatos"
+    , contactTypeLabel = Messages.Data.ContactType.pt
+    , notes = "Notas"
     }
