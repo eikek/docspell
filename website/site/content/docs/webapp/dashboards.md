@@ -11,7 +11,7 @@ The main page shows a dashboard displaying some aspects of your
 documents. The following is the default dashboard that is bundled in
 the application:
 
-{{ figure2(light="dashboards-01.png", dark="dashboards-01_dark.png") }}
+{{ <figure2 light="dashboards-01.png" dark="dashboards-01_dark.png" /> }}
 
 The dashboard can be customized. You can create multiple dashboards
 and switch between them. One dashboard is always the "default" which
@@ -60,7 +60,7 @@ removing boxes and the dashboard properties.
 
 After clicking _Edit Dashboard_ the dashboard changes into a form:
 
-{{ figure2(light="dashboards-02.png", dark="dashboards-02_dark.png") }}
+{{ <figure2 light="dashboards-02.png" dark="dashboards-02_dark.png" /> }}
 
 Note the message on the top: it indicates that this dashboard is the
 bundled one that is used only if there are no custom ones available.
@@ -75,19 +75,19 @@ reorder the boxes using the arrow buttons or drag and drop. When
 satisfied, click _Submit_. In the example, the last two boxes are
 removed and box decorations are enabled for the field overview box.
 
-{{ figure2(light="dashboards-03.png", dark="dashboards-03_dark.png") }}
+{{ <figure2 light="dashboards-03.png" dark="dashboards-03_dark.png" /> }}
 
 When you now edit this dashboard again, the message is gone and you
 can change the dashboard and also delete it. You can also create a new
 dashboard or copy the current one.
 
-{{ figure2(light="dashboards-04.png", dark="dashboards-04_dark.png") }}
+{{ <figure2 light="dashboards-04.png" dark="dashboards-04_dark.png" /> }}
 
 In this example, the dashboard was copied, then the message was
 changed and it was set to the default dashboard. This is how it looks
 now:
 
-{{ figure2(light="dashboards-05.png", dark="dashboards-05_dark.png") }}
+{{ <figure2 light="dashboards-05.png" dark="dashboards-05_dark.png" /> }}
 
 When there is more than one dashboard, the side menu shows all of
 them. The little house icon indicates whether this is the default

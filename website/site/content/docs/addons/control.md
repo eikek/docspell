@@ -71,10 +71,10 @@ so:
 Both build strategies will cache the resulting artifact, so subsequent
 builds will be (almost) no-ops.
 
-{% infobubble(title="Note") %}
+{% <infobubble title="Note"> %}
 *Building* addons requires to be connected to the internet! Running
 them may not require a network connection.
-{% end %}
+{% </infobubble> %}
 
 If the addon is packaged as a binary, then usually the `trivial`
 runner (possibly in combination with `systemd-nspawn`) can be used.
@@ -160,10 +160,10 @@ they should be build and what dependencies are required to run them.
 The resulting executable can be executed via `systemd-nspawn` in a
 restricted environment or directly on the machine.
 
-{% infobubble(title="Requires") %}
+{% <infobubble title="Requires"> %}
 You need to install [nix](https://nixos.org) and enable
 [flakes](https://nixos.wiki/wiki/Flakes) to use this runner.
-{% end %}
+{% </infobubble> %}
 
 ### docker
 
@@ -171,9 +171,9 @@ Addons can provide a Dockerfile or an image. If no image is given,
 `docker build` will be run to build an image from the `Dockerfile`.
 Then `docker run` is used to run the addon.
 
-{% infobubble(title="Requires") %}
+{% <infobubble title="Requires"> %}
 You need to install `docker` to use this runner.
-{% end %}
+{% </infobubble> %}
 
 ### trivial
 
@@ -182,10 +182,10 @@ Addons can simply declare a file to execute. Docspell can use
 run directly on the machine. This variant is only useful for very
 simple addons, that don't require any special dependencies.
 
-{% infobubble(title="Requires") %}
+{% <infobubble title="Requires"> %}
 You need to check each addon for its requirements and prepare the
 machine accordingly.
-{% end %}
+{% </infobubble> %}
 
 ### Choosing runners
 
@@ -214,10 +214,10 @@ The downside is that `systemd-nspawn` needs to be run as root (as far
 as I know). Therfore, configure `sudo` to allow the user that is
 running joex to execute `systemd-nspawn` non-interactively.
 
-{% infobubble(title="Requires") %}
+{% <infobubble title="Requires"> %}
 Install `systemd-nspawn` and enable the user running joex to use it
 password-less via sudo.
-{% end %}
+{% </infobubble> %}
 
 # Within Docker
 

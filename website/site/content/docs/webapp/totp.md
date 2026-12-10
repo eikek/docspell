@@ -23,7 +23,7 @@ popular way is using your phone.
 In user settings, go to _Two Factor Authentication_ and click on
 _Activate two-factor authentication_. This then shows you a QR code:
 
-{{ figure2(light="totp-01.png", dark="totp-01_dark.png") }}
+{{ <figure2 light="totp-01.png" dark="totp-01_dark.png" /> }}
 
 Open the app (or whatever you use) and scan the QR code. A new account
 is created and a 6-digit code will be shown to you. Enter this code in
@@ -37,7 +37,7 @@ in this case.
 
 Once you typed in the code, the 2FA is enabled.
 
-{{ figure2(light="totp-02.png", dark="totp-02_dark.png") }}
+{{ <figure2 light="totp-02.png" dark="totp-02_dark.png" /> }}
 
 When you now login, a second login form will be shown where you must
 now enter a one time password from the device.
@@ -51,7 +51,7 @@ from the database.
 It shows a form that allows you to disable 2FA again, but requires you
 to enter a one time password.
 
-{{ figure2(light="totp-03.png", dark="totp-03_dark.png") }}
+{{ <figure2 light="totp-03.png" dark="totp-03_dark.png" /> }}
 
 If you have successfully disabled 2FA, you'll see the first screen
 where you can activate 2FA. You can remove the account from your

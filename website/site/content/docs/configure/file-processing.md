@@ -24,7 +24,7 @@ limitations to control memory usage. The sections are:
 - `docspell.joex.convert`
 
 Options to external commands can use variables that are replaced by
-values at runtime. Variables are enclosed in double braces `{{…}}`.
+values at runtime. Variables are enclosed in double braces {% raw %}`{{…}}`{% endraw %}.
 Please see the default configuration for what variables exist per
 command.
 

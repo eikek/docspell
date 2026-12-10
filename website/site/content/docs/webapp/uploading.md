@@ -48,7 +48,7 @@ username is not visible.
 
 Example screenshot:
 
-{{ figure2(light="uploading-01.png", dark="uploading-01_dark.png") }}
+{{ <figure2 light="uploading-01.png" dark="uploading-01_dark.png" /> }}
 
 This example shows a source with name "test". Besides a description
 and a name that is only used for displaying purposes, a priority and a
@@ -65,7 +65,7 @@ The source endpoint defines two urls:
 - `/app/upload/<id>`
 - `/api/v1/open/upload/item/<id>`
 
-{{ figure2(light="uploading-02.png", dark="uploading-02_dark.png") }}
+{{ <figure2 light="uploading-02.png" dark="uploading-02_dark.png" /> }}
 
 The first points to a web page where everyone could upload files into
 your account. You could give this url to people for sending files

@@ -29,7 +29,7 @@ This is the simplest way, but also the least flexible. You can just
 login and go to the upload page to submit files.
 
 
-{{ figure2(light="web-upload.png", dark="web-upload_dark.png") }}
+{{ <figure2 light="web-upload.png" dark="web-upload_dark.png" /> }}
 
 This requires to login at the webapp. Since this is complicated from
 other applications, you can create custom hard-to-guess endpoints to
@@ -57,7 +57,7 @@ your scanner is connected to your computer. This can create nice pdf
 files from scanners with ADF, applying corrections and sending them to
 docspell.
 
-{{ buttonright(href="/docs/tools/cli#watch-a-directory", text="More") }}
+{{ <buttonright href="/docs/tools/cli#watch-a-directory" text="More" /> }}
 
 
 ## Android
@@ -92,7 +92,7 @@ receipts.
 
 </div>
 
-{{ buttonright(href="/docs/tools/android", text="More") }}
+{{ <buttonright href="/docs/tools/android" text="More" /> }}
 
 
 ## Poll E-Mails
@@ -102,9 +102,9 @@ create a dedicated folder in your e-mail client and move mails in
 there that you want to push to Docspell. You can then define a
 recurring job, that looks into this folders and imports the mails.
 
-{{ figure2(light="scanmailbox.png", dark="scanmailbox_dark.png") }}
+{{ <figure2 light="scanmailbox.png" dark="scanmailbox_dark.png" /> }}
 
-{{ buttonright(href="/docs/webapp/scanmailbox", text="More") }}
+{{ <buttonright href="/docs/webapp/scanmailbox" text="More" /> }}
 
 
 ## E-Mail Server
@@ -121,7 +121,7 @@ part in Docspell to upload the files to the correct account.
 There is a docker container prepared to get started. Click below to
 read more.
 
-{{ buttonright(href="/docs/tools/smtpgateway", text="More") }}
+{{ <buttonright href="/docs/tools/smtpgateway" text="More" /> }}
 
 
 ## Command-Line
@@ -135,4 +135,4 @@ supports many more options, see the link below for details.
 </figure>
 
 
-{{ buttonright(href="/docs/tools/cli", text="More") }}
+{{ <buttonright href="/docs/tools/cli" text="More" /> }}

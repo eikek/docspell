@@ -144,7 +144,7 @@ this is not necessary (but doesn't hurt either). This could look like
 this:
 
 ```
-./docspell-joex-{{version()}}/bin/docspell-joex -J-Xmx1596M -J-XX:+UseG1GC -- /path/to/joex.conf
+./docspell-joex-{{ <version /> }}/bin/docspell-joex -J-Xmx1596M -J-XX:+UseG1GC -- /path/to/joex.conf
 ```
 
 Using these options you can define how much memory the JVM process is

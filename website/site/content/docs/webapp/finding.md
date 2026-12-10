@@ -44,7 +44,7 @@ unmodified.
 
 # Search Menu
 
-{{ imgright2(light="search-menu.png", dark="search-menu_dark.png") }}
+{{ <imgright2 light="search-menu.png" dark="search-menu_dark.png" /> }}
 
 The search menu can be opened by clicking the left icon in the top
 bar. It shows some options to constrain the item list:

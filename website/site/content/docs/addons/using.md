@@ -43,7 +43,7 @@ can be tagged with *docspell-addon*.
 With an URL like above, you can go to *Manage Data -> Addons -> New*
 and insert the url:
 
-{{ figure2(light="addon-install-01.png", dark="addon-install-01_dark.png") }}
+{{ <figure2 light="addon-install-01.png" dark="addon-install-01_dark.png" /> }}
 
 It might take a while for Docspell to download, extract and verify the
 addon. The addon will be downloaded into the database. Once installed,
@@ -51,7 +51,7 @@ the given URL is not used anymore, unless a manual update is issued.
 
 After this finishes, you cannot change the URL anymore:
 
-{{ figure2(light="addon-install-02.png", dark="addon-install-02_dark.png") }}
+{{ <figure2 light="addon-install-02.png" dark="addon-install-02_dark.png" /> }}
 
 When using URLs pointing to "moving targets", you could click the
 *Update Addon* button to re-download the contents at the url. This
@@ -96,12 +96,12 @@ how to rotate. In this example, it should be rotated by 90°
 counter-clockwise. You need to click *Update* to set it into the addon
 and then *Submit* to save everything.
 
-{{ figure2(light="addon-install-03.png", dark="addon-install-03_dark.png") }}
+{{ <figure2 light="addon-install-03.png" dark="addon-install-03_dark.png" /> }}
 
 
 With this run configuration in place, you can try it out on some item:
 
-{{ figure2(light="addon-install-04.png", dark="addon-install-04_dark.png") }}
+{{ <figure2 light="addon-install-04.png" dark="addon-install-04_dark.png" /> }}
 
 This example configured the *rotate-pdf-addon* to rotate left by 90°.
 Create a simlar run configuration to rotate to the right.

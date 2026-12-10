@@ -56,6 +56,7 @@ command (add, remove options etc) in the config file. As an example,
 here is the `wkhtmltopdf` command that is used to convert html files
 to pdf:
 
+{% raw %}
 ``` conf
 docspell.joex.convert {
   wkhtmlpdf {
@@ -77,8 +78,9 @@ docspell.joex.convert {
   }
 }
 ```
+{% endraw %}
 
-Strings in `{{…}}` are replaced by docspell with the appropriate
+Strings in {% raw %}`{{…}}`{% endraw %} are replaced by docspell with the appropriate
 values at runtime. However, based on your use case you can just set
 constant values or add other options. This might be necessary when
 there are different version installed where changes in the command
@@ -268,6 +270,7 @@ single pages into image files and
 the images for ocr. Unpaper is optional, if it is not found, it is
 skipped, which may be a compromise on slow machines.
 
+{% raw %}
 ```conf
 docspell.joex {
   extraction {
@@ -312,6 +315,7 @@ docspell.joex {
   }
 }
 ```
+{% endraw %}
 
 # Generating Previews
 
@@ -332,14 +336,14 @@ docspell.joex {
 }
 ```
 
-{% warningbubble(title="Please note") %}
+{% <warningbubble title="Please note"> %}
 
 When this is changed, you must re-generate all preview images. Check
 the api for this, there is an endpoint to regenerate all preview
 images for a collective. The [cli tool](../../tools/cli/) can be
 used for this.
 
-{% end %}
+{% </warningbubble> %}
 
 
 # Text Analysis

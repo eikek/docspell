@@ -38,13 +38,13 @@ also some other files for internal use.
 
 ### Configuring
 
-{% warningbubble(title="Note") %}
+{% <warningbubble title="Note"> %}
 
 Each node must have the same config for its file backend! When using
 the filesystem, make sure all processes can access the directory with
 read and write permissions.
 
-{% end %}
+{% </warningbubble> %}
 
 The file storage backend can be configured inside the `files` section
 (see the [default configs](@/docs/configure/defaults.md)):

@@ -21,7 +21,7 @@ the multi selection tool as described
 
 Then select some items (at least 2) and click the merge tool button.
 
-{{ figure2(light="merge-01.png", dark="merge-01_dark.png") }}
+{{ <figure2 light="merge-01.png" dark="merge-01_dark.png" /> }}
 
 
 ### Edit order of items
@@ -29,7 +29,7 @@ Then select some items (at least 2) and click the merge tool button.
 This opens the merge view, where you can change the order of the
 selected items.
 
-{{ figure2(light="merge-02.png", dark="merge-02_dark.png") }}
+{{ <figure2 light="merge-02.png" dark="merge-02_dark.png" /> }}
 
 The order of this list can matter when merging (see below). You can
 move items via drag and drop or the buttons on the right.
@@ -40,7 +40,7 @@ move items via drag and drop or the buttons on the right.
 Once you clicke the *Merge* button, the items are merged and you will
 be taken to the search view.
 
-{{ figure2(light="merge-04.png", dark="merge-04_dark.png") }}
+{{ <figure2 light="merge-04.png" dark="merge-04_dark.png" /> }}
 
 As you can see, tags are all combined. Custom fields of same name are
 also merged, where possible. For text fields, the values are

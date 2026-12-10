@@ -12,7 +12,7 @@ The item card can be customized a bit in the user settings. In the
 user menu (the user icon, top right), choose _User Profile_ and then
 _UI Settings_. Among other things, there is a _Item Cards_ section:
 
-{{ figure2(light="itemcard-customize-01.png", dark="itemcard-customize-01_dark.png") }}
+{{ <figure2 light="itemcard-customize-01.png" dark="itemcard-customize-01_dark.png" /> }}
 
 ### Max Note Length
 
@@ -35,13 +35,13 @@ card.
 
 <div class="grid grid-cols-3 gap-4">
     <div class="">
-      {{ imgnormal(file="itemcard-customize-04.png", width="300")}}
+      {{ <imgnormal file="itemcard-customize-04.png" width="300" /> }}
     </div>
     <div class="">
-      {{ imgnormal(file="itemcard-customize-03.png", width="300")}}
+      {{ <imgnormal file="itemcard-customize-03.png" width="300" /> }}
     </div>
     <div class="">
-      {{ imgnormal(file="itemcard-customize-02.png", width="300")}}
+      {{ <imgnormal file="itemcard-customize-02.png" width="300" /> }}
     </div>
 </div>
 
@@ -49,32 +49,32 @@ card.
 ### Card Title/Subtitle Pattern
 
 Allows to define a pattern to customize the appearance of title and
-subtitle of each card. Variables expressions are enclosed in `{{` and
+subtitle of each card. Variables expressions are enclosed in {% raw %}`{{`{% endraw %} and
 `}}`, other text is used as-is. The following variables are available:
 
-- `{{name}}` the item name
-- `{{source}}` the source the item was created from
-- `{{folder}}` the items folder
-- `{{corrOrg}}` the correspondent organization
-- `{{corrPerson}}` the correspondent person
-- `{{correspondent}}` organization and person separated by a comma
-- `{{concPerson}}` the concerning person
-- `{{concEquip}}` the concerning equipment
-- `{{concerning}}` person and equipment separated by a comma
-- `{{fileCount}}` the number of attachments of this item
-- `{{dateLong}}` the item date as full formatted date (_Tue, December 12nd, 2020_)
-- `{{dateShort}}` the item date as short formatted date (_yyyy/mm/dd_)
-- `{{dueDateLong}}` the item due date as full formatted date (_Tue, December 12nd, 2020_)
-- `{{dueDateShort}}` the item due date as short formatted date (_yyyy/mm/dd_)
-- `{{direction}}` the items direction values as string
+- {% raw %}`{{name}}`{% endraw %} the item name
+- {% raw %}`{{source}}`{% endraw %} the source the item was created from
+- {% raw %}`{{folder}}`{% endraw %} the items folder
+- {% raw %}`{{corrOrg}}`{% endraw %} the correspondent organization
+- {% raw %}`{{corrPerson}}`{% endraw %} the correspondent person
+- {% raw %}`{{correspondent}}`{% endraw %} organization and person separated by a comma
+- {% raw %}`{{concPerson}}`{% endraw %} the concerning person
+- {% raw %}`{{concEquip}}`{% endraw %} the concerning equipment
+- {% raw %}`{{concerning}}`{% endraw %} person and equipment separated by a comma
+- {% raw %}`{{fileCount}}`{% endraw %} the number of attachments of this item
+- {% raw %}`{{dateLong}}`{% endraw %} the item date as full formatted date (_Tue, December 12nd, 2020_)
+- {% raw %}`{{dateShort}}`{% endraw %} the item date as short formatted date (_yyyy/mm/dd_)
+- {% raw %}`{{dueDateLong}}`{% endraw %} the item due date as full formatted date (_Tue, December 12nd, 2020_)
+- {% raw %}`{{dueDateShort}}`{% endraw %} the item due date as short formatted date (_yyyy/mm/dd_)
+- {% raw %}`{{direction}}`{% endraw %} the items direction values as string
 
 You can combine multiple variables with `|` to use the first non-empty
-one, for example `{{corrOrg|corrPerson|-}}` would render the
+one, for example {% raw %}`{{corrOrg|corrPerson|-}}`{% endraw %} would render the
 organization and if that is not present the person. If both are absent
 a dash `-` is rendered. A part (like the `-` here) is rendered as is,
 if it cannot be matched against a known variable.
 
 The default patterns are:
 
-- title: `{{name}}`
-- subtitle: `{{dateLong}}`
+- title: {% raw %}`{{name}}`{% endraw %}
+- subtitle: {% raw %}`{{dateLong}}`{% endraw %}

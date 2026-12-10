@@ -14,7 +14,7 @@ user settings to be used on the search page.
 
 <div class="colums">
 
-{{ figure(file="enable-powersearch.png") }}
+{{ <figure file="enable-powersearch.png" /> }}
 
 </div>
 

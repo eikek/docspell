@@ -31,7 +31,7 @@ Here is the native view to compare with:
 
 ODT:
 
-{{ figure(file="example-odt-native.jpg") }}
+{{ <figure file="example-odt-native.jpg" /> }}
 
 ## `XWPFConverter`
 
@@ -88,7 +88,7 @@ pandoc -f odt -o test.pdf example.odt
 
 Results ODT:
 
-{{ figure(file="example-odt-pandoc-latex.jpg") }}
+{{ <figure file="example-odt-pandoc-latex.jpg" /> }}
 
 
 ```
@@ -97,7 +97,7 @@ pandoc -f odt -o test.pdf example.docx
 
 Results DOCX:
 
-{{ figure(file="example-docx-pandoc-latex.jpg") }}
+{{ <figure file="example-docx-pandoc-latex.jpg" /> }}
 
 
 ----
@@ -110,12 +110,12 @@ pandoc -f odt -t context -o test.pdf example.odt
 
 Results ODT:
 
-{{ figure(file="example-odt-pandoc-context.jpg") }}
+{{ <figure file="example-odt-pandoc-context.jpg" /> }}
 
 
 Results DOCX:
 
-{{ figure(file="example-docx-pandoc-context.jpg") }}
+{{ <figure file="example-docx-pandoc-context.jpg" /> }}
 
 
 ----
@@ -128,11 +128,11 @@ pandoc -f odt -t ms -o test.pdf example.odt
 
 Results ODT:
 
-{{ figure(file="example-odt-pandoc-ms.jpg") }}
+{{ <figure file="example-odt-pandoc-ms.jpg" /> }}
 
 Results DOCX:
 
-{{ figure(file="example-docx-pandoc-ms.jpg") }}
+{{ <figure file="example-docx-pandoc-ms.jpg" /> }}
 
 
 ---
@@ -145,11 +145,11 @@ $ pandoc --extract-media . -f odt -t html -o test.pdf example.odt
 
 Results ODT:
 
-{{ figure(file="example-odt-pandoc-html.jpg") }}
+{{ <figure file="example-odt-pandoc-html.jpg" /> }}
 
 Results DOCX:
 
-{{ figure(file="example-docx-pandoc-html.jpg") }}
+{{ <figure file="example-docx-pandoc-html.jpg" /> }}
 
 
 ## Abiword
@@ -162,7 +162,7 @@ abiword --to=pdf example.odt
 
 Results:
 
-{{ figure(file="example-odt-abiword.jpg") }}
+{{ <figure file="example-odt-abiword.jpg" /> }}
 
 
 Trying with a `docx` file failed. It worked with a `doc` file.
@@ -181,11 +181,11 @@ unoconv -f pdf example.odt
 
 Results ODT:
 
-{{ figure(file="example-odt-unoconv.jpg") }}
+{{ <figure file="example-odt-unoconv.jpg" /> }}
 
 Results DOCX:
 
-{{ figure(file="example-docx-unoconv.jpg") }}
+{{ <figure file="example-docx-unoconv.jpg" /> }}
 
 # Decision Outcome
 

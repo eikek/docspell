@@ -34,7 +34,7 @@ available.
 
 Configure this in *User Settings -> E-Mail Settings (SMTP)*:
 
-{{ figure2(light="mail-settings-1.png", dark="mail-settings-1_dark.png") }}
+{{ <figure2 light="mail-settings-1.png" dark="mail-settings-1_dark.png" /> }}
 
 First, you need to provide some name that is used to recognize this
 account. This name is also used in URLs to docspell and so it must not
@@ -71,7 +71,7 @@ somewhere available.
 
 Configure this in *User Settings -> E-Mail Settings (IMAP)*:
 
-{{ figure2(light="mail-settings-2.png", dark="mail-settings-2_dark.png") }}
+{{ <figure2 light="mail-settings-2.png" dark="mail-settings-2_dark.png" /> }}
 
 First you need to define a *Name* to recognize this connection inside
 docspell. This name is also used in URLs to docspell and so it must

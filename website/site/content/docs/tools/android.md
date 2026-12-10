@@ -50,27 +50,27 @@ The app is very simple:
 
 <div class="grid grid-cols-3 gap-4 mx-6 my-4">
   <div class="shadow dark:shadow-stone-600">
-  {{ imgnormal(file="screenshot-create.jpg", width="") }}
+  {{ <imgnormal file="screenshot-create.jpg" width="" /> }}
   <p class="text-center font-mono"> (A) </p>
   </div>
   <div class="box-shadow">
-  {{ imgnormal(file="screenshot-choose.jpg", width="") }}
+  {{ <imgnormal file="screenshot-choose.jpg" width="" /> }}
   <p class="text-center font-mono"> (B) </p>
   </div>
   <div class="box-shadow">
-  {{ imgnormal(file="screenshot-options.jpg", width="") }}
+  {{ <imgnormal file="screenshot-options.jpg" width="" /> }}
   <p class="text-center font-mono"> (C) </p>
   </div>
   <div class="box-shadow">
-  {{ imgnormal(file="screenshot-default.jpg", width="") }}
+  {{ <imgnormal file="screenshot-default.jpg" width="" /> }}
   <p class="text-center font-mono"> (D) </p>
   </div>
   <div class="box-shadow">
-  {{ imgnormal(file="screenshot-share.jpg", width="") }}
+  {{ <imgnormal file="screenshot-share.jpg" width="" /> }}
   <p class="text-center font-mono"> (E) </p>
   </div>
   <div class="box-shadow">
-  {{ imgnormal(file="screenshot-uploading.jpg", width="") }}
+  {{ <imgnormal file="screenshot-uploading.jpg" width="" /> }}
   <p class="text-center font-mono"> (F) </p>
   </div>
 </div>

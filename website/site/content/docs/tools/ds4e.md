@@ -24,4 +24,4 @@ Please refer to the [README](https://github.com/docspell/ds4e) for
 details.
 
 
-{{ figure2(light="ds4e-01_light.png", dark="ds4e-01.png") }}
+{{ <figure2 light="ds4e-01_light.png" dark="ds4e-01.png" /> }}

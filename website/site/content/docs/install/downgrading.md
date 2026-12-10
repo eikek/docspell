@@ -5,13 +5,13 @@ weight = 37
 
 # Downgrading
 
-{% warningbubble(title="Note") %}
+{% <warningbubble title="Note"> %}
 Downgrading is currently not supported!
 
 It is not safe to install a previous version, because the database
 will most likely not be compatible. Therefore, it is recommended to
 take a backup of the database before upgrading.
-{% end %}
+{% </warningbubble> %}
 
 
 
