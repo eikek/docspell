@@ -2,8 +2,10 @@
   description = "Docspell";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
-    devshell-tools.url = "github:eikek/devshell-tools";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    devshell-tools = {
+      url = "github:eikek/devshell-tools";
+    };
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -16,8 +18,8 @@
     flake-utils.lib.eachDefaultSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
       ciPkgs = with pkgs; [
-        devshell-tools.packages.${system}.sbt17
-        jdk17
+        devshell-tools.packages.${system}.sbt21
+        jdk21
         dpkg
         elmPackages.elm
         fakeroot
@@ -35,7 +37,7 @@
           netcat
           wget
           which
-          inotifyTools
+          inotify-tools
           ocrmypdf
           devshell-tools.packages.${system}.postgres-fg
           python3Packages.weasyprint
@@ -95,7 +97,6 @@
             (builtins.attrValues devshell-tools.legacyPackages.${system}.cnt-scripts)
             ++ devshellPkgs;
 
-          PG_PASSWORD = "dev";
           DOCSPELL_ENV = "dev";
           DEV_CONTAINER = "docsp-dev";
           SBT_OPTS = "-Xmx2G -Xss4m";
@@ -109,7 +110,12 @@
             (builtins.attrValues devshell-tools.legacyPackages.${system}.vm-scripts)
             ++ devshellPkgs;
 
-          PG_PASSWORD = "dev";
+          PGPASSWORD = "dev";
+          PGHOST = "localhost";
+          PGPORT = "6534";
+          PGDATABASE = "docspell";
+          PGUSER = "dev";
+
           DOCSPELL_ENV = "dev";
           SBT_OPTS = "-Xmx2G -Xss4m";
           DEV_VM = "dev-vm";
@@ -182,8 +188,8 @@
                 enable = true;
                 databases = ["docspell"];
               };
-              services.dev-email.enable = true;
-              services.dev-minio.enable = true;
+              services.dev-email.enable = false;
+              services.dev-minio.enable = false;
               services.dev-solr = {
                 enable = true;
                 cores = ["docspell"];
