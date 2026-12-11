@@ -42,7 +42,6 @@ val sharedSettings = Seq(
     "-Wnumeric-widen",
     "-Ywarn-macros:after"
   ),
-  javacOptions ++= Seq("-target", "1.8", "-source", "1.8"),
   LocalRootProject / toolsPackage := {
     val v = version.value
     val logger = streams.value.log

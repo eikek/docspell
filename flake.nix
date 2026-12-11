@@ -92,19 +92,6 @@
       };
 
       devShells = {
-        dev-cnt = pkgs.mkShellNoCC {
-          buildInputs =
-            (builtins.attrValues devshell-tools.legacyPackages.${system}.cnt-scripts)
-            ++ devshellPkgs;
-
-          DOCSPELL_ENV = "dev";
-          DEV_CONTAINER = "docsp-dev";
-          SBT_OPTS = "-Xmx2G -Xss4m";
-
-          # for the start-local.sh script
-          DOCSPELL_DB = "jdbc:postgresql://docsp-dev:5342/docspell";
-          DOCSPELL_SOLR_URL = "http://docsp-dev:8983/solr/docspell";
-        };
         dev-vm = pkgs.mkShellNoCC {
           buildInputs =
             (builtins.attrValues devshell-tools.legacyPackages.${system}.vm-scripts)
