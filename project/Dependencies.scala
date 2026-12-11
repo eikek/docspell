@@ -10,47 +10,48 @@ object Dependencies {
   val BinnyVersion = "0.11.0"
   val CalevVersion = "0.7.4"
   val CatsVersion = "2.10.0"
-  val CatsEffectVersion = "3.6.3"
+  val CatsEffectVersion = "3.7.1"
   val CatsParseVersion = "1.1.0"
   val CirceVersion = "0.15.0-M1"
   val CirceGenericExtrasVersion = "0.14.4"
   val CirceYamlVersion = "0.16.1"
   val ClipboardJsVersion = "2.0.11"
-  val DoobieVersion = "1.0.0-RC6"
-  val EmilVersion = "0.19.0"
+  val DoobieVersion = "1.0.0-RC9"
+  val EmilVersion = "0.20.0"
   val FlexmarkVersion = "0.64.8"
-  val FlywayVersion = "11.14.1"
-  val Fs2Version = "3.12.2"
-  val H2Version = "2.3.232"
-  val Http4sVersion = "0.23.30"
-  val Icu4jVersion = "77.1"
+  val FlywayVersion = "11.20.3"
+  val Fs2Version = "3.16.0"
+  val H2Version = "2.5.252"
+  val Http4sVersion = "0.23.39"
+  val Icu4jVersion = "79.1"
   val JavaOtpVersion = "0.4.0"
-  val JsoupVersion = "1.20.1"
-  val JwtScalaVersion = "11.0.3"
+  val JsoupVersion = "1.24.1"
+  val JwtScalaVersion = "11.0.4"
   val KindProjectorVersion = "0.10.3"
   val KittensVersion = "3.5.0"
   val LevigoJbig2Version = "2.0"
   val Log4sVersion = "1.10.0"
   val LogbackVersion = "1.2.10"
-  val MariaDbVersion = "3.5.6"
-  val MUnitVersion = "1.2.0"
-  val MUnitCatsEffectVersion = "2.1.0"
-  val PdfboxVersion = "3.0.6"
+  val MariaDbVersion = "3.5.11"
+  val MUnitVersion = "1.3.6"
+  val MUnitScalacheckVersion = "1.3.1"
+  val MUnitCatsEffectVersion = "2.2.1"
+  val PdfboxVersion = "3.0.8"
   val PdfjsViewerVersion = "2.12.313"
-  val PoiVersion = "5.4.0"
-  val PostgresVersion = "42.7.8"
-  val PureConfigVersion = "0.17.9"
-  val ScalaJavaTimeVersion = "2.6.0"
-  val ScodecBitsVersion = "1.2.4"
-  val ScribeVersion = "3.17.0"
-  val Slf4jVersion = "2.0.17"
-  val SourcecodeVersion = "0.4.4"
-  val StanfordNlpVersion = "4.5.10"
-  val TikaVersion = "3.2.3"
+  val PoiVersion = "5.5.1"
+  val PostgresVersion = "42.7.15"
+  val PureConfigVersion = "0.17.12"
+  val ScalaJavaTimeVersion = "2.11.0"
+  val ScodecBitsVersion = "1.2.5"
+  val ScribeVersion = "3.19.1"
+  val Slf4jVersion = "2.0.20"
+  val SourcecodeVersion = "0.4.6"
+  val StanfordNlpVersion = "4.6.0"
+  val TikaVersion = "3.4.0"
   val YamuscaVersion = "0.11.0"
-  val SwaggerUIVersion = "5.29.3"
-  val TestContainerVersion = "0.43.0"
-  val TwelveMonkeysVersion = "3.12.0"
+  val SwaggerUIVersion = "5.36.0"
+  val TestContainerVersion = "0.44.1"
+  val TwelveMonkeysVersion = "3.15.3"
   val JQueryVersion = "3.5.1"
 
   val scribe = Seq(
@@ -325,8 +326,18 @@ object Dependencies {
 
   val munit = Seq(
     "org.scalameta" %% "munit" % MUnitVersion,
-    "org.scalameta" %% "munit-scalacheck" % MUnitVersion,
+    "org.scalameta" %% "munit-scalacheck" % MUnitScalacheckVersion,
     "org.typelevel" %% "munit-cats-effect" % MUnitCatsEffectVersion
+  )
+
+  // for cross (jvm + js) projects, these must resolve to the platform artifacts
+  val munitCross = Def.setting(
+    Seq(
+      "org.scalameta" %%% "munit" % MUnitVersion,
+      "org.scalameta" %%% "munit-scalacheck" % MUnitScalacheckVersion,
+      "org.typelevel" %%% "munit-cats-effect" % MUnitCatsEffectVersion,
+      "com.outr" %%% "scribe" % ScribeVersion
+    )
   )
 
   val kindProjectorPlugin = "org.typelevel" %% "kind-projector" % KindProjectorVersion

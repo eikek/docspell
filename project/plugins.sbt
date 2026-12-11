@@ -9,4 +9,4 @@ addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0")
 addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.23.0")
 addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")
 
-libraryDependencies += "commons-io" % "commons-io" % "2.16.1"
+libraryDependencies += "commons-io" % "commons-io" % "2.22.0"

@@ -2,6 +2,7 @@ import sbt._
 import sbt.Keys._
 import docspell.build._
 import sbtcrossproject.CrossProject
+import sbtcrossproject.CrossPlugin.autoImport._
 
 object TestSettingsPlugin extends AutoPlugin {
 
@@ -19,7 +20,11 @@ object TestSettingsPlugin extends AutoPlugin {
 
     implicit class CrossprojectTestSettingsSyntax(project: CrossProject) {
       def withTestSettings =
-        project.settings(testSettings)
+        project
+          .settings(crossTestSettings)
+          .jvmSettings(
+            libraryDependencies ++= Dependencies.scribe.map(_ % Test)
+          )
     }
 
   }
@@ -28,6 +33,11 @@ object TestSettingsPlugin extends AutoPlugin {
 
   val testSettings = Seq(
     libraryDependencies ++= (Dependencies.munit ++ Dependencies.scribe).map(_ % Test),
+    testFrameworks += TestFrameworks.MUnit
+  )
+
+  val crossTestSettings = Seq(
+    libraryDependencies ++= Dependencies.munitCross.value.map(_ % Test),
     testFrameworks += TestFrameworks.MUnit
   )
 
