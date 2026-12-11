@@ -1,7 +1,7 @@
 import com.github.eikek.sbt.openapi._
 import com.github.sbt.git.SbtGit.GitKeys._
 import docspell.build._
-import de.heikoseeberger.sbtheader.CommentBlockCreator
+import sbtheader.CommentBlockCreator
 
 val toolsPackage = taskKey[Seq[File]]("Package the scripts/extension tools")
 val elmCompileMode = settingKey[ElmCompileMode]("How to compile elm sources")
@@ -15,7 +15,7 @@ val scalafixSettings = Seq(
 
 val sharedSettings = Seq(
   organization := "com.github.eikek",
-  scalaVersion := "2.13.16",
+  scalaVersion := "2.13.18",
   organizationName := "Eike K. & Contributors",
   licenses += (
     "AGPL-3.0-or-later",
@@ -317,7 +317,6 @@ val openapiScalaSettings = Seq(
 
 val loggingApi = project
   .in(file("modules/logging/api"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -331,7 +330,6 @@ val loggingApi = project
 
 val loggingScribe = project
   .in(file("modules/logging/scribe"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -349,7 +347,6 @@ val loggingScribe = project
 // dependencies
 val common = project
   .in(file("modules/common"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -367,7 +364,6 @@ val common = project
 // https://file-examples.com/index.php/sample-documents-download/sample-doc-download/
 val files = project
   .in(file("modules/files"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -407,7 +403,6 @@ val query =
   crossProject(JSPlatform, JVMPlatform)
     .withoutSuffixFor(JVMPlatform)
     .in(file("modules/query"))
-    .disablePlugins(RevolverPlugin)
     .settings(sharedSettings)
     .withTestSettings
     .settings(
@@ -427,7 +422,6 @@ val query =
 
 val totp = project
   .in(file("modules/totp"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -441,7 +435,6 @@ val totp = project
 
 val jsonminiq = project
   .in(file("modules/jsonminiq"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -454,7 +447,6 @@ val jsonminiq = project
 
 val notificationApi = project
   .in(file("modules/notification/api"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -468,7 +460,6 @@ val notificationApi = project
 
 val addonlib = project
   .in(file("modules/addonlib"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -481,7 +472,6 @@ val addonlib = project
 
 val ftsclient = project
   .in(file("modules/fts-client"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -492,7 +482,6 @@ val ftsclient = project
 
 val store = project
   .in(file("modules/store"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -525,7 +514,6 @@ val store = project
 
 val notificationImpl = project
   .in(file("modules/notification/impl"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -544,7 +532,6 @@ val notificationImpl = project
 
 val pubsubApi = project
   .in(file("modules/pubsub/api"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -556,7 +543,6 @@ val pubsubApi = project
 
 val pubsubNaive = project
   .in(file("modules/pubsub/naive"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -572,7 +558,6 @@ val pubsubNaive = project
 
 val schedulerApi = project
   .in(file("modules/scheduler/api"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -585,7 +570,6 @@ val schedulerApi = project
 
 val schedulerImpl = project
   .in(file("modules/scheduler/impl"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -600,7 +584,6 @@ val schedulerImpl = project
 
 val extract = project
   .in(file("modules/extract"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -616,7 +599,6 @@ val extract = project
 
 val convert = project
   .in(file("modules/convert"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
   .settings(
@@ -630,7 +612,6 @@ val convert = project
 
 val analysis = project
   .in(file("modules/analysis"))
-  .disablePlugins(RevolverPlugin)
   .enablePlugins(NerModelsPlugin)
   .settings(sharedSettings)
   .withTestSettingsDependsOn(loggingScribe)
@@ -645,7 +626,6 @@ val analysis = project
 
 val ftssolr = project
   .in(file("modules/fts-solr"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -660,7 +640,6 @@ val ftssolr = project
 
 val ftspsql = project
   .in(file("modules/fts-psql"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -674,7 +653,6 @@ val ftspsql = project
 
 val restapi = project
   .in(file("modules/restapi"))
-  .disablePlugins(RevolverPlugin)
   .enablePlugins(OpenApiSchema)
   .settings(sharedSettings)
   .withTestSettings
@@ -696,7 +674,6 @@ val restapi = project
 
 val joexapi = project
   .in(file("modules/joexapi"))
-  .disablePlugins(RevolverPlugin)
   .enablePlugins(OpenApiSchema)
   .settings(sharedSettings)
   .withTestSettings
@@ -720,7 +697,6 @@ val joexapi = project
 
 val config = project
   .in(file("modules/config"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -733,7 +709,6 @@ val config = project
 
 val backend = project
   .in(file("modules/backend"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -761,7 +736,6 @@ val backend = project
 
 val oidc = project
   .in(file("modules/oidc"))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .withTestSettings
   .settings(
@@ -778,7 +752,6 @@ val oidc = project
 
 val webapp = project
   .in(file("modules/webapp"))
-  .disablePlugins(RevolverPlugin)
   .enablePlugins(OpenApiSchema, StylesPlugin)
   .settings(sharedSettings)
   .settings(elmSettings)
@@ -829,12 +802,13 @@ val joex = project
         Dependencies.yamusca,
     addCompilerPlugin(Dependencies.betterMonadicFor),
     buildInfoPackage := "docspell.joex",
-    reStart / javaOptions ++= Seq(
+    Compile / run / fork := true,
+    Compile / run / javaOptions ++= Seq(
       s"-Dconfig.file=${(LocalRootProject / baseDirectory).value / "local" / "dev.conf"}",
       "-Xmx1596M",
       "-XX:+UseG1GC"
     ),
-    Revolver.enableDebugging(port = 5051, suspend = false)
+    Compile / run / javaOptions += "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5051"
   )
   .dependsOn(
     config,
@@ -899,12 +873,13 @@ val restserver = project
     Compile / unmanagedResourceDirectories ++= Seq(
       (Compile / resourceDirectory).value.getParentFile / "templates"
     ),
-    reStart / javaOptions ++= Seq(
+    Compile / run / fork := true,
+    Compile / run / javaOptions ++= Seq(
       s"-Dconfig.file=${(LocalRootProject / baseDirectory).value / "local" / "dev.conf"}",
       "-Xmx150M",
       "-XX:+UseG1GC"
     ),
-    Revolver.enableDebugging(port = 5050, suspend = false),
+    Compile / run / javaOptions += "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5050",
     Universal / mappings := {
       val allMappings = (Universal / mappings).value
       allMappings.filter {
@@ -933,7 +908,6 @@ val restserver = project
 
 val website = project
   .in(file("website"))
-  .disablePlugins(RevolverPlugin, ReleasePlugin)
   .enablePlugins(ZolaPlugin, GitHubPagesPlugin)
   .settings(sharedSettings)
   .settings(
@@ -1012,7 +986,6 @@ val website = project
 
 val root = project
   .in(file("."))
-  .disablePlugins(RevolverPlugin)
   .settings(sharedSettings)
   .settings(noPublish)
   .settings(

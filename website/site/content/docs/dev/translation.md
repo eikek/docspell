@@ -106,10 +106,11 @@ export the `DOCSPELL_ENV` variable *before* starting sbt:
 Then start the application:
 
 ``` sbt
-sbt:docspell-root> reStart
+sbt:docspell-root> restserver/bgRun
+sbt:docspell-root> joex/bgRun
 ```
 
-This starts docspell (joex and the restserver). Once the output gets a
+This starts docspell (joex and the restserver) in the background. Once the output gets a
 bit quiter, open a browser and navigate to `http://localhost:7880`.
 You can create a new account (if not already done so) and login.
 
