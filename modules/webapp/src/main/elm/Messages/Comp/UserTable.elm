@@ -11,6 +11,7 @@ module Messages.Comp.UserTable exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -80,4 +81,17 @@ ja tz =
     , logins = "ログイン情報"
     , lastLogin = "最終ログイン"
     , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Japanese tz
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { basics = Messages.Basics.pt
+    , login = "Login"
+    , state = "Status"
+    , source = "Tipo"
+    , email = "E-mail"
+    , logins = "Acessos"
+    , lastLogin = "Último acesso"
+    , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Portuguese tz
     }

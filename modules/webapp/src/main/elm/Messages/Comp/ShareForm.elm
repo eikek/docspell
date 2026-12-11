@@ -11,6 +11,7 @@ module Messages.Comp.ShareForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -67,4 +68,15 @@ ja =
     , password = "パスワード"
     , publishUntil = "公開期限"
     , clearPassword = "パスワードを削除"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , queryLabel = "Consulta"
+    , enabled = "Habilitado"
+    , password = "Senha"
+    , publishUntil = "Publicar até"
+    , clearPassword = "Remover senha"
     }

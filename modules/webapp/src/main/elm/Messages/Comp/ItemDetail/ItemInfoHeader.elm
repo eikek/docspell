@@ -11,6 +11,7 @@ module Messages.Comp.ItemDetail.ItemInfoHeader exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -70,4 +71,15 @@ ja tz =
     , source = "ソース"
     , new = "新規"
     , formatDate = DF.formatDateLong Messages.UiLanguage.Japanese tz
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { basics = Messages.Basics.pt
+    , itemDate = "Data do item"
+    , dueDate = "Data de vencimento"
+    , source = "Origem"
+    , new = "Novo"
+    , formatDate = DF.formatDateLong Messages.UiLanguage.Portuguese tz
     }

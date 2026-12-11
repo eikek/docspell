@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxSearchQueryInput exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Messages.Comp.BookmarkDropdown
 
@@ -52,4 +52,13 @@ ja =
     , switchToBookmark = "ブックマーク"
     , switchToQuery = "検索クエリ"
     , searchPlaceholder = "検索…"
+    }
+
+
+pt : Texts
+pt =
+    { bookmarkDropdown = Messages.Comp.BookmarkDropdown.pt
+    , switchToBookmark = "Marcadores"
+    , switchToQuery = "Consulta de busca"
+    , searchPlaceholder = "Buscar…"
     }

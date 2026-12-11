@@ -11,6 +11,7 @@ module Messages.Comp.ImapSettingsForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.SSLType exposing (SSLType)
@@ -114,4 +115,24 @@ ja =
     , ignoreCertCheck = "証明書チェックを無視する"
     , enableOAuth2 = "OAuth2認証を有効にする"
     , oauth2Info = "これを有効にすると、パスワードをアクセストークンとして使用してXOAuth経由で接続できるようになります。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , sslTypeLabel = Messages.Data.SSLType.pt
+    , connectionNamePlaceholder = "Nome da conexão, ex.: 'gmail.com'"
+    , connectionNameInfo = "O nome da conexão não pode conter espaços em branco nem caracteres especiais."
+    , imapHost = "Host IMAP"
+    , imapHostPlaceholder = "Nome do host IMAP, ex.: 'mail.gmail.com'"
+    , imapPort = "Porta IMAP"
+    , imapUser = "Usuário IMAP"
+    , imapUserPlaceholder = "Nome de usuário IMAP, ex.: 'seu.nome@gmail.com'"
+    , imapPassword = "Senha IMAP"
+    , imapPasswordPlaceholder = "Senha"
+    , ssl = "SSL"
+    , ignoreCertCheck = "Ignorar verificação de certificado"
+    , enableOAuth2 = "Habilitar autenticação OAuth2"
+    , oauth2Info = "Ativar esta opção permite conectar via XOAuth usando a senha como token de acesso."
     }

@@ -11,6 +11,7 @@ module Messages.Page.Register exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -114,4 +115,24 @@ ja =
     , registrationSuccessful = "登録が完了しました。"
     , passwordsDontMatch = "パスワードが一致しません。"
     , allFieldsRequired = "すべての項目を入力してください！"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , signupToDocspell = "Cadastre-se no Docspell"
+    , collectiveId = "ID do Coletivo"
+    , collective = "Coletivo"
+    , userLogin = "Login de usuário"
+    , username = "Nome de usuário"
+    , password = "Senha"
+    , passwordRepeat = "Senha (repetir)"
+    , invitationKey = "Chave de convite"
+    , alreadySignedUp = "Já é cadastrado?"
+    , signIn = "Entrar"
+    , registrationSuccessful = "Cadastro realizado com sucesso."
+    , passwordsDontMatch = "As senhas não coincidem."
+    , allFieldsRequired = "Todos os campos são obrigatórios!"
     }

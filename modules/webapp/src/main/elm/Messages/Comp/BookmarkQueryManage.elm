@@ -11,6 +11,7 @@ module Messages.Comp.BookmarkQueryManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -65,4 +66,14 @@ ja =
     , httpError = Messages.Comp.HttpError.ja
     , formInvalid = "フォームの入力内容を修正してください"
     , saved = "ブックマークを保存しました"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , form = Messages.Comp.BookmarkQueryForm.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , formInvalid = "Por favor, corrija os erros no formulário"
+    , saved = "Marcador salvo"
     }

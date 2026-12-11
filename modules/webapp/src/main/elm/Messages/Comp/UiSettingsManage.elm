@@ -11,6 +11,7 @@ module Messages.Comp.UiSettingsManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -106,4 +107,22 @@ ja =
     , collectiveHeader = "組織設定"
     , collectiveInfo = "これらの設定はすべてのユーザーに適用されます（個人の設定で上書きされている場合を除く）。リセットすると、アプリケーションのデフォルト値が読み込まれます。"
     , expandCollapse = "すべて展開/折りたたみ"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , uiSettingsForm = Messages.Comp.UiSettingsForm.pt
+    , accountScope = Messages.Data.AccountScope.pt
+    , saveSettings = "Salvar configurações"
+    , settingsUnchanged = "Configurações inalteradas ou inválidas."
+    , settingsSaved = "Configurações salvas."
+    , unknownSaveError = "Erro desconhecido ao tentar salvar as configurações."
+    , httpError = Messages.Comp.HttpError.pt
+    , userHeader = "Configurações pessoais"
+    , userInfo = "Suas configurações pessoais se sobrepõem às do coletivo. Ao redefinir, as configurações são restauradas a partir das configurações do coletivo."
+    , collectiveHeader = "Configurações do coletivo"
+    , collectiveInfo = "Estas configurações se aplicam a todos os usuários, a menos que sejam sobrepostas por configurações pessoais. A redefinição carrega os valores padrão fornecidos pelo aplicativo."
+    , expandCollapse = "Expandir/recolher tudo"
     }

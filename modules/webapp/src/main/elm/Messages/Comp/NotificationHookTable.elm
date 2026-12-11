@@ -11,6 +11,7 @@ module Messages.Comp.NotificationHookTable exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.EventType exposing (EventType)
@@ -75,4 +76,16 @@ ja =
     , channel = "チャネル"
     , events = "イベント"
     , allEvents = "すべて"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , eventType = Messages.Data.EventType.pt
+    , channelType = Messages.Data.ChannelType.pt
+    , enabled = "Ativado"
+    , channel = "Canal"
+    , events = "Eventos"
+    , allEvents = "Todos"
     }

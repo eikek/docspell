@@ -11,6 +11,7 @@ module Messages.Page.SearchSideMenu exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Comp.ItemDetail.MultiEditMenu
@@ -73,4 +74,16 @@ ja =
     , multiEditHeader = "一括編集"
     , multiEditInfo = "注意：ここでの変更は、右側の選択されたすべてのアイテムに即座に反映されます！"
     , close = "閉じる"
+    }
+
+
+pt : Texts
+pt =
+    { searchMenu = Messages.Comp.SearchMenu.pt
+    , multiEdit = Messages.Comp.ItemDetail.MultiEditMenu.pt
+    , editMode = "Modo de edição"
+    , resetSearchForm = "Redefinir formulário de busca"
+    , multiEditHeader = "Edição múltipla"
+    , multiEditInfo = "Note que uma alteração aqui afeta imediatamente todos os itens selecionados à direita!"
+    , close = "Fechar"
     }

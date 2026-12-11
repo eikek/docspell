@@ -10,6 +10,7 @@ module Messages.Data.Fields exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.Fields exposing (Field(..))
@@ -173,3 +174,43 @@ ja field =
 
         SourceName ->
             "アイテムソース"
+
+
+pt : Field -> String
+pt field =
+    case field of
+        Tag ->
+            "Etiqueta"
+
+        Folder ->
+            "Pasta"
+
+        CorrOrg ->
+            "Organização correspondente"
+
+        CorrPerson ->
+            "Pessoa correspondente"
+
+        ConcPerson ->
+            "Pessoa interessada"
+
+        ConcEquip ->
+            "Equipamento relacionado"
+
+        Date ->
+            "Data"
+
+        DueDate ->
+            "Data de vencimento"
+
+        Direction ->
+            "Direção"
+
+        PreviewImage ->
+            "Imagem de visualização"
+
+        CustomFields ->
+            "Campos personalizados"
+
+        SourceName ->
+            "Origem do item"

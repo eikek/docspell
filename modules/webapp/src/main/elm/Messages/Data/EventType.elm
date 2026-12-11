@@ -11,6 +11,7 @@ module Messages.Data.EventType exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.EventType exposing (EventType(..))
@@ -135,4 +136,33 @@ ja et =
         JobDone ->
             { name = "完了しました"
             , info = "新しいジョブが完了するたびに"
+            }
+
+
+pt : EventType -> Texts
+pt et =
+    case et of
+        TagsChanged ->
+            { name = "Tarefa concluída"
+            , info = "Sempre que uma nova tarefa for concluída"
+            }
+
+        SetFieldValue ->
+            { name = "Tarefa concluída"
+            , info = "Sempre que uma nova tarefa for concluída"
+            }
+
+        DeleteFieldValue ->
+            { name = "Tarefa concluída"
+            , info = "Sempre que uma nova tarefa for concluída"
+            }
+
+        JobSubmitted ->
+            { name = "Tarefa concluída"
+            , info = "Sempre que uma nova tarefa for concluída"
+            }
+
+        JobDone ->
+            { name = "Tarefa concluída"
+            , info = "Sempre que uma nova tarefa for concluída"
             }

@@ -11,6 +11,7 @@ module Messages.Comp.NotificationHookManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -127,4 +128,26 @@ ja =
     , invalidJsonFilter = \m -> "Event filter invalid: " ++ m
     , updateWebhook = "Webhookを更新"
     , addWebhook = "新しいWebhookを追加"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , notificationForm = Messages.Comp.NotificationHookForm.pt
+    , notificationTable = Messages.Comp.NotificationHookTable.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , channelType = Messages.Data.ChannelType.pt
+    , newHook = "Novo webhook"
+    , httpRequest = "Requisição HTTP"
+    , hookCreated = "Webhook criado"
+    , hookUpdated = "Webhook atualizado"
+    , hookStarted = "Webhook executado"
+    , hookDeleted = "Webhook excluído"
+    , deleteThisHook = "Excluir este webhook"
+    , reallyDeleteHook = "Realmente excluir este webhook?"
+    , formInvalid = "Por favor, preencha todos os campos obrigatórios"
+    , invalidJsonFilter = \m -> "Filtro de evento inválido: " ++ m
+    , updateWebhook = "Atualizar webhook"
+    , addWebhook = "Adicionar novo webhook"
     }

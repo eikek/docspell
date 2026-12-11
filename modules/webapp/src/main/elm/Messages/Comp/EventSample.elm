@@ -11,6 +11,7 @@ module Messages.Comp.EventSample exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.EventType exposing (EventType)
@@ -55,4 +56,12 @@ ja =
     { eventType = Messages.Data.EventType.ja
     , httpError = Messages.Comp.HttpError.ja
     , selectEvent = "イベントを選択…"
+    }
+
+
+pt : Texts
+pt =
+    { eventType = Messages.Data.EventType.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , selectEvent = "Selecionar evento…"
     }

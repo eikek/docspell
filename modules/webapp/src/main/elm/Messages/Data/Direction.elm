@@ -10,6 +10,7 @@ module Messages.Data.Direction exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.Direction exposing (Direction(..))
@@ -53,3 +54,13 @@ ja dir =
 
         Outgoing ->
             "送信済み"
+
+
+pt : Direction -> String
+pt dir =
+    case dir of
+        Incoming ->
+            "Entrada"
+
+        Outgoing ->
+            "Saída"

@@ -11,6 +11,7 @@ module Messages.Comp.ItemDetail.AddFilesForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -75,4 +76,17 @@ ja =
     , filesSubmittedInfo = "すべてのファイルのアップロードが完了しました。現在処理中です。一部のデータ "
             ++ "may not be available immediately. "
     , refreshNow = "今すぐ更新"
+    }
+
+
+pt : Texts
+pt =
+    { dropzone = Messages.Comp.Dropzone.pt
+    , basics = Messages.Basics.pt
+    , addMoreFilesToItem = "Adicionar mais arquivos a este item"
+    , reset = "Redefinir"
+    , filesSubmittedInfo =
+        "Todos os arquivos foram enviados. Eles estão sendo processados; alguns dados "
+            ++ "podem não estar disponíveis imediatamente. "
+    , refreshNow = "Atualizar agora"
     }

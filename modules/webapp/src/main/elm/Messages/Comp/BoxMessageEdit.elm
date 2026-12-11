@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxMessageEdit exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 
 type alias Texts =
@@ -55,4 +55,14 @@ ja =
     , bodyLabel = "本文"
     , bodyPlaceholder = "メッセージの本文…"
     , infoText = "簡単な書式設定には、両方のフィールドでMarkdownを使用できます。"
+    }
+
+
+pt : Texts
+pt =
+    { titleLabel = "Título"
+    , titlePlaceholder = "Título da mensagem…"
+    , bodyLabel = "Corpo"
+    , bodyPlaceholder = "Corpo da mensagem…"
+    , infoText = "O Markdown pode ser usado em ambos os campos para formatação simples."
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxQueryView exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Data.ItemTemplate as IT
 import Data.TimeZone exposing (TimeZone)
@@ -86,4 +86,19 @@ ja tz =
         , directionLabel = Messages.Data.Direction.ja
         }
     , itemColumn = Messages.Data.ItemColumn.ja
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { httpError = Messages.Comp.HttpError.pt
+    , errorOccurred = "Erro ao recuperar dados."
+    , basics = Messages.Basics.pt
+    , noResults = "Nenhum item encontrado."
+    , templateCtx =
+        { dateFormatLong = DF.formatDateLong Messages.UiLanguage.Portuguese tz
+        , dateFormatShort = DF.formatDateShort Messages.UiLanguage.Portuguese tz
+        , directionLabel = Messages.Data.Direction.pt
+        }
+    , itemColumn = Messages.Data.ItemColumn.pt
     }

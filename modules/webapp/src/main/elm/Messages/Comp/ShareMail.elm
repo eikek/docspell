@@ -11,6 +11,7 @@ module Messages.Comp.ShareMail exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -98,4 +99,22 @@ you can find the documents here:
 Kind regards
 """
     , mailSent = "メールを送信しました。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , itemMail = Messages.Comp.ItemMail.pt
+    , subjectTemplate = \mt -> "Documentos compartilhados:" ++ (Maybe.map (\n -> ": " ++ n) mt |> Maybe.withDefault "")
+    , bodyTemplate = \url -> """Olá,
+
+ você pode encontrar os documentos aqui:
+
+    """ ++ url ++ """
+
+ Atenciosamente,
+"""
+    , mailSent = "E-mail enviado."
     }

@@ -11,6 +11,7 @@ module Messages.Comp.EquipmentForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.EquipmentUse exposing (EquipmentUse)
@@ -69,4 +70,15 @@ ja =
     , useNotSuggestions = "提案には使用しないでください。"
     , equipmentUseLabel = Messages.Data.EquipmentUse.ja
     , notes = "備考"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , use = "Uso"
+    , useAsConcerning = "Usar como equipamento referenciado"
+    , useNotSuggestions = "Não usar para sugestões."
+    , equipmentUseLabel = Messages.Data.EquipmentUse.pt
+    , notes = "Observações"
     }

@@ -11,6 +11,7 @@ module Messages.Page.Login exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -28,6 +29,7 @@ type alias Texts =
     , passwordPlaceholder : String
     , loginButton : String
     , loginSuccessful : String
+    , loginFailed : String
     , noAccount : String
     , signupLink : String
     , otpCode : String
@@ -48,6 +50,7 @@ gb =
     , passwordPlaceholder = "Password"
     , loginButton = "Login"
     , loginSuccessful = "Login successful"
+    , loginFailed = "Login failed."
     , noAccount = "No account?"
     , signupLink = "Sign up!"
     , otpCode = "Authentication code"
@@ -68,6 +71,7 @@ de =
     , passwordPlaceholder = "Passwort"
     , loginButton = "Anmelden"
     , loginSuccessful = "Anmeldung erfolgreich"
+    , loginFailed = "Anmeldung fehlgeschlagen."
     , noAccount = "Kein Konto?"
     , signupLink = "Hier registrieren!"
     , otpCode = "Authentifizierungscode"
@@ -92,6 +96,7 @@ fr =
     , passwordPlaceholder = "Mot de passe"
     , loginButton = "Identifiant"
     , loginSuccessful = "Identification réussie"
+    , loginFailed = "Échec de la connexion."
     , noAccount = "Pas de compte ?"
     , signupLink = "S'incrire!"
     , otpCode = "Code d'authentification"
@@ -112,9 +117,31 @@ ja =
     , passwordPlaceholder = "パスワード"
     , loginButton = "ログイン"
     , loginSuccessful = "ログインに成功しました"
+    , loginFailed = "ログインに失敗しました。"
     , noAccount = "アカウントをお持ちでないですか？"
     , signupLink = "新規登録！"
     , otpCode = "認証コード"
     , or = "または"
     , oidcLogoutPending = "Docspellからログアウトしましたが、認証プロバイダー側でログイン状態が維持されている可能性があります。そちらでもログアウトするか、下のリンクをクリックして再度ログインしてください。"
+    }
+
+
+pt : Texts
+pt =
+    { httpError = Messages.Comp.HttpError.pt
+    , loginToDocspell = "Entrar no Docspell"
+    , username = "Nome de usuário"
+    , collectiveSlashLogin = "Coletivo / Login"
+    , password = "Senha"
+    , rememberMe = "Lembre-se de mim"
+    , loginPlaceholder = "Login"
+    , passwordPlaceholder = "Senha"
+    , loginButton = "Entrar"
+    , loginSuccessful = "Login realizado com sucesso"
+    , loginFailed = "Falha no login."
+    , noAccount = "Não tem uma conta?"
+    , signupLink = "Cadastre-se!"
+    , otpCode = "Código de autenticação"
+    , or = "Ou"
+    , oidcLogoutPending = "Você saiu do Docspell, mas ainda pode estar conectado ao seu provedor de autenticação! Certifique-se de sair de lá também ou faça login novamente clicando no link abaixo."
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Page.Dashboard exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Data.TimeZone exposing (TimeZone)
 import Messages.Basics
@@ -178,4 +178,35 @@ ja tz =
     , editDashboard = "ダッシュボードを編集"
     , dashboards = "ダッシュボード"
     , predefinedMessage = "このダッシュボードは削除できない事前定義されたものです。最初に保存したダッシュボードで置き換えられます。"
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { basics = Messages.Basics.pt
+    , bookmarkChooser = Messages.Comp.BookmarkChooser.pt
+    , notificationHookManage = Messages.Comp.NotificationHookManage.pt
+    , periodicQueryManage = Messages.Comp.PeriodicQueryTaskManage.pt tz
+    , sourceManage = Messages.Comp.SourceManage.pt
+    , shareManage = Messages.Comp.ShareManage.pt tz
+    , organizationManage = Messages.Comp.OrgManage.pt
+    , personManage = Messages.Comp.PersonManage.pt
+    , equipManage = Messages.Comp.EquipmentManage.pt
+    , tagManage = Messages.Comp.TagManage.pt
+    , folderManage = Messages.Comp.FolderManage.pt tz
+    , uploadForm = Messages.Comp.UploadForm.pt
+    , dashboard = Messages.Comp.DashboardView.pt tz
+    , dashboardManage = Messages.Comp.DashboardManage.pt
+    , defaultDashboard = Messages.Page.DefaultDashboard.pt
+    , accountScope = Messages.Data.AccountScope.pt
+    , manage = "Gerenciar"
+    , dashboardLink = "Painel"
+    , bookmarks = "Favoritos"
+    , misc = "Diversos"
+    , settings = "Configurações"
+    , documentation = "Documentação"
+    , uploadFiles = "Fazer upload de documentos"
+    , editDashboard = "Editar painel"
+    , dashboards = "Painéis"
+    , predefinedMessage = "Este painel é pré-definido e não pode ser excluído. Ele será substituído pelo primeiro que você salvar."
     }

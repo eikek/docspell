@@ -11,6 +11,7 @@ module Messages.Comp.ItemCardList exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -43,4 +44,10 @@ fr tz =
 ja : TimeZone -> Texts
 ja tz =
     { itemCard = Messages.Comp.ItemCard.ja tz
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { itemCard = Messages.Comp.ItemCard.pt tz
     }

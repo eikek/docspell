@@ -10,6 +10,7 @@ module Messages.Data.EquipmentUse exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.EquipmentUse exposing (EquipmentUse(..))
@@ -53,3 +54,13 @@ ja pu =
 
         Disabled ->
             "無効"
+
+
+pt : EquipmentUse -> String
+pt pu =
+    case pu of
+        Concerning ->
+            "Relacionado"
+
+        Disabled ->
+            "Desativado"

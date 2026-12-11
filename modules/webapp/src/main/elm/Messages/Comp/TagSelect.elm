@@ -11,6 +11,7 @@ module Messages.Comp.TagSelect exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Comp.ExpandCollapse
@@ -57,4 +58,13 @@ ja =
     , hideEmpty = "空の項目を非表示"
     , showEmpty = "空の項目を表示"
     , filterPlaceholder = "フィルター…"
+    }
+
+
+pt : Texts
+pt =
+    { expandCollapse = Messages.Comp.ExpandCollapse.pt
+    , hideEmpty = "Ocultar vazias"
+    , showEmpty = "Exibir vazias"
+    , filterPlaceholder = "Filtrar…"
     }

@@ -11,6 +11,7 @@ module Messages.Comp.TagDropdown exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -52,4 +53,12 @@ ja =
     { basics = Messages.Basics.ja
     , placeholder = "検索…"
     , noCategory = "カテゴリなし"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , placeholder = "Buscar…"
+    , noCategory = "Sem categoria"
     }

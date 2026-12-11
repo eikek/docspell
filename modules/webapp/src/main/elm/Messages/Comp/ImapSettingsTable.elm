@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.ImapSettingsTable exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Messages.Basics
 
@@ -42,4 +42,11 @@ ja : Texts
 ja =
     { basics = Messages.Basics.ja
     , hostPort = "ホスト/ポート"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , hostPort = "Host/Porta"
     }

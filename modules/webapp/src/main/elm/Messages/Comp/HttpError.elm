@@ -10,6 +10,7 @@ module Messages.Comp.HttpError exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -140,6 +141,25 @@ ja err =
             , notFound = "リクエストされたリソースが存在しません。"
             , invalidBody = \str -> "レスポンスのデコード中にエラーが発生しました: " ++ str
             , accessDenied = "アクセス拒否"
+            }
+    in
+    errorToString texts err
+
+
+pt : Http.Error -> String
+pt err =
+    let
+        texts =
+            { badUrl = \url -> "There is something wrong with this url: " ++ url
+            , timeout = "Ocorreu um tempo limite de rede."
+            , networkError = "Ocorreu um erro de rede."
+            , invalidResponseStatus =
+                \status ->
+                    "There was an invalid response status: " ++ String.fromInt status ++ "."
+            , invalidInput = "Entrada inválida ao processar a requisição."
+            , notFound = "O recurso solicitado não existe."
+            , invalidBody = \str -> "There was an error decoding the response: " ++ str
+            , accessDenied = "Acesso negado"
             }
     in
     errorToString texts err

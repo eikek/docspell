@@ -11,6 +11,7 @@ module Messages.Comp.FolderSelect exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Comp.ExpandCollapse
@@ -42,4 +43,10 @@ fr =
 ja : Texts
 ja =
     { expandCollapse = Messages.Comp.ExpandCollapse.ja
+    }
+
+
+pt : Texts
+pt =
+    { expandCollapse = Messages.Comp.ExpandCollapse.pt
     }

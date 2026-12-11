@@ -11,6 +11,7 @@ module Messages.Comp.CustomFieldInput exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 
@@ -55,4 +56,13 @@ ja =
     , errorNoNumber = "番号が指定されていません"
     , errorNoAmount = "金額が指定されていません"
     , errorNotANumber = \str -> "Not a number: " ++ str
+    }
+
+
+pt : Texts
+pt =
+    { errorNoValue = "Por favor, preencha um valor"
+    , errorNoNumber = "Nenhum número informado"
+    , errorNoAmount = "Nenhuma quantia informada"
+    , errorNotANumber = \str -> "Não é um número: " ++ str
     }

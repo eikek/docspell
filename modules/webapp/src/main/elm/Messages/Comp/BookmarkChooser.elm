@@ -11,6 +11,7 @@ module Messages.Comp.BookmarkChooser exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.AccountScope exposing (AccountScope(..))
@@ -59,4 +60,13 @@ ja =
     , userLabel = Messages.Data.AccountScope.ja User
     , collectiveLabel = Messages.Data.AccountScope.ja Collective
     , shareLabel = "共有"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , userLabel = Messages.Data.AccountScope.pt User
+    , collectiveLabel = Messages.Data.AccountScope.pt Collective
+    , shareLabel = "Compartilhamentos"
     }

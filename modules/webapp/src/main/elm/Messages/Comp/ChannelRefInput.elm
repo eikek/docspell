@@ -11,6 +11,7 @@ module Messages.Comp.ChannelRefInput exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -58,4 +59,13 @@ ja =
     , channelType = Messages.Data.ChannelType.ja
     , placeholder = "選択..."
     , noCategory = "チャンネルなし"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , channelType = Messages.Data.ChannelType.pt
+    , placeholder = "Escolher…"
+    , noCategory = "Nenhum canal"
     }

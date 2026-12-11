@@ -11,6 +11,7 @@ module Messages.Page.CollectiveSettings exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -119,4 +120,24 @@ ja tz =
     , size = "サイズ"
     , items = "アイテム"
     , submitSuccessful = "設定を保存しました。"
+    }
+
+
+pt : TimeZone -> Texts
+pt tz =
+    { basics = Messages.Basics.pt
+    , userManage = Messages.Comp.UserManage.pt tz
+    , collectiveSettingsForm = Messages.Comp.CollectiveSettingsForm.pt tz
+    , sourceManage = Messages.Comp.SourceManage.pt
+    , shareManage = Messages.Comp.ShareManage.pt tz
+    , httpError = Messages.Comp.HttpError.pt
+    , collectiveSettings = "Configurações do Coletivo"
+    , insights = "Insights"
+    , settings = "Configurações"
+    , users = "Usuários"
+    , user = "Usuário"
+    , collective = "Coletivo"
+    , size = "Tamanho"
+    , items = "Itens"
+    , submitSuccessful = "Configurações salvas."
     }

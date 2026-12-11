@@ -10,6 +10,7 @@ module Messages.Data.CustomFieldType exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Data.CustomFieldType exposing (CustomFieldType(..))
@@ -89,3 +90,22 @@ ja ft =
 
         Money ->
             "お金"
+
+
+pt : CustomFieldType -> String
+pt ft =
+    case ft of
+        Text ->
+            "Texto"
+
+        Numeric ->
+            "Numérico"
+
+        Date ->
+            "Data"
+
+        Boolean ->
+            "Booleano"
+
+        Money ->
+            "Monetário"

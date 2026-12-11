@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.NotificationChannelManage exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Http
 import Messages.Basics
@@ -127,4 +127,27 @@ ja =
     , updateChannel = "チャネルを更新"
     , deleteThisChannel = "このチャネルを削除"
     , reallyDeleteChannel = "本当にこのチャネルを削除しますか？"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , notificationForm = Messages.Comp.ChannelForm.pt
+    , notificationTable = Messages.Comp.NotificationChannelTable.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , channelType = Messages.Data.ChannelType.pt
+    , newChannel = "Novo canal"
+    , channelCreated = "Canal criado"
+    , channelUpdated = "Canal atualizado"
+    , channelDeleted = "Canal excluído"
+    , formInvalid = "Por favor, preencha todos os campos obrigatórios"
+    , integrate = "Integrar"
+    , intoDocspell = "ao Docspell"
+    , postRequestInfo = "O Docspell enviará requisições POST com payload JSON."
+    , notifyEmailInfo = "Receba notificações por e-mail."
+    , addChannel = "Adicionar novo canal"
+    , updateChannel = "Atualizar canal"
+    , deleteThisChannel = "Excluir este canal"
+    , reallyDeleteChannel = "Deseja realmente excluir este canal?"
     }

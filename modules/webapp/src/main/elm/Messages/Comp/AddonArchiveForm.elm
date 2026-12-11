@@ -11,6 +11,7 @@ module Messages.Comp.AddonArchiveForm exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -61,4 +62,13 @@ ja =
     , addonUrl = "アドオンURL"
     , addonUrlPlaceholder = "例: https://github.com/some-user/project/refs/tags/1.0.zip"
     , installInfoText = "リモートのアドオンZIPファイルのURLのみ対応しています。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , addonUrl = "URL do addon"
+    , addonUrlPlaceholder = "ex: https://github.com/some-user/project/refs/tags/1.0.zip"
+    , installInfoText = "Apenas URLs para arquivos zip de addons remotos são suportadas."
     }

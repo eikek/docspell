@@ -6,7 +6,7 @@
 
 
 module Messages.Data.BoxContent exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Data.BoxContent exposing (BoxContent(..))
 
@@ -81,4 +81,15 @@ ja =
         , statsBox = "統計ボックス"
         , messageBox = "メッセージボックス"
         , uploadBox = "アップロードボックス"
+        }
+
+
+pt : Texts
+pt =
+    updateForContent
+        { forContent = \_ -> ""
+        , queryBox = "Caixa de consulta"
+        , statsBox = "Caixa de estatísticas"
+        , messageBox = "Caixa de mensagens"
+        , uploadBox = "Caixa de envio"
         }

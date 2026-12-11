@@ -11,6 +11,7 @@ module Messages.Comp.OrgManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -86,4 +87,18 @@ ja =
     , reallyDeleteOrg = "本当にこの組織を削除しますか？"
     , deleteThisOrg = "この組織を削除"
     , correctFormErrors = "フォームの誤りを修正してください。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , orgForm = Messages.Comp.OrgForm.pt
+    , orgTable = Messages.Comp.OrgTable.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , newOrganization = "Nova organização"
+    , createNewOrganization = "Criar uma nova organização"
+    , reallyDeleteOrg = "Deseja realmente excluir esta organização?"
+    , deleteThisOrg = "Excluir esta organização"
+    , correctFormErrors = "Por favor, corrija os erros no formulário."
     }

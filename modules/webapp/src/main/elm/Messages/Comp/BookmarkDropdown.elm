@@ -11,6 +11,7 @@ module Messages.Comp.BookmarkDropdown exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -62,4 +63,14 @@ ja =
     , personal = "個人用"
     , collective = "共有用"
     , share = "共有"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , placeholder = "Favorito…"
+    , personal = "Pessoal"
+    , collective = "Coletivo"
+    , share = "Compartilhar"
     }

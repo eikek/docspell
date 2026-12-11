@@ -11,6 +11,7 @@ module Messages.App exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 
@@ -95,4 +96,21 @@ ja =
     , help = "ヘルプ"
     , newItemsArrived = "新しいアイテムが届きました！"
     , dashboard = "ダッシュボード"
+    }
+
+
+pt : Texts
+pt =
+    { collectiveProfile = "Perfil do Coletivo"
+    , userProfile = "Perfil do Usuário"
+    , lightDark = "Claro/Escuro"
+    , logout = "Sair"
+    , items = "Itens"
+    , manageData = "Gerenciar Dados"
+    , uploadFiles = "Enviar Arquivos"
+    , processingQueue = "Fila de Processamento"
+    , newInvites = "Novos convites"
+    , help = "Ajuda"
+    , newItemsArrived = "Novos itens chegaram!"
+    , dashboard = "Painel"
     }

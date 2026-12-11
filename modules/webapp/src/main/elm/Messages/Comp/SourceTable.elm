@@ -11,6 +11,7 @@ module Messages.Comp.SourceTable exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Messages.Basics
@@ -72,4 +73,16 @@ ja =
     , priority = "優先度"
     , id = "ID"
     , show = "表示"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , abbrev = "Abrev."
+    , enabled = "Ativado"
+    , counter = "Contador"
+    , priority = "Prioridade"
+    , id = "ID"
+    , show = "Exibir"
     }

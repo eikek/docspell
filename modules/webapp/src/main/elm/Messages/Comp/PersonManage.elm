@@ -11,6 +11,7 @@ module Messages.Comp.PersonManage exposing
     , fr
     , ja
     , gb
+    , pt
     )
 
 import Http
@@ -86,4 +87,18 @@ ja =
     , reallyDeletePerson = "このユーザーを本当に削除しますか？"
     , deleteThisPerson = "このユーザーを削除"
     , correctFormErrors = "フォームの入力内容を修正してください。"
+    }
+
+
+pt : Texts
+pt =
+    { basics = Messages.Basics.pt
+    , personForm = Messages.Comp.PersonForm.pt
+    , personTable = Messages.Comp.PersonTable.pt
+    , httpError = Messages.Comp.HttpError.pt
+    , newPerson = "Nova pessoa"
+    , createNewPerson = "Criar uma nova pessoa"
+    , reallyDeletePerson = "Realmente excluir esta pessoa?"
+    , deleteThisPerson = "Excluir esta pessoa"
+    , correctFormErrors = "Por favor, corrija os erros no formulário."
     }

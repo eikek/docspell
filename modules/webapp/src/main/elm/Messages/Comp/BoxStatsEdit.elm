@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxStatsEdit exposing (Texts, de, fr
-    , ja, gb)
+    , ja, gb, pt)
 
 import Messages.Comp.BoxSearchQueryInput
 
@@ -57,4 +57,14 @@ ja =
     , basicNumbers = "基本数値"
     , showLabel = "表示"
     , showItemCount = "アイテム数を表示"
+    }
+
+
+pt : Texts
+pt =
+    { searchQuery = Messages.Comp.BoxSearchQueryInput.pt
+    , fieldStatistics = "Estatísticas dos campos"
+    , basicNumbers = "Números básicos"
+    , showLabel = "Exibição"
+    , showItemCount = "Mostrar contagem de itens"
     }
