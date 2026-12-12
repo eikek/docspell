@@ -2,7 +2,7 @@ openapi: 3.0.0
 
 info:
   title: Docspell
-  version: 0.43.0
+  version: 0.44.0
   description: |
     This is the remote API to Docspell. Docspell is a free document
     management system focused on small groups or families.
@@ -219,7 +219,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicResult"
+                $ref: "#/components/schemas/UploadSubmitResult"
   /open/upload/item/{itemId}/{id}:
     post:
       operationId: "open-upload-to-item-by-source"
@@ -264,7 +264,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicResult"
+                $ref: "#/components/schemas/UploadSubmitResult"
 
   /admin/fts/reIndexAll:
     post:
@@ -380,7 +380,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicResult"
+                $ref: "#/components/schemas/UploadSubmitResult"
   /sec/upload/{itemId}:
     post:
       operationId: "sec-upload-to-item"
@@ -427,7 +427,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicResult"
+                $ref: "#/components/schemas/UploadSubmitResult"
 
   /sec/downloadAll/prefetch:
     post:
@@ -628,7 +628,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BasicResult"
+                $ref: "#/components/schemas/UploadSubmitResult"
   /open/integration/checkfile/{id}/{checksum}:
     get:
       operationId: "open-integration-checkfile-by-checksum"
@@ -3038,8 +3038,45 @@ paths:
       description: |
         Instead of returning the results of a query, uses it to return
         a summary.
+
+        The default stats profile is `full`, which preserves the
+        behavior of existing API clients. Prefer
+        `POST /sec/item/searchStats/{profile}` to select a profile
+        explicitly.
+
+        Profile precedence: path segment, then `statsProfile` in the
+        JSON body, then `full`.
+
+        | Profile | count | tagCloud | fieldStats | folderStats | dimension lists | fieldCount etc. |
+        |---------|-------|----------|------------|-------------|-----------------|-----------------|
+        | full | yes | yes | yes | yes | yes | no |
+        | general | yes | yes | empty | empty | empty | yes |
+        | fields | yes | empty | yes | empty | empty | no |
+
+        Empty arrays in the response do not imply zero items in the
+        database; they indicate that the selected profile does not
+        populate that section.
+
+        The optional `statsProfile` query parameter on this POST route
+        is deprecated; use a path segment instead. The query parameter
+        remains supported on GET.
       security:
         - authTokenHeader: []
+      parameters:
+        - name: statsProfile
+          in: query
+          required: false
+          deprecated: true
+          description: |
+            Deprecated on POST. Use `POST /sec/item/searchStats/{profile}`
+            or the `statsProfile` property in the request body instead.
+          schema:
+            type: string
+            format: statsprofile
+            enum:
+              - full
+              - general
+              - fields
       requestBody:
         content:
           application/json:
@@ -3060,12 +3097,64 @@ paths:
       summary: Get basic statistics about search results.
       description: |
         Instead of returning the results of a query, uses it to return
-        a summary.
+        a summary. Use the optional `statsProfile` query parameter to
+        select `full`, `general`, or `fields`. Defaults to `full`.
       security:
         - authTokenHeader: []
       parameters:
         - $ref: "#/components/parameters/q"
         - $ref: "#/components/parameters/searchMode"
+        - name: statsProfile
+          in: query
+          required: false
+          schema:
+            type: string
+            format: statsprofile
+            enum:
+              - full
+              - general
+              - fields
+      responses:
+        422:
+          description: BadRequest
+        200:
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchStats"
+
+  /sec/item/searchStats/{profile}:
+    post:
+      operationId: "sec-item-search-stats-profile-post"
+      tags: [ Item Search ]
+      summary: Get search statistics for a specific profile.
+      description: |
+        Same as `POST /sec/item/searchStats`, but the stats profile is
+        selected by path segment (`full`, `general`, or `fields`). The
+        path profile takes precedence over `statsProfile` in the JSON
+        body.
+
+        See `POST /sec/item/searchStats` for a description of what each
+        profile populates in the `SearchStats` response.
+      security:
+        - authTokenHeader: []
+      parameters:
+        - name: profile
+          in: path
+          required: true
+          schema:
+            type: string
+            format: statsprofile
+            enum:
+              - full
+              - general
+              - fields
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItemQuery"
       responses:
         422:
           description: BadRequest
@@ -4627,6 +4716,71 @@ paths:
               schema:
                 type: string
                 format: binary
+  /sec/file/{collectiveId}/{category}/{id}:
+    head:
+      operationId: "sec-file-check"
+      tags: [ Attachment ]
+      summary: Get headers for a file by its file key.
+      description: |
+        Get information about a binary file identified by its file
+        key parts (`collectiveId`, `category`, `id`). The collective
+        in the key must match the authenticated user's collective.
+      security:
+        - authTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/collectiveId"
+        - $ref: "#/components/parameters/category"
+        - $ref: "#/components/parameters/id"
+      responses:
+        422:
+          description: BadRequest
+        200:
+          description: Ok
+          headers:
+            Content-Type:
+              schema:
+                type: string
+            Content-Length:
+              schema:
+                type: integer
+                format: int64
+            ETag:
+              schema:
+                type: string
+            Content-Disposition:
+              schema:
+                type: string
+        404:
+          description: Not Found
+    get:
+      operationId: "sec-file-get"
+      tags: [ Attachment ]
+      summary: Download a file by its file key.
+      description: |
+        Get the binary file identified by its file key parts
+        (`collectiveId`, `category`, `id`). The collective in the key
+        must match the authenticated user's collective. This can be
+        used with file keys returned from the upload endpoints to
+        retrieve the original uploaded bytes before processing
+        finishes.
+      security:
+        - authTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/collectiveId"
+        - $ref: "#/components/parameters/category"
+        - $ref: "#/components/parameters/id"
+      responses:
+        422:
+          description: BadRequest
+        200:
+          description: Ok
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        404:
+          description: Not Found
   /sec/attachment/{id}/archive:
     head:
       operationId: "sec-attach-check-archive"
@@ -7167,6 +7321,19 @@ components:
           type: string
           description: |
             A query searching the contents of documents.
+        statsProfile:
+          type: string
+          format: statsprofile
+          enum:
+            - full
+            - general
+            - fields
+          default: full
+          description: |
+            Controls how much work searchStats performs. The full
+            profile returns all statistics; general returns counts
+            suitable for dashboard summaries; fields returns only
+            custom field statistics.
     MoveAttachment:
       description: |
         Data to move an attachment to another position.
@@ -7266,8 +7433,10 @@ components:
           format: glob
         language:
           description: |
-            The language used for text extraction and analysis when
-            processing mails.
+            The language for text extraction and analysis when
+            processing mails. Use **ISO 639-3** (3-letter codes) such
+            as `eng`, `deu`, `fra`; ISO 639-1 (2-letter) like `en`,
+            `de` and language names like `english` are also accepted.
           type: string
           format: language
         postHandleAll:
@@ -7566,7 +7735,10 @@ components:
           format: ident
     SearchStats:
       description: |
-        A summary of search results.
+        A summary of search results. All profiles return the same schema
+        shape, but only populate the sections relevant to the selected
+        stats profile. Empty arrays do not imply zero items in the
+        database.
       required:
         - count
         - tagCloud
@@ -7609,6 +7781,31 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/IdRefStats"
+        fieldCount:
+          type: integer
+          format: int32
+          description: |
+            Number of distinct non-numeric custom fields that have at
+            least one value on items matching the query. Only set by
+            the `general` stats profile.
+        orgCount:
+          type: integer
+          format: int32
+          description: |
+            Number of distinct correspondent organizations in results.
+            Populated by the general stats profile.
+        personCount:
+          type: integer
+          format: int32
+          description: |
+            Number of distinct persons (correspondent or concerned) in
+            results. Populated by the general stats profile.
+        equipCount:
+          type: integer
+          format: int32
+          description: |
+            Number of distinct equipment references in results.
+            Populated by the general stats profile.
 
     ItemInsights:
       description: |
@@ -8242,8 +8439,18 @@ components:
           type: string
           format: language
           description: |
-            The `language` of the document may be specified, otherwise
-            the one from settings is used.
+            The language of the document for processing (OCR, text
+            extraction, analysis). If not specified, the collective's
+            default language is used.
+
+            Use **ISO 639-3** (3-letter codes) such as `eng`, `deu`,
+            `fra`, `spa`. ISO 639-1 (2-letter) codes like `en`, `de`
+            and language names like `english`, `german` are also
+            accepted. Supported languages include German, English,
+            French, Italian, Spanish, Portuguese, Czech, Danish,
+            Finnish, Norwegian, Swedish, Russian, Romanian, Dutch,
+            Latvian, Japanese, Hebrew, Hungarian, Lithuanian, Polish,
+            Estonian, Ukrainian, Khmer, Slovak.
         attachmentsOnly:
           type: boolean
           default: false
@@ -8259,6 +8466,34 @@ components:
             Custom user data that gets threaded through the processing. Docspell
             ignores it completely, but will pass it to the outcome of processing
             to be able to react on it in addons or other ways.
+        priority:
+          type: string
+          format: priority
+          enum:
+            - high
+            - low
+          description: |
+            Processing priority for the upload jobs. If omitted, the endpoint
+            default applies (high for secured upload, source priority for open
+            upload, server config for integration).
+        process:
+          type: boolean
+          default: true
+          description: |
+            Whether to run the file processing pipeline (conversion, text
+            extraction/OCR, preview, analysis). Defaults to `true`. If
+            `false`, an item is still created and given metadata is
+            applied, but these stages are skipped. Final-process-item
+            addons still run unless `runAddons` is `false`. File
+            processing can be started later via the reprocess endpoints.
+        runAddons:
+          type: boolean
+          default: true
+          description: |
+            Whether to run final-process-item addons after creating the
+            item. Defaults to `true`. Addons receive `customData` from
+            the upload metadata. Set to `false` together with
+            `process: false` for a fully inert store-only upload.
 
     Collective:
       description: |
@@ -8292,6 +8527,11 @@ components:
         language:
           type: string
           format: language
+          description: |
+            Default document language for the collective. Use **ISO
+            639-3** (3-letter codes) like `eng`, `deu`, `fra`; ISO
+            639-1 (2-letter) like `en`, `de` and language names are
+            also accepted.
         integrationEnabled:
           type: boolean
           description: |
@@ -8401,6 +8641,10 @@ components:
         language:
           type: string
           format: language
+          description: |
+            Document language for uploads via this source. Use **ISO
+            639-3** (3-letter codes) like `eng`, `deu`, `fra`; ISO
+            639-1 (2-letter) and language names are also accepted.
         created:
           description: DateTime
           type: integer
@@ -8798,6 +9042,31 @@ components:
           type: boolean
         message:
           type: string
+    UploadSubmitResult:
+      description: |
+        Result of an upload. On success, `fileKeys` and `jobIds`
+        identify the stored files and submitted processing jobs. On
+        failure both lists are empty and not usable. File keys use the
+        form `collectiveId/category/fileId` (same as FileKey.toString).
+      required:
+        - success
+        - message
+        - fileKeys
+        - jobIds
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        fileKeys:
+          type: array
+          items:
+            type: string
+        jobIds:
+          type: array
+          items:
+            type: string
+            format: ident
     IdResult:
       description: |
         Some basic result of an operation with an ID as payload, if
@@ -8930,6 +9199,22 @@ components:
       name: id
       in: path
       description: An identifier
+      required: true
+      schema:
+        type: string
+    collectiveId:
+      name: collectiveId
+      in: path
+      description: The numeric collective id
+      required: true
+      schema:
+        type: string
+    category:
+      name: category
+      in: path
+      description: |
+        File category (e.g. attachmentsource, attachmentconvert,
+        previewimage)
       required: true
       schema:
         type: string

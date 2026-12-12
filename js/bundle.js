@@ -4664,8 +4664,8 @@ var $elm$core$String$split = F2(
 var $elm$json$Json$Decode$indent = function (str) {
 	return A2(
 		$elm$core$String$join,
-		'\n    ',
-		A2($elm$core$String$split, '\n', str));
+		'\u000A    ',
+		A2($elm$core$String$split, '\u000A', str));
 };
 var $elm$core$List$foldl = F3(
 	function (func, acc, list) {
@@ -4757,7 +4757,7 @@ var $elm$core$List$reverse = function (list) {
 var $elm$core$String$uncons = _String_uncons;
 var $elm$json$Json$Decode$errorOneOf = F2(
 	function (i, error) {
-		return '\n\n(' + ($elm$core$String$fromInt(i + 1) + (') ' + $elm$json$Json$Decode$indent(
+		return '\u000A\u000A(' + ($elm$core$String$fromInt(i + 1) + (') ' + $elm$json$Json$Decode$indent(
 			$elm$json$Json$Decode$errorToString(error))));
 	});
 var $elm$json$Json$Decode$errorToString = function (error) {
@@ -4782,7 +4782,7 @@ var $elm$json$Json$Decode$errorToStringHelp = F2(
 							return $elm$core$Char$isAlpha(_char) && A2($elm$core$String$all, $elm$core$Char$isAlphaNum, rest);
 						}
 					}();
-					var fieldName = isSimple ? ('.' + f) : ('[\'' + (f + '\']'));
+					var fieldName = isSimple ? ('.' + f) : ('[\u0027' + (f + '\u0027]'));
 					var $temp$error = err,
 						$temp$context = A2($elm$core$List$cons, fieldName, context);
 					error = $temp$error;
@@ -4833,7 +4833,7 @@ var $elm$json$Json$Decode$errorToStringHelp = F2(
 								$elm$core$List$length(errors)) + ' ways:'));
 							return A2(
 								$elm$core$String$join,
-								'\n\n',
+								'\u000A\u000A',
 								A2(
 									$elm$core$List$cons,
 									introduction,
@@ -4845,16 +4845,16 @@ var $elm$json$Json$Decode$errorToStringHelp = F2(
 					var json = error.b;
 					var introduction = function () {
 						if (!context.b) {
-							return 'Problem with the given value:\n\n';
+							return 'Problem with the given value:\u000A\u000A';
 						} else {
 							return 'Problem with the value at json' + (A2(
 								$elm$core$String$join,
 								'',
-								$elm$core$List$reverse(context)) + ':\n\n    ');
+								$elm$core$List$reverse(context)) + ':\u000A\u000A    ');
 						}
 					}();
 					return introduction + ($elm$json$Json$Decode$indent(
-						A2($elm$json$Json$Encode$encode, 4, json)) + ('\n\n' + msg));
+						A2($elm$json$Json$Encode$encode, 4, json)) + ('\u000A\u000A' + msg));
 			}
 		}
 	});
@@ -5848,15 +5848,15 @@ var $author$project$Search$main = $elm$browser$Browser$element(
 	{aN: $author$project$Search$init, aV: $author$project$Search$subscriptions, aX: $author$project$Search$update, aY: $author$project$Search$view});
 var $author$project$Feature$features = _List_fromArray(
 	[
-		{g: '\nEach account (a *collective*) can have multiple users that share the\nsame files. For example, everyone in your family can work with your\nfiles while using their own account with their own settings.\n', j: 'Multi-User per Account', k: 'img/user-feature.png'},
-		{g: '\nText is extracted from all files. For scanned documents/images, OCR is used by utilising tesseract. The text is analysed and is available for full-text search.\n', j: 'Text Extraction with OCR', k: 'img/ocr-feature.png'},
-		{g: '\nThe extracted text is analyzed using ML algorithms to find properties that can be annotated to your documents automatically.\n', j: 'Text Analysis', k: 'img/analyze-feature.png'},
-		{g: '\nDocspell can read many file types. ZIP and EML (e-mail file format) files are extracted and their contents imported.\n', j: 'Support for many files', k: 'img/filetype-feature.svg'},
-		{g: '\nAll files are converted to PDF. Don\'t worry about the originals. Original files are stored, too and can be downloaded untouched. When creating PDFs from image data (often returned from scanners), the resulting PDF contains the extracted text and is searchable.\n', j: 'Conversion to PDF', k: 'img/convertpdf-feature.svg'},
-		{g: '\nThe extracted text of all files and some properties, like names and notes, are available for full-text search. Full-text search can also be used to further constrain the results of the search-menu where you can search by tags, correspondent, etc.\n', j: 'Full-Text Search', k: 'img/fts-feature.png'},
-		{g: '\n\nUsers can define SMTP settings in the app and are then able to send items out via E-Mail. This is often useful to share with other people. There is e-mail-address completion from your address book, of course.\n\n', j: 'Send via E-Mail', k: 'img/sendmail-feature.png'},
-		{g: '\nUsers can define IMAP settings so that docspell can import their e-mails. This can be done periodically based on a schedule. Imported mails can be moved away into another folder or deleted.\n', j: 'Import Mailboxes', k: 'img/scanmailbox-feature.png'},
-		{g: '\nUsers can be notified by e-mail, Matrix or Gotify with documents resulting from a query that is executed periodically. Notifications can also be configured for specific events.\n', j: 'Notifications', k: 'img/notify-feature.png'}
+		{g: '\u000AEach account (a *collective*) can have multiple users that share the\u000Asame files. For example, everyone in your family can work with your\u000Afiles while using their own account with their own settings.\u000A', j: 'Multi-User per Account', k: 'img/user-feature.png'},
+		{g: '\u000AText is extracted from all files. For scanned documents/images, OCR is used by utilising tesseract. The text is analysed and is available for full-text search.\u000A', j: 'Text Extraction with OCR', k: 'img/ocr-feature.png'},
+		{g: '\u000AThe extracted text is analyzed using ML algorithms to find properties that can be annotated to your documents automatically.\u000A', j: 'Text Analysis', k: 'img/analyze-feature.png'},
+		{g: '\u000ADocspell can read many file types. ZIP and EML (e-mail file format) files are extracted and their contents imported.\u000A', j: 'Support for many files', k: 'img/filetype-feature.svg'},
+		{g: '\u000AAll files are converted to PDF. Don\u0027t worry about the originals. Original files are stored, too and can be downloaded untouched. When creating PDFs from image data (often returned from scanners), the resulting PDF contains the extracted text and is searchable.\u000A', j: 'Conversion to PDF', k: 'img/convertpdf-feature.svg'},
+		{g: '\u000AThe extracted text of all files and some properties, like names and notes, are available for full-text search. Full-text search can also be used to further constrain the results of the search-menu where you can search by tags, correspondent, etc.\u000A', j: 'Full-Text Search', k: 'img/fts-feature.png'},
+		{g: '\u000A\u000AUsers can define SMTP settings in the app and are then able to send items out via E-Mail. This is often useful to share with other people. There is e-mail-address completion from your address book, of course.\u000A\u000A', j: 'Send via E-Mail', k: 'img/sendmail-feature.png'},
+		{g: '\u000AUsers can define IMAP settings so that docspell can import their e-mails. This can be done periodically based on a schedule. Imported mails can be moved away into another folder or deleted.\u000A', j: 'Import Mailboxes', k: 'img/scanmailbox-feature.png'},
+		{g: '\u000AUsers can be notified by e-mail, Matrix or Gotify with documents resulting from a query that is executed periodically. Notifications can also be configured for specific events.\u000A', j: 'Notifications', k: 'img/notify-feature.png'}
 	]);
 var $author$project$Main$viewFeatureCount = 10;
 var $author$project$Main$init = function (flags) {
@@ -6727,14 +6727,14 @@ var $author$project$GetStarted$getStarted = function (_v0) {
 					[
 						$elm$html$Html$Attributes$class('my-4 markdown-view')
 					]),
-				'Docspell consists of several components. The easiest way to get started is probably to use docker and\n[docker-compose](https://docs.docker.com/compose/).'),
+				'Docspell consists of several components. The easiest way to get started is probably to use docker and\u000A[docker-compose](https://docs.docker.com/compose/).'),
 				A2(
 				$elm_explorations$markdown$Markdown$toHtml,
 				_List_fromArray(
 					[
 						$elm$html$Html$Attributes$class('my-4 markdown-view ')
 					]),
-				'1. Clone the github repository\n   ```bash\n   $ git clone https://github.com/docspell/docker docspell-docker\n   ```\n   Alternatively, [download](https://github.com/docspell/docker/archive/master.zip) the sources and extract the zip file.\n2. Change into the `docker-compose` directory:\n   ```bash\n   $ cd docspell-docker/docker-compose\n   ```\n3. Run `docker-compose up`:\n   ```bash\n   $ docker compose up -d\n   ```\n4. Goto <http://localhost:7880>, signup and login. When signing up,\n   choose the same name for collective and user. Then login\n   with this name and the password.\n5. (Optional) Create a folder `./docs/<collective-name>` (the name you\n   chose for the collective at registration) and place files in there\n   for importing them.\n\nThe `docker-compose.yml` file defines some environment variables to\nconfigure docspell. You can [modify](docs/configure) them as needed.\n    '),
+				'1. Clone the github repository\u000A   ```bash\u000A   $ git clone https://github.com/docspell/docker docspell-docker\u000A   ```\u000A   Alternatively, [download](https://github.com/docspell/docker/archive/master.zip) the sources and extract the zip file.\u000A2. Change into the `docker-compose` directory:\u000A   ```bash\u000A   $ cd docspell-docker/docker-compose\u000A   ```\u000A3. Run `docker-compose up`:\u000A   ```bash\u000A   $ docker compose up -d\u000A   ```\u000A4. Goto <http://localhost:7880>, signup and login. When signing up,\u000A   choose the same name for collective and user. Then login\u000A   with this name and the password.\u000A5. (Optional) Create a folder `./docs/<collective-name>` (the name you\u000A   chose for the collective at registration) and place files in there\u000A   for importing them.\u000A\u000AThe `docker-compose.yml` file defines some environment variables to\u000Aconfigure docspell. You can [modify](docs/configure) them as needed.\u000A    '),
 				A2(
 				$elm$html$Html$div,
 				_List_fromArray(
@@ -6743,7 +6743,7 @@ var $author$project$GetStarted$getStarted = function (_v0) {
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text('If you don\'t use docker, there are other ways that are '),
+						$elm$html$Html$text('If you don\u0027t use docker, there are other ways that are '),
 						$elm$html$Html$text('described in the relevant '),
 						A2(
 						$elm$html$Html$a,
