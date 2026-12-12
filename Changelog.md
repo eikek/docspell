@@ -6,38 +6,52 @@
 
 ### 🚀 Features
 
-- Add optional `process` and `runAddons` fields to upload metadata
-  (#3344). When `process` is `false`, create the item without
-  conversion/OCR/analysis; final-process-item addons still run unless
-  `runAddons` is `false`. Reprocess later if needed. The upload form
-  exposes both as checkboxes.
-- Upload endpoints now return `fileKeys` and `jobIds` so clients can track
-  submitted files and processing jobs immediately.
-- Add secured endpoint to download files by file key for retrieving uploaded
-  bytes before processing finishes.
-- Add optional `priority` field to upload metadata (`ItemUploadMeta`) for
-  setting job processing priority per upload
+- feat: allow store-only uploads via process metadata flag @tiborrr (#3346)
+  - Add optional `process` and `runAddons` fields to upload metadata
+    (#3344). When `process` is `false`, create the item without
+    conversion/OCR/analysis; final-process-item addons still run unless
+    `runAddons` is `false`. Reprocess later if needed. The upload form
+    exposes both as checkboxes.
+- Feat/upload api immediate document @tiborrr (#3338)
+  - Upload endpoints now return `fileKeys` and `jobIds` so clients can track
+    submitted files and processing jobs immediately.
+  - Add secured endpoint to download files by file key for retrieving uploaded
+    bytes before processing finishes.
+- feat: add optional `priority` to upload metadata @tiborrr (#3323)
+  - Add optional `priority` field to upload metadata (`ItemUploadMeta`) for
+    setting job processing priority per upload
 - Add `statsProfile` to search stats (`full`, `general`, `fields`). The
   dashboard uses lighter `general` and `fields` requests instead of
-  repeating the full statistics query.
+  repeating the full statistics query. @tiborrr (#3322)
+- feat(webapp): improve login feedback transitions and dashboard loading states @rafaael1 (#3376)
+- feat(webapp): add Portuguese (Brazil) (pt) UI language @rafaael1 (#3373)
+- feat(webapp): add Japanese (ja) UI language @katsushi2441 (#3349)
+- Allow configuration of hikari pool size @jjkrone (#3211)
+- Add env vars to docker addons @tiborrr (#3274)
 
 ### 🐛 Bug Fixes
 
 - Cap fulltext search materialization into the temp `fts_result` table
   relative to the requested page size (hard max 5000). Broad
   `content:` queries no longer pull hundreds of thousands of Solr hits
-  into Postgres before paging (#3377).
-- Improve performance of custom field statistics on large databases by
-  scoping `custom_field_value` lookups to matching items only.
-- Migrate office conversion from deprecated `unoconv` to
+  into Postgres before paging @tiborrr (#3378).
+- Improve performance of searchStats query by splitting into profiles @tiborrr (#3322)
+  - Improve performance of custom field statistics on large databases
+    by scoping `custom_field_value` lookups to matching items only.
+- fix(joex): migrate office conversion to out-of-band unoserver @tiborrr (#3347)
+  - Migrate office conversion from deprecated `unoconv` to
   [unoserver](https://github.com/unoconv/unoserver/) / `unoconvert`
   (#3345, #3293). The HOCON key `docspell.joex.convert.unoconv` is
   kept for compatibility; the default program/args now call
-  `unoconvert`. Optional `host`/`port` point the client at a remote
-  or sidecar unoserver. **Breaking:** joex no longer expects
-  `unoconv -l`; run `unoserver` out of band (systemd, Compose, Helm)
-  and install `unoconvert` on the joex host. Official Docker provides
-  a separate unoserver service.
+  `unoconvert`. Optional `host`/`port` point the client at a remote or
+  sidecar unoserver. **Breaking:** joex no longer expects `unoconv
+  -l`; run `unoserver` out of band (systemd, Compose, Helm) and
+  install `unoconvert` on the joex host. Official Docker provides a
+  separate unoserver service.
+- fix(backend): check addon URL allow-list before download @tiborrr (#3370)
+- fix(common): destroy timed-out processes before joining log fibers @tiborrr (#3360)
+- Fix restserver node registration to use internal-url for housekeeping @tiborrr (#3339)
+
 
 ### 💚 Maintenance
 
@@ -46,6 +60,9 @@
 - Document search stats profiles in the OpenAPI spec. The `general`
   profile still computes tag clouds; it omits dimension list aggregates
   and heavy field statistics.
+- Update flake and JDK to 21 @eikek (#3381)
+- Add documentation on how to use language in the upload endpoint @tiborrr (#3278)
+
 
 ## v0.43.0
 
