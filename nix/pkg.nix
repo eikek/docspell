@@ -2,16 +2,16 @@
   stdenv,
   bash,
   fetchzip,
-  jdk17,
+  jdk,
 }: let
-  version = "0.43.0";
+  version = "0.44.0";
   server = {
     url = "https://github.com/eikek/docspell/releases/download/v${version}/docspell-restserver-${version}.zip";
-    sha256 = "sha256-9qK0WcCbHNc8Z36hc6DXQrWCv3+WuG7+/UIs0Uqv8DA=";
+    sha256 = "sha256-YS0Nsz93VibZsEiDHD3owW/UoQX90j/0Ey4LxgNoci8=";
   };
   joex = {
     url = "https://github.com/eikek/docspell/releases/download/v${version}/docspell-joex-${version}.zip";
-    sha256 = "sha256-6BE+QgFkL7FimqwCw68/JAGg8PiERjNF4McV8FTWHMg=";
+    sha256 = "sha256-vhXhDw9bjKNfVRAyowPsFrFOul3IVc5vvQ22FYoAkZ0=";
   };
 in {
   docspell-restserver = stdenv.mkDerivation {
@@ -19,7 +19,7 @@ in {
     pname = "docspell-restserver";
 
     src = fetchzip server;
-    buildInputs = [jdk17];
+    buildInputs = [jdk];
     buildPhase = "true";
 
     installPhase = ''
@@ -27,7 +27,7 @@ in {
       cp -R * $out/docspell-restserver-${version}/
       cat > $out/bin/docspell-restserver <<-EOF
       #!${bash}/bin/bash
-      $out/docspell-restserver-${version}/bin/docspell-restserver -java-home ${jdk17} "\$@"
+      $out/docspell-restserver-${version}/bin/docspell-restserver -java-home ${jdk} "\$@"
       EOF
       chmod 755 $out/bin/docspell-restserver
     '';
@@ -38,7 +38,7 @@ in {
     pname = "docspell-joex";
 
     src = fetchzip joex;
-    buildInputs = [jdk17];
+    buildInputs = [jdk];
     buildPhase = "true";
 
     installPhase = ''
@@ -46,7 +46,7 @@ in {
       cp -R * $out/docspell-joex-${version}/
       cat > $out/bin/docspell-joex <<-EOF
       #!${bash}/bin/bash
-      $out/docspell-joex-${version}/bin/docspell-joex -java-home ${jdk17} "\$@"
+      $out/docspell-joex-${version}/bin/docspell-joex -java-home ${jdk} "\$@"
       EOF
       chmod 755 $out/bin/docspell-joex
     '';

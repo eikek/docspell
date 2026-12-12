@@ -2,7 +2,7 @@
 
 ## v0.44.0
 
-*Unreleased*
+*Dec 12, 2026*
 
 ### 🚀 Features
 
