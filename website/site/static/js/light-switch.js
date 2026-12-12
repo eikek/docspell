@@ -6,12 +6,12 @@ var loadTheme = function() {
         (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
         if (syntaxCss) {
-            syntaxCss.href = "/syntax-dark.css";
+            syntaxCss.href = "/giallo-dark.css";
         }
     } else {
         document.documentElement.classList.remove('dark');
         if (syntaxCss) {
-            syntaxCss.href = "/syntax-light.css";
+            syntaxCss.href = "/giallo-light.css";
         }
     }
 }

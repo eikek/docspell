@@ -14,12 +14,12 @@ from the default config.
 
 ## Rest Server
 
-{{ incl_conf(path="templates/shortcodes/server.conf") }}
+{{ <incl_conf path="templates/shortcodes/server.conf" /> }}
 
 
 ## Joex
 
-{{ incl_conf(path="templates/shortcodes/joex.conf") }}
+{{ <incl_conf path="templates/shortcodes/joex.conf" /> }}
 
 
 ## Environment Variables
@@ -47,4 +47,4 @@ DOCSPELL_JOEX_SCHEDULER_NAME=joex2
 The listing below shows all possible variables and their default
 values.
 
-{{ incl_conf(path="templates/shortcodes/config.env.txt") }}
+{{ <incl_conf path="templates/shortcodes/config.env.txt" /> }}

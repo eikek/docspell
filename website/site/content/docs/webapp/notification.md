@@ -34,7 +34,7 @@ these channels:
 - [Gotify](https://gotify.net)
 
 <div class="justify-center flex">
-{{ imgnormal2(light="notification-01.png", dark="notification-01_dark.png", width="250px") }}
+{{ <imgnormal2 light="notification-01.png" dark="notification-01_dark.png" width="250px" /> }}
 </div>
 
 
@@ -51,7 +51,7 @@ You can find the room id in your room settings under "Advanced" in
 Element. The access key is in your user settings under tab "Help &
 About" in Element.
 
-{{ figure2(light="notification-02.png", dark="notification-02_dark.png") }}
+{{ <figure2 light="notification-02.png" dark="notification-02_dark.png" /> }}
 
 ### Gotify
 
@@ -61,7 +61,7 @@ applications to your devices.
 
 It requires only your gotify url and the application secret.
 
-{{ figure2(light="notification-03.png", dark="notification-03_dark.png") }}
+{{ <figure2 light="notification-03.png" dark="notification-03_dark.png" /> }}
 
 
 ### E-Mail
@@ -87,7 +87,7 @@ Docspell.
 
 You need to choose which events you are interested in.
 
-{{ figure2(light="notification-04.png", dark="notification-04_dark.png") }}
+{{ <figure2 light="notification-04.png" dark="notification-04_dark.png" /> }}
 
 You can do so by selecting multiple event types or by clicking the
 *Notify on all events* checkbox.
@@ -125,7 +125,7 @@ good way is to look at the sample events for the *HTTP Request*
 channel. These show the exact JSON structure that this filter is
 applied to (that applies to every channel).
 
-{{ figure2(light="notification-05.png", dark="notification-05_dark.png") }}
+{{ <figure2 light="notification-05.png" dark="notification-05_dark.png" /> }}
 
 As an example: Choose the event *TagsChanged* and this filter
 expression: `content.added,removed.category=document_type` to be
@@ -135,11 +135,11 @@ notified whenever a tag is added or removed whose category is
 Please see [this page](@/docs/jsonminiquery/_index.md) for details
 about it.
 
-{% infobubble(title="Note") %}
+{% <infobubble title="Note"> %}
 The webhook feature is still experimental. It starts out with only a
 few events to choose from and the JSON structure of events might
 change in next versions.
-{% end %}
+{% </infobubble> %}
 
 # Periodic Queries
 
@@ -152,7 +152,7 @@ items tagged *Todo* etc.
 
 ## Due Items Task
 
-{{ figure2(light="notification-06.png", dark="notification-06_dark.png") }}
+{{ <figure2 light="notification-06.png" dark="notification-06_dark.png" /> }}
 
 The settings allow to customize the query for searching items. You can
 choose to only include items that have one or more tags (these are
@@ -186,7 +186,7 @@ selecting the items via form elements, you can define a custom
 [query](@/docs/query/_index.md) and optionally in combination with a
 [bookmark](@/docs/webapp/bookmarks.md).
 
-{{ figure2(light="notification-07.png", dark="notification-07_dark.png") }}
+{{ <figure2 light="notification-07.png" dark="notification-07_dark.png" /> }}
 
 ### Schedule
 

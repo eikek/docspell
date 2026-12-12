@@ -76,7 +76,7 @@ about the current item. If it is run at processing time, it includes
 all information gathered so far by Docspell.
 
 **Example**
-{{ incl_json(path="templates/shortcodes/item-data") }}
+{{ <incl_json path="templates/shortcodes/item-data" /> }}
 
 
 ### `ITEM_ARGS_JSON`
@@ -89,7 +89,7 @@ file.
 *This is only available for uploads. Trigger `final-process-item`.*
 
 **Example**
-{{ incl_json(path="templates/shortcodes/item-args") }}
+{{ <incl_json path="templates/shortcodes/item-args" /> }}
 
 
 ### `ITEM_ORIGINAL_JSON` and `ITEM_PDF_JSON`
@@ -99,7 +99,7 @@ properties about a file - either the original file or the converted
 pdf. The structure is the same.
 
 **Example**
-{{ incl_json(path="templates/shortcodes/file-meta") }}
+{{ <incl_json path="templates/shortcodes/file-meta" /> }}
 
 
 
@@ -167,7 +167,7 @@ parts are optional, you don't need to return the complete structure. Just
 returning `commands` or only `files` is ok.
 
 **Example**
-{{ incl_json(path="templates/shortcodes/addon-output") }}
+{{ <incl_json path="templates/shortcodes/addon-output" /> }}
 
 
 # Descriptor

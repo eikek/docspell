@@ -121,7 +121,7 @@ There is always the preference to use jvm internal libraries in order
 to be more platform independent and to reduce external dependencies.
 But this is not always possible (like doing OCR).
 
-{{ figure(file="process-files.png") }}
+{{ <figure file="process-files.png" /> }}
 
 ### Conversion
 

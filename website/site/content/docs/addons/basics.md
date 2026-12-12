@@ -12,22 +12,22 @@ Addons allow to execute custom software within a defined context in
 Docspell. The idea is to be able to support new features and amend
 existing ones.
 
-{% warningbubble(title="Experimental") %} Addons are considered
+{% <warningbubble title="Experimental"> %} Addons are considered
 experimental. The interaction between addons and Docspell is still
 subject to change.
 
 The intended audience for addons are developers (to create addons) and
 technically inclined users to install, configure and use them.
-{% end %}
+{% </warningbubble> %}
 
 Despite the warning above, addons are a nice way to amend your
 docspell server with new things, you are encouraged to try it out and
 give feedback ;-).
 
-{% infobubble(title="Enable addons manually") %}
+{% <infobubble title="Enable addons manually"> %}
 Addons are disabled by default. They must be enabled in the config
 file of the restserver!
-{% end %}
+{% </infobubble> %}
 
 
 ## What is an Addon?
@@ -96,7 +96,7 @@ Addons must be installed and then configured in order before they can
 be used. [Using Addons](@/docs/addons/using.md) describes this
 perspective.
 
-{{ buttonright(href="/docs/addons/using", text="More…") }}
+{{ <buttonright href="/docs/addons/using" text="More…" /> }}
 
 ## Control how addons are run
 
@@ -105,7 +105,7 @@ run](@/docs/addons/control.md). Since addons are arbitrary programs,
 potentially downloaded from the internet, they can be run in a
 restricted environment.
 
-{{ buttonright(href="/docs/addons/control", text="More…") }}
+{{ <buttonright href="/docs/addons/control" text="More…" /> }}
 
 
 ## Write custom addons
@@ -114,7 +114,7 @@ Finally, [writing addons](@/docs/addons/writing.md) requires (among
 other things) to know how to interact with Docspell and what package
 format is expected.
 
-{{ buttonright(href="/docs/addons/writing", text="More…") }}
+{{ <buttonright href="/docs/addons/writing" text="More…" /> }}
 
 
 

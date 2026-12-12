@@ -9,15 +9,11 @@ compile_sass = true
 build_search_index = true
 default_language = "en"
 
-[markdown]
-highlight_code = true
-#light: ayu-light, OneHalfLight, base16-ocean-light
-highlight_theme = "css"
+[markdown.highlighting]
+style = "class"
+light_theme = "gruvbox-light-medium"
+dark_theme = "gruvbox-dark-medium"
 
-highlight_themes_css = [
-  { theme = "gruvbox-dark", filename = "syntax-dark.css" },
-  { theme = "base16-ocean-light", filename = "syntax-light.css" }
-]
 
 [link_checker]
 external_level = "warn"

@@ -25,6 +25,7 @@ Even if you don't speak Japanese, you have probably realized that this is not ve
 
 To solve this problem, we need to make use of custom argument mappings. In the default docspell Joex file, there are two existing custom mappings for Japanese (`jpn`) and Vertical Japanese (`jpn_vert`). Let's take a look at the default OCRmyPDF mapping below:
 
+{% raw %}
 ```bash
     ocrmypdf = {
       enabled = true
@@ -57,6 +58,7 @@ To solve this problem, we need to make use of custom argument mappings. In the d
         }
 
 ```
+{% endraw %}
 
 OCRmyPDF is used anytime you upload a PDF document. Here we see (2) custom mappings. The mapping for `jpn_vert` includes options such as `--tesseract-pageesgmode=5`. Page segmentation mode 5 helps with reading vertical text and sets the expected page layout. The mapping for `jpn` and `jpn_vert` both have `--output-type` set to accept PDF rather than the default PDF/A. This is to help read files that may have special encoding schemes and reduce them to PDF so that they can be read with more compatibility.
 

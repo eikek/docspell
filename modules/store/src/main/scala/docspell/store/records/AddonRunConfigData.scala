@@ -16,6 +16,7 @@ import docspell.store.qb.DSL._
 import docspell.store.qb._
 
 import doobie._
+import doobie.implicits._
 
 case class AddonRunConfigData(
     runConfig: RAddonRunConfig,

@@ -4,7 +4,7 @@
         "src/main/elm",
         "target/elm-src"
     ],
-    "elm-version": "0.19.1",
+    "elm-version": "0.19.2",
     "dependencies": {
         "direct": {
             "CurrySoftware/elm-datepicker": "4.0.0",

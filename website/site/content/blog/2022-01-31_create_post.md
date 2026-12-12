@@ -145,29 +145,33 @@ checks for dead links).
 There are small templates available to format a basic info or warning
 box message.
 
+{% raw %}
 ```markdown
-{%/* infobubble(title="My Title") */%}
+{% <infobubble title="My Title"> %}
 Your content here ….
-{%/* end */%}
+{% </infobubble> %}
 ```
+{% endraw %}
 
 For a box more styled like a warning, replace `info` with `warning`.
 
+{% raw %}
 ```markdown
-{%/* warningbubble(title="My Title") */%}
+{% <warningbubble title="My Title"> %}
 Your content here ….
-{%/* end */%}
+{% </warningbubble> %}
 ```
+{% endraw %}
 
 This will render into:
 
-{% infobubble(title="My Title") %}
+{% <infobubble title="My Title"> %}
 Your content here ….
-{% end %}
+{% </infobubble> %}
 
-{% warningbubble(title="My Title") %}
+{% <warningbubble title="My Title"> %}
 Your content here ….
-{% end %}
+{% </warningbubble> %}
 
 ### Summary
 
@@ -234,9 +238,11 @@ See the effect when changing the theme:
 This can be done via a template if the file is next to the markdown
 file in the same directory:
 
+{% raw %}
 ```markdown
-{{/* figure2(light="light-image.jpg", dark="dark-image.jpg") */}}
+{{ <figure2 light="light-image.jpg" dark="dark-image.jpg" /> }}
 ```
+{% endraw %}
 
 <div class="text-sm text-right opacity-80">
 Pictures are from <a href="https://unsplash.com" target="_blank">Unsplash</a>.

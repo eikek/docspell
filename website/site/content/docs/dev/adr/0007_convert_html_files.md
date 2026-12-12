@@ -22,7 +22,7 @@ Since Docspell is free software, the tools must also be free.
 
 Native (firefox) view:
 
-{{ figure(file="example-html-native.jpg") }}
+{{ <figure file="example-html-native.jpg" /> }}
 
 I downloaded the HTML file to disk together with its resources (using
 *Save as...* in the browser).
@@ -30,9 +30,9 @@ I downloaded the HTML file to disk together with its resources (using
 
 ## Pandoc
 
-{{ figure(file="example-html-pandoc-latex.jpg") }}
+{{ <figure file="example-html-pandoc-latex.jpg" /> }}
 
-{{ figure(file="example-html-pandoc-html.jpg") }}
+{{ <figure file="example-html-pandoc-html.jpg" /> }}
 
 Not showing the version using `context` pdf-engine, since it looked
 very similiar to the latex variant.
@@ -40,13 +40,13 @@ very similiar to the latex variant.
 
 ## wkhtmltopdf
 
-{{ figure(file="example-html-wkhtmltopdf.jpg") }}
+{{ <figure file="example-html-wkhtmltopdf.jpg" /> }}
 
 
 ## Unoconv
 
 
-{{ figure(file="example-html-unoconv.jpg") }}
+{{ <figure file="example-html-unoconv.jpg" /> }}
 
 
 # Decision Outcome

@@ -7,8 +7,8 @@
 package docspell.common
 
 import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
+import java.net.{URI, URL}
 
 import cats.data.NonEmptyList
 import cats.effect.Resource
@@ -62,7 +62,7 @@ case class LenientUri(
     }
 
   def toJavaUrl: Either[String, URL] =
-    Either.catchNonFatal(new URL(asString)).left.map(_.getMessage)
+    Either.catchNonFatal(URI.create(asString).toURL).left.map(_.getMessage)
 
   def open[F[_]: Sync]: Either[String, Resource[F, HttpURLConnection]] =
     toJavaUrl.map { url =>
@@ -74,7 +74,7 @@ case class LenientUri(
 
   def readURL[F[_]: Sync](chunkSize: Int): Stream[F, Byte] =
     Stream
-      .emit(Either.catchNonFatal(new URL(asString)))
+      .emit(Either.catchNonFatal(URI.create(asString).toURL))
       .covary[F]
       .rethrow
       .flatMap(url =>

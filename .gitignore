@@ -15,6 +15,7 @@ _site/
 /website/site/static/js/bundle.js
 /website/site/static/styles.css
 /website/site/static/syntax-*.css
+/website/site/static/giallo-*.css
 /website/site/static/webfonts/
 /website/site/static/files/*.woff*
 /website/site/static/examples/

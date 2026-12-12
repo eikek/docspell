@@ -11,7 +11,7 @@ You can install via zip or deb archives. Please see the
 ## Using zip files
 
 1. Download the two files:
-   {{ zip_files() }}
+   {{ <zip_files /> }}
 
 2. Unzip both files:
    ``` bash
@@ -47,7 +47,7 @@ on a Debian system.
 
 Packages are also provided at the release page:
 
-{{ deb_files() }}
+{{ <deb_files /> }}
 
 The DEB packages can be installed on Debian, or Debian based Distros:
 

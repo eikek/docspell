@@ -38,7 +38,7 @@ can be achieved with other MTAs.
 
 Here is the example config file for exim:
 
-{{ incl_conf(path="templates/shortcodes/sample-exim.conf") }}
+{{ <incl_conf path="templates/shortcodes/sample-exim.conf" /> }}
 
 
 Exim has good [documentation](https://www.exim.org/docs.html), look
@@ -161,7 +161,7 @@ Connection closed by foreign host.
 
 The mail is processed and results in an item:
 
-{{ figure(file="exim-mail.png") }}
+{{ <figure file="exim-mail.png" /> }}
 
 However, if a mail is to an unknown collective or not to the
 configured local domain, the server rejects it immediately:

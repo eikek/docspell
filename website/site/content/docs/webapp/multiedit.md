@@ -14,7 +14,7 @@ changing into "select mode". This changes the view slightly by
 changing the menu to the main area and the item cards have a dashed
 border:
 
-{{ figure2(light="multiedit-01.png", dark="multiedit-01_dark.png") }}
+{{ <figure2 light="multiedit-01.png" dark="multiedit-01_dark.png" /> }}
 
 Then select items by clicking on the card. You can also change the
 search form and add more items to the selection. The top left shows
@@ -22,7 +22,7 @@ how many items are selected and allows to select and deselect all
 visible items. Selected items are displayed grey-ed out with a big
 check icon. Clicking this icon deselects the item.
 
-{{ figure2(light="multiedit-02.png", dark="multiedit-02_dark.png") }}
+{{ <figure2 light="multiedit-02.png" dark="multiedit-02_dark.png" /> }}
 
 
 ## Choose an Action: Edit
@@ -31,12 +31,12 @@ Once all desired items are selected, choose an action. Currently you
 can edit or delete them. When clicking "edit", the left side menu
 changes to a form for changing the metadata:
 
-{{ figure2(light="multiedit-03.png", dark="multiedit-03_dark.png") }}
+{{ <figure2 light="multiedit-03.png" dark="multiedit-03_dark.png" /> }}
 
 Changing the metadata in that form immediately applies it to all
 selected items. You can change the selection anytime.
 
-{{ figure2(light="multiedit-04.png", dark="multiedit-04_dark.png") }}
+{{ <figure2 light="multiedit-04.png" dark="multiedit-04_dark.png" /> }}
 
 
 If you are done, just click on the *Close* button or the icon from the

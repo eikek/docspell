@@ -120,14 +120,14 @@ When using the provided `docker-compose.yml` setup, SOLR is already setup.
 
 SOLR must be reachable from all joex and all rest server components.
 
-{% infobubble(title="Multiple fulltext search backends") %}
+{% <infobubble title="Multiple fulltext search backends"> %}
 
 Docspell can also use
 [PostgreSQL](@/docs/configure/fulltext-search.md#postgresql) as its
 fulltext search backend. This is not as powerful, but doesn't require
 to install SOLR.
 
-{% end %}
+{% </infobubble> %}
 
 
 # Database

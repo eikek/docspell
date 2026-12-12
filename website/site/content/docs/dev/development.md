@@ -5,30 +5,33 @@ weight = 20
 
 # Setup / Tips
 
-## Starting Servers with `reStart`
+## Starting Servers with `bgRun`
 
-When developing, it's very convenient to use the [revolver sbt
-plugin](https://github.com/spray/sbt-revolver). Start the sbt console
-and then run:
+When developing, the servers can be started in the background from
+within the sbt shell using sbt's built-in `bgRun` task. Start the sbt
+console and then run:
 
 ```
-sbt:docspell-root> restserver/reStart
+sbt:docspell-root> restserver/bgRun
 ```
 
 This starts a REST server. Once this started up, type:
 
 ```
-sbt:docspell-root> joex/reStart
+sbt:docspell-root> joex/bgRun
 ```
 
-if also a joex component is required. Prefixing the commads with `~`,
-results in recompile+restart once a source file is modified.
-
-It is possible to start both in the root project:
+if also a joex component is required. Both run in a forked JVM, so the
+sbt shell stays usable. Running jobs can be listed and stopped:
 
 ```
-sbt:docspell-root> reStart
+sbt:docspell-root> bgJobs
+sbt:docspell-root> bgStop <id>
 ```
+
+To pick up code changes, stop the server with `bgStop` and start it
+again with `bgRun`. The restserver listens for a debugger on port
+5050, joex on port 5051.
 
 
 ## Custom config file
@@ -234,7 +237,7 @@ long task.
 
 To speed things up when only developing the frontend, a bash script is
 provided in `project/dev-ui-build.sh`. Start the `restserver` once,
-using `restserver/reStart` task as described above. Then run this
+using the `restserver/bgRun` task as described above. Then run this
 script in the source root. It will watch elm files and the css file
 and re-compiles only on change writing the resulting files in the
 correct locations so they get picked up by the restserver.
@@ -254,7 +257,8 @@ starting the restserver:
 
 ``` bash
 $ export DOCSPELL_ENV=dev
-$ sbt "restserver/reStart"
+$ sbt
+sbt:docspell-root> restserver/bgRun
 ```
 
 # Developing Backend

@@ -17,7 +17,7 @@ job executor has just created are initially marked as *New*. The
 option *Inbox* in the left search menu can be used to select only new
 items:
 
-{{ figure2(light="docspell-curate-1.png", dark="docspell-curate-1_dark.png") }}
+{{ <figure2 light="docspell-curate-1.png" dark="docspell-curate-1_dark.png" /> }}
 
 Then you can go through all new items and check their metadata: Click
 on the first item to open the detail view. This shows the documents
@@ -33,7 +33,7 @@ select another one by clicking its name in the suggestion list. In
 state *New* the left menu is fully expanded so you see all suggestions
 immediatly.
 
-{{ figure2(light="docspell-curate-3.png", dark="docspell-curate-3_dark.png") }}
+{{ <figure2 light="docspell-curate-3.png" dark="docspell-curate-3_dark.png" /> }}
 
 
 When you change something in the form, it is immediatly applied.
@@ -42,7 +42,7 @@ It is also possible to change tags and folders in the list view via
 drag&drop.
 
 <div class="flex items-center justify-center">
-  {{ imgnormal2(light="drop-tag.png", dark="drop-tag_dark.png", width="500px") }}
+  {{ <imgnormal2 light="drop-tag.png" dark="drop-tag_dark.png" width="500px" /> }}
 </div>
 
 ## Confirm
@@ -54,7 +54,7 @@ before. You can always go back by clicking the *Unconfirm* button at
 the right of the menu bar.
 
 
-{{ figure2(light="docspell-curate-5.png", dark="docspell-curate-5_dark.png") }}
+{{ <figure2 light="docspell-curate-5.png" dark="docspell-curate-5_dark.png" /> }}
 
 
 ## Proceed with next item
@@ -65,4 +65,4 @@ keep the current view, so you can continue checking the data. If you
 are on the last item, the view switches to the listing view when
 clicking *Next*.
 
-{{ figure2(light="docspell-curate-6.png", dark="docspell-curate-6_dark.png") }}
+{{ <figure2 light="docspell-curate-6.png" dark="docspell-curate-6_dark.png" /> }}

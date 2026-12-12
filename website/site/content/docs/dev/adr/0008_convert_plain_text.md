@@ -133,10 +133,10 @@ def renderMarkdown(): ExitCode = {
 Then run the result through `wkhtmltopdf`.
 
 Markdown file:
-{{ figure(file="example-md-java.jpg") }}
+{{ <figure file="example-md-java.jpg" /> }}
 
 TXT file:
-{{ figure(file="example-txt-java.jpg") }}
+{{ <figure file="example-txt-java.jpg" /> }}
 
 
 ## pandoc
@@ -148,16 +148,16 @@ pandoc -f markdown -t html -o test.pdf microsite/docs/doc.md
 ```
 
 Markdown/Latex:
-{{ figure(file="example-md-pandoc-latex.jpg") }}
+{{ <figure file="example-md-pandoc-latex.jpg" /> }}
 
 Markdown/Html:
-{{ figure(file="example-md-pandoc-html.jpg") }}
+{{ <figure file="example-md-pandoc-html.jpg" /> }}
 
 Text/Latex:
-{{ figure(file="example-txt-pandoc-latex.jpg") }}
+{{ <figure file="example-txt-pandoc-latex.jpg" /> }}
 
 Text/Html:
-{{ figure(file="example-txt-pandoc-html.jpg") }}
+{{ <figure file="example-txt-pandoc-html.jpg" /> }}
 
 
 # Decision Outcome
