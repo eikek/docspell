@@ -94,6 +94,62 @@ class ZipTest extends CatsEffectSuite with TestLoggingConfig {
       .drain
   }
 
+  def writeZip(file: Path, names: List[String]): IO[Unit] =
+    IO.blocking {
+      val out = new java.util.zip.ZipOutputStream(
+        java.nio.file.Files.newOutputStream(file.toNioPath)
+      )
+      try
+        names.foreach { name =>
+          out.putNextEntry(new java.util.zip.ZipEntry(name))
+          out.write(name.getBytes(java.nio.charset.StandardCharsets.UTF_8))
+          out.closeEntry()
+        }
+      finally out.close()
+    }
+
+  List("../evil.txt", "sub/../../evil.txt", "/tmp/docspell-zip-slip-evil.txt").foreach {
+    name =>
+      tempDir.test(s"unzip refuses an entry that leaves the target directory: $name") {
+        dir =>
+          val archive = dir / "slip.zip"
+          val target = dir / "out"
+          for {
+            _ <- writeZip(archive, List("docspell-addon.yaml", name))
+            _ <- Files[IO].createDirectories(target)
+            result <- Stream
+              .emit(archive)
+              .covary[IO]
+              .through(
+                Zip[IO](logger.some).unzipFiles(8192, targetDir = _ => target.some)
+              )
+              .compile
+              .toList
+              .attempt
+            _ = assert(result.isLeft, s"expected a failure, got $result")
+            escaped <- Files[IO].exists(dir / "evil.txt")
+            _ = assert(!escaped, "an entry was written outside of the target directory")
+          } yield ()
+      }
+  }
+
+  tempDir.test("unzip still accepts entries with a .. segment that stay inside") { dir =>
+    val archive = dir / "inside.zip"
+    val target = dir / "out"
+    for {
+      _ <- writeZip(archive, List("a/../b.txt", "c/d.txt"))
+      _ <- Files[IO].createDirectories(target)
+      files <- Stream
+        .emit(archive)
+        .covary[IO]
+        .through(Zip[IO](logger.some).unzipFiles(8192, targetDir = _ => target.some))
+        .compile
+        .toList
+      names = files.map(f => target.relativize(f).normalize.toString.replace('\\', '/'))
+      _ = assertEquals(names.sorted, List("b.txt", "c/d.txt"))
+    } yield ()
+  }
+
 //  tempDir.test("test runtime") { _ =>
 //    val archive = Path("./local/large-archive.zip")
 //
