@@ -12,6 +12,8 @@ import cats.implicits._
 import fs2.io.file.Files
 
 import docspell.common._
+import docspell.extract.internal.Text
+import docspell.extract.pdfbox.{PdfPageText, PdfboxExtract}
 import docspell.extract.{ExtractConfig, ExtractResult, Extraction}
 import docspell.ftsclient.{FtsClient, TextData}
 import docspell.scheduler.{Context, Task}
@@ -112,7 +114,8 @@ object TextExtraction {
       _ <- ctx.logger.debug(s"Extracting text for attachment ${stripAttachmentName(ra)}")
       dst <- Duration.stopTime[F]
       fids <- filesToExtract(store)(item, ra)
-      res <- extractTextFallback(ctx, store, cfg, ra, lang)(fids)
+      extracted <- extractTextFallback(ctx, store, cfg, ra, lang)(fids)
+      res <- withOriginalPdfText(ctx, store, cfg, item, ra)(extracted)
       meta = item.changeMeta(
         ra.id,
         lang,
@@ -176,6 +179,68 @@ object TextExtraction {
                 .flatMap(_ => extractTextFallback[F](ctx, store, cfg, ra, lang)(rest))
           }
     }
+
+  /** The text of a PDF is extracted from the converted file (see `filesToExtract`). A
+    * conversion can lose text that the original file has: ocrmypdf's default PDF/A
+    * output, for example, rewrites embedded TrueType fonts without a /ToUnicode map in a
+    * way that pdfbox can no longer read. If the original file is a PDF too, this takes
+    * the longer text of each page from both files and uses it when it is longer than
+    * `res`. Only pdfbox is used here, no OCR.
+    */
+  private def withOriginalPdfText[F[_]: Sync](
+      ctx: Context[F, _],
+      store: Store[F],
+      cfg: ExtractConfig,
+      item: ItemData,
+      ra: RAttachment
+  )(res: Option[ExtractResult.Success]): F[Option[ExtractResult.Success]] = {
+    def isPdf(fid: FileKey): F[Boolean] =
+      store.transact(RFileMeta.findMime(fid)).map {
+        case Some(MimeType.PdfMatch(_)) => true
+        case _                          => false
+      }
+
+    def pageTexts(fid: FileKey): F[Option[Vector[Text]]] =
+      PdfboxExtract.getPageTexts(store.fileRepo.getBytes(fid)).flatMap {
+        case Right(pages) => pages.some.pure[F]
+        case Left(ex) =>
+          ctx.logger
+            .warn(s"Cannot read pages of pdf ${fid.id}: ${ex.getMessage}")
+            .as(None)
+      }
+
+    item.originFile.get(ra.id).filter(_ != ra.fileId) match {
+      case Some(sid) if cfg.pdf.minTextLen > 0 =>
+        (isPdf(sid), isPdf(ra.fileId)).mapN(_ && _).flatMap {
+          case false => res.pure[F]
+          case true =>
+            for {
+              original <- pageTexts(sid)
+              converted <- pageTexts(ra.fileId)
+              merged = (original, converted).mapN(PdfPageText.longestPerPage).flatten
+              current = PdfPageText.charCount(Text(res.map(_.text)))
+              result <- merged match {
+                case Some(txt) if PdfPageText.charCount(txt) > current =>
+                  ctx.logger
+                    .info(
+                      s"The converted pdf of ${stripAttachmentName(ra)} has less text " +
+                        s"than the original ($current < ${PdfPageText.charCount(txt)} " +
+                        s"characters). Using the longer text of each page."
+                    )
+                    .as(
+                      ExtractResult
+                        .Success(txt.value, res.flatMap(_.pdfMeta))
+                        .some
+                    )
+                case _ =>
+                  res.pure[F]
+              }
+            } yield result
+        }
+      case _ =>
+        res.pure[F]
+    }
+  }
 
   /** Returns the fileIds to extract text from. First, the source file is tried. If that
     * fails, the converted file is tried.
