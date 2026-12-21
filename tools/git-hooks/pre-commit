@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # Fast checks before each commit: formatting and license headers.
 # No compilation, so this takes seconds once the sbt server is warm.
-# Install: git config core.hooksPath tools/git-hooks
+# Opt in: git config core.hooksPath tools/git-hooks
+# Claude Code runs this automatically via .claude/hooks/pre-git-checks.py.
 set -euo pipefail
 
-staged=$(git diff --cached --name-only --diff-filter=ACMR)
+# Staged, unstaged and untracked files: agents often stage and commit in
+# one command, and the checks look at the whole working tree anyway.
+changed=$(git status --porcelain --untracked-files=all | cut -c4-)
 
-if ! grep -qE '\.(scala|sbt)$' <<<"$staged"; then
+if ! grep -qE '\.(scala|sbt)$' <<<"$changed"; then
   exit 0
 fi
 
 cmds="lint-fast"
-if grep -qE -- '-openapi\.yml$' <<<"$staged"; then
+if grep -qE -- '-openapi\.yml$' <<<"$changed"; then
   cmds="$cmds; restapi/openapiLint; joexapi/openapiLint"
 fi
 

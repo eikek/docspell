@@ -2,7 +2,8 @@
 # Runs the same lint as CI (including compilation with -Werror and
 # scalafix) before pushing, so CI does not fail on things that can be
 # found locally. Tests still run in CI.
-# Install: git config core.hooksPath tools/git-hooks
+# Opt in: git config core.hooksPath tools/git-hooks
+# Claude Code runs this automatically via .claude/hooks/pre-git-checks.py.
 set -euo pipefail
 
 if ! command -v sbt >/dev/null; then
