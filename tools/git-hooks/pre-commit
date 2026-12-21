@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Fast checks before each commit: formatting and license headers.
+# No compilation, so this takes seconds once the sbt server is warm.
+# Install: git config core.hooksPath tools/git-hooks
+set -euo pipefail
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+if ! grep -qE '\.(scala|sbt)$' <<<"$staged"; then
+  exit 0
+fi
+
+cmds="lint-fast"
+if grep -qE -- '-openapi\.yml$' <<<"$staged"; then
+  cmds="$cmds; restapi/openapiLint; joexapi/openapiLint"
+fi
+
+if ! command -v sbt >/dev/null; then
+  echo "pre-commit: sbt not found; run inside 'nix develop' or install sbt." >&2
+  exit 1
+fi
+
+echo "pre-commit: sbt $cmds" >&2
+if ! sbt --client "$cmds"; then
+  cat >&2 <<'MSG'
+
+pre-commit: checks failed. Run `sbt fix` to format and add headers,
+then stage the changes and commit again.
+MSG
+  exit 1
+fi

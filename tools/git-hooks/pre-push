@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Runs the same lint as CI (including compilation with -Werror and
+# scalafix) before pushing, so CI does not fail on things that can be
+# found locally. Tests still run in CI.
+# Install: git config core.hooksPath tools/git-hooks
+set -euo pipefail
+
+if ! command -v sbt >/dev/null; then
+  echo "pre-push: sbt not found; run inside 'nix develop' or install sbt." >&2
+  exit 1
+fi
+
+echo "pre-push: sbt lint" >&2
+if ! sbt --client lint; then
+  cat >&2 <<'MSG'
+
+pre-push: lint failed. Run `sbt fix`, fix remaining compiler errors or
+warnings, commit, and push again.
+MSG
+  exit 1
+fi
