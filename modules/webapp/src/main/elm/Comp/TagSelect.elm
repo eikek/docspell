@@ -19,9 +19,9 @@ import Html.Attributes exposing (..)
 import Html.Events exposing (onClick, onInput)
 import Messages.Comp.TagSelect exposing (Texts)
 import Set exposing (Set)
-import Simple.Fuzzy
 import String as S
 import Styles as S
+import Util.Fuzzy
 import Util.ItemDragDrop as DD
 import Util.Maybe
 
@@ -197,7 +197,7 @@ tagFilter model tag =
     in
     case model.filterTerm of
         Just f ->
-            Simple.Fuzzy.match f tag.name && showIfEmpty
+            Util.Fuzzy.match f tag.name && showIfEmpty
 
         Nothing ->
             showIfEmpty
@@ -211,7 +211,7 @@ catFilter model cat =
     in
     case model.filterTerm of
         Just f ->
-            Simple.Fuzzy.match f cat && showIfEmpty
+            Util.Fuzzy.match f cat && showIfEmpty
 
         Nothing ->
             showIfEmpty
