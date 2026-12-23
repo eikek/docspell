@@ -10,16 +10,15 @@ does not fail on things that can be found in seconds:
    also catches compiler warnings).
 3. Tests for the modules you changed, e.g. `sbt store/test`.
 
-`tools/git-hooks` contains scripts that check 1 and 2 (`lint-fast`
-before a commit, `lint` before a push):
+Two scripts check 1 and 2: `scripts/check-before-commit` runs
+`lint-fast`, `scripts/check-before-push` runs `lint`.
 
 - Claude Code runs them automatically before `git commit` and
   `git push` (see `.claude/settings.json`).
-- Other agents: run `tools/git-hooks/pre-commit` before committing and
-  `tools/git-hooks/pre-push` before pushing.
+- Other agents: run them yourself before committing and pushing.
 
-Do not change the git configuration of the clone (e.g.
-`core.hooksPath`); it is shared with the humans working in it.
+Do not install them as git hooks or change the git configuration of the
+clone; it is shared with the humans working in it.
 
 Prefer `sbt --client <cmd>`: it reuses a running sbt server, while a
 cold sbt start takes longer than the checks themselves.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: run the checks from tools/git-hooks before an agent commits
-or pushes.
+"""PreToolUse hook: run the checks in scripts/ before an agent commits or
+pushes.
 
 This runs inside Claude Code only, so humans are not affected and no git
 configuration is changed. Exit code 2 blocks the tool call and shows stderr to
@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 SEPARATORS = {";", "&&", "||", "|", "&", "(", ")"}
-CHECKS = {"commit": "pre-commit", "push": "pre-push"}
+CHECKS = {"commit": "check-before-commit", "push": "check-before-push"}
 OUTPUT_LINES = 60
 
 
@@ -56,7 +56,7 @@ def main():
         return 0
 
     root = os.environ.get("CLAUDE_PROJECT_DIR") or payload.get("cwd") or "."
-    script = os.path.join(root, "tools", "git-hooks", hooks[0])
+    script = os.path.join(root, "scripts", hooks[0])
     if not os.path.exists(script):
         return 0
 
@@ -68,7 +68,7 @@ def main():
 
     tail = "\n".join(result.stdout.splitlines()[-OUTPUT_LINES:])
     print(
-        f"Blocked: tools/git-hooks/{hooks[0]} failed, CI would fail the same way.\n"
+        f"Blocked: scripts/{hooks[0]} failed, CI would fail the same way.\n"
         f"Fix the problems below (usually `sbt fix`), then run the command again.\n\n"
         f"{tail}",
         file=sys.stderr,
