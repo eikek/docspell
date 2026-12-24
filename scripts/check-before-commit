@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Fast checks before each commit: formatting and license headers.
+# No compilation, so this takes seconds once the sbt server is warm.
+# Claude Code runs this before an agent's `git commit` (see
+# .claude/hooks/pre-git-checks.py). Nothing runs it for humans; call it
+# from your own git hook if you want.
+set -euo pipefail
+
+# Staged, unstaged and untracked files: agents often stage and commit in
+# one command, and the checks look at the whole working tree anyway.
+changed=$(git status --porcelain --untracked-files=all | cut -c4-)
+
+cmds=""
+if grep -qE '\.(scala|sbt)$' <<<"$changed"; then
+  cmds="lint-fast"
+fi
+if grep -qE -- '-openapi\.yml$' <<<"$changed"; then
+  cmds="${cmds:+$cmds; }restapi/openapiLint; joexapi/openapiLint"
+fi
+
+if [ -z "$cmds" ]; then
+  exit 0
+fi
+
+if ! command -v sbt >/dev/null; then
+  echo "check-before-commit: sbt not found; run inside 'nix develop' or install sbt." >&2
+  exit 1
+fi
+
+echo "check-before-commit: sbt $cmds" >&2
+if ! sbt --client "$cmds"; then
+  cat >&2 <<'MSG'
+
+check-before-commit: checks failed. Run `sbt fix` to format and add headers,
+then stage the changes and commit again.
+MSG
+  exit 1
+fi
