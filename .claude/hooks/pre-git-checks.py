@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """PreToolUse hook: run the checks in scripts/ before an agent commits or
-pushes.
+pushes, and keep agents from committing changes to the changelog.
 
 This runs inside Claude Code only, so humans are not affected and no git
 configuration is changed. Exit code 2 blocks the tool call and shows stderr to
@@ -9,6 +9,7 @@ the agent.
 
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -16,6 +17,8 @@ import sys
 SEPARATORS = {";", "&&", "||", "|", "&", "(", ")"}
 CHECKS = {"commit": "check-before-commit", "push": "check-before-push"}
 OUTPUT_LINES = 60
+CHANGELOG = "Changelog.md"
+ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
 
 
 def git_subcommands(command):
@@ -32,6 +35,9 @@ def git_subcommands(command):
             if token not in SEPARATORS:
                 segment.append(token)
                 continue
+            # skip variables set for the command: `GIT_EDITOR=true git commit`
+            while segment and ASSIGNMENT.match(segment[0]):
+                segment.pop(0)
             if segment and segment[0] == "git":
                 rest = segment[1:]
                 while rest and rest[0].startswith("-"):
@@ -41,6 +47,23 @@ def git_subcommands(command):
                 if rest:
                     yield rest[0]
             segment = []
+
+
+def changelog_changed(root):
+    """Whether the working tree or index has changes to the changelog.
+
+    Unstaged changes count, because agents often stage and commit in one
+    command. Merges are exempt: they bring in changes made by others.
+    """
+
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+        )
+
+    if git("rev-parse", "--quiet", "--verify", "MERGE_HEAD").returncode == 0:
+        return False
+    return bool(git("status", "--porcelain", "--", CHANGELOG).stdout.strip())
 
 
 def main():
@@ -56,6 +79,16 @@ def main():
         return 0
 
     root = os.environ.get("CLAUDE_PROJECT_DIR") or payload.get("cwd") or "."
+    if "commit" in subcommands and changelog_changed(root):
+        print(
+            f"Blocked: {CHANGELOG} has changes, and agents must not commit those.\n"
+            f"Release notes are drafted from pull request titles, see AGENTS.md.\n"
+            f"If you made the change, undo it and commit again. If you did not, or\n"
+            f"if you were asked to make it, leave it alone and ask the user.",
+            file=sys.stderr,
+        )
+        return 2
+
     script = os.path.join(root, "scripts", hooks[0])
     if not os.path.exists(script):
         return 0

@@ -22,3 +22,13 @@ clone; it is shared with the humans working in it.
 
 Prefer `sbt --client <cmd>`: it reuses a running sbt server, while a
 cold sbt start takes longer than the checks themselves.
+
+## Changelog
+
+Do not edit `Changelog.md`. Release notes are drafted from pull request
+titles and labels (see `.github/release-drafter.yml`), and the maintainer
+copies them into the changelog when releasing. Write a clear pull request
+title instead.
+
+Claude Code blocks an agent's `git commit` while `Changelog.md` has
+changes. If the user wants a manual entry, they commit it themselves.
