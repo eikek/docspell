@@ -70,14 +70,22 @@ object ZipImpl {
   implicit val zipFileReleasable: Releasable[ZipFile] =
     (resource: ZipFile) => resource.close()
 
+  /** Fails for an entry whose name would resolve outside of `target` (zip slip), such as
+    * `../x` or an absolute path.
+    */
   private def unzipZipFile(zip: Path, target: Path, glob: Glob): Chunk[Path] =
     Using.resource(new ZipFile(zip.toNioPath.toFile, StandardCharsets.UTF_8)) { zf =>
+      val root = target.toNioPath.toAbsolutePath.normalize
       Chunk.iterator(
         zf.entries()
           .asScala
           .filter(ze => !ze.getName.endsWith("/"))
           .filter(ze => glob.matchFilenameOrPath(ze.getName))
           .map { ze =>
+            if (!root.resolve(ze.getName).normalize.startsWith(root))
+              throw new IllegalArgumentException(
+                s"Zip entry '${ze.getName}' is outside of the target directory"
+              )
             val out = target / ze.getName
             out.parent.map(_.toNioPath).foreach { p =>
               java.nio.file.Files.createDirectories(p)
