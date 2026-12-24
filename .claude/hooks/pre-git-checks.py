@@ -9,38 +9,64 @@ the agent.
 
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
 
-SEPARATORS = {";", "&&", "||", "|", "&", "(", ")"}
+SEPARATORS = set(";|&()\n")
+HEREDOC = re.compile(r"(?<!<)<<-?[ \t]*(['\"]?)(\w+)\1")
+# used when a command line can't be split into words
+GIT_CALL = re.compile(
+    r"(?:^|[;&|(])[ \t]*git[ \t]+(?:-[cC][ \t]+\S+[ \t]+|-\S+[ \t]+)*([\w-]+)", re.M
+)
 CHECKS = {"commit": "check-before-commit", "push": "check-before-push"}
 OUTPUT_LINES = 60
 
 
+def drop_heredocs(command):
+    """Remove the bodies of heredocs, they are data and not commands."""
+    lines = command.split("\n")
+    result = []
+    while lines:
+        line = lines.pop(0)
+        result.append(line)
+        for match in HEREDOC.finditer(line):
+            ends = [i for i, body in enumerate(lines) if body.strip() == match[2]]
+            if ends:
+                del lines[: ends[0] + 1]
+    return "\n".join(result)
+
+
 def git_subcommands(command):
-    """Yield the subcommand of every git call in a shell command line."""
-    for line in command.splitlines():
-        try:
-            lexer = shlex.shlex(line, posix=True, punctuation_chars=True)
-            lexer.whitespace_split = True
-            tokens = list(lexer)
-        except ValueError:
-            continue  # unbalanced quotes, e.g. inside a heredoc body
+    """Yield the subcommand of every git call in a shell command line.
+
+    Quoted text may span lines: agents usually write commit messages that way.
+    """
+    command = drop_heredocs(command).replace("\\\n", " ")
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=";|&()<>\n")
+    lexer.whitespace = " \t\r"
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    try:
+        tokens = list(lexer)
+    except ValueError:  # unbalanced quotes, e.g. in a comment
+        yield from GIT_CALL.findall(command)
+        return
+    segment = []
+    for token in tokens + [";"]:
+        if not token or not set(token) <= SEPARATORS:
+            segment.append(token)
+            continue
+        if segment and segment[0] == "git":
+            rest = segment[1:]
+            while rest and rest[0].startswith("-"):
+                opt = rest.pop(0)
+                if opt in ("-c", "-C") and rest:
+                    rest.pop(0)
+            if rest:
+                yield rest[0]
         segment = []
-        for token in tokens + [";"]:
-            if token not in SEPARATORS:
-                segment.append(token)
-                continue
-            if segment and segment[0] == "git":
-                rest = segment[1:]
-                while rest and rest[0].startswith("-"):
-                    opt = rest.pop(0)
-                    if opt in ("-c", "-C") and rest:
-                        rest.pop(0)
-                if rest:
-                    yield rest[0]
-            segment = []
 
 
 def main():
