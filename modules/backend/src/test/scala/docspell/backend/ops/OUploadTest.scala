@@ -274,6 +274,20 @@ class OUploadTest extends DatabaseTest {
     }
   }
 
+  test("succeed if only the source counter cannot be updated") {
+    withBrokenStore(sql"DROP TABLE source CASCADE") { (store, upload, cid) =>
+      for {
+        result <- upload.submit(uploadData("one.txt"), cid, None, None)
+        jobs <- store.transact(sql"SELECT jid FROM job".query[String].to[List])
+      } yield result match {
+        case OUpload.UploadResult.Success(_, jobIds) =>
+          assertEquals(jobs.size, 1)
+          assertEquals(jobIds.map(_.id), jobs)
+        case other => fail(s"expected Success, got $other")
+      }
+    }
+  }
+
   test("only a successful upload is converted to a right") {
     import OUpload.UploadResult._
     val ex = new Exception("boom")

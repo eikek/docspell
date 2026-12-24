@@ -190,10 +190,16 @@ object OUpload {
           )
           _ <- right(logger.debug(s"Storing jobs: $jobs"))
           res <- submitJobs(files.map(_.fileMetaId).toList, jobs.map(_.encode))
+          // the jobs are stored at this point, so this must not look like a failed upload
           _ <- right(
-            store.transact(
-              RSource.incrementCounter(data.meta.sourceAbbrev, collectiveId)
-            )
+            store
+              .transact(RSource.incrementCounter(data.meta.sourceAbbrev, collectiveId))
+              .void
+              .handleErrorWith(ex =>
+                logger.warn(ex)(
+                  s"Could not increment counter of source: ${data.meta.sourceAbbrev}"
+                )
+              )
           )
         } yield res).fold(identity, identity)
 
