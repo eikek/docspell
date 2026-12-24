@@ -27,6 +27,9 @@ class MigrationFilesTest extends FunSuite {
   private val folders = List("migration", "fixups")
   private val resourceDir = "modules/store/src/main/resources/db"
 
+  /** Migrations for the postgresql fulltext search index. */
+  private val ftsPsqlDir = "modules/fts-psql/src/main/resources/db/psqlfts"
+
   /** Released migration files that were changed on purpose, mapped to the sha256 of their
     * new content. Adding an entry here requires maintainer approval: existing databases
     * must be able to cope with it (e.g. via the `repair-schema` option).
@@ -50,7 +53,7 @@ class MigrationFilesTest extends FunSuite {
 
     (repoRoot, releaseTag) match {
       case (Some(root), Some(Some(tag))) =>
-        val paths = folders.map(f => s"$resourceDir/$f")
+        val paths = ftsPsqlDir :: folders.map(f => s"$resourceDir/$f")
         val out = git(
           List(
             "-C",
