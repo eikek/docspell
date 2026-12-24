@@ -220,6 +220,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UploadSubmitResult"
+        500:
+          description: |
+            The files could not be stored or submitted for processing.
+            Nothing has been submitted, the upload can be tried again.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadSubmitResult"
   /open/upload/item/{itemId}/{id}:
     post:
       operationId: "open-upload-to-item-by-source"
@@ -261,6 +269,14 @@ paths:
           description: BadRequest
         200:
           description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadSubmitResult"
+        500:
+          description: |
+            The files could not be stored or submitted for processing.
+            Nothing has been submitted, the upload can be tried again.
           content:
             application/json:
               schema:
@@ -381,6 +397,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UploadSubmitResult"
+        500:
+          description: |
+            The files could not be stored or submitted for processing.
+            Nothing has been submitted, the upload can be tried again.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadSubmitResult"
   /sec/upload/{itemId}:
     post:
       operationId: "sec-upload-to-item"
@@ -424,6 +448,14 @@ paths:
           description: BadRequest
         200:
           description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadSubmitResult"
+        500:
+          description: |
+            The files could not be stored or submitted for processing.
+            Nothing has been submitted, the upload can be tried again.
           content:
             application/json:
               schema:
@@ -625,6 +657,14 @@ paths:
           description: BadRequest
         200:
           description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadSubmitResult"
+        500:
+          description: |
+            The files could not be stored or submitted for processing.
+            Nothing has been submitted, the upload can be tried again.
           content:
             application/json:
               schema:
