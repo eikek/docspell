@@ -10,13 +10,16 @@ set -euo pipefail
 # one command, and the checks look at the whole working tree anyway.
 changed=$(git status --porcelain --untracked-files=all | cut -c4-)
 
-if ! grep -qE '\.(scala|sbt)$' <<<"$changed"; then
-  exit 0
+cmds=""
+if grep -qE '\.(scala|sbt)$' <<<"$changed"; then
+  cmds="lint-fast"
+fi
+if grep -qE -- '-openapi\.yml$' <<<"$changed"; then
+  cmds="${cmds:+$cmds; }restapi/openapiLint; joexapi/openapiLint"
 fi
 
-cmds="lint-fast"
-if grep -qE -- '-openapi\.yml$' <<<"$changed"; then
-  cmds="$cmds; restapi/openapiLint; joexapi/openapiLint"
+if [ -z "$cmds" ]; then
+  exit 0
 fi
 
 if ! command -v sbt >/dev/null; then
