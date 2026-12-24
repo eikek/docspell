@@ -99,7 +99,7 @@ object ItemHandler {
         ).attempt
           .flatMap {
             case Right(d) =>
-              Task.pure(d)
+              itemStateTask(store, ItemState.Created)(d)
             case Left(ex) =>
               logWarn[F](
                 "Processing failed on last retry. Creating item but without proposals."
