@@ -12,6 +12,7 @@ import cats.implicits._
 import fs2.io.file.Files
 
 import docspell.common._
+import docspell.convert.extern.OcrMyPdfConfig
 import docspell.extract.internal.Text
 import docspell.extract.pdfbox.{PdfPageText, PdfboxExtract}
 import docspell.extract.{ExtractConfig, ExtractResult, Extraction}
@@ -22,7 +23,12 @@ import docspell.store.records.{RAttachment, RAttachmentMeta, RFileMeta}
 
 object TextExtraction {
 
-  def apply[F[_]: Async: Files](cfg: ExtractConfig, fts: FtsClient[F], store: Store[F])(
+  def apply[F[_]: Async: Files](
+      cfg: ExtractConfig,
+      ocrMyPdf: OcrMyPdfConfig,
+      fts: FtsClient[F],
+      store: Store[F]
+  )(
       item: ItemData
   ): Task[F, ProcessItemArgs, ItemData] =
     Task { ctx =>
@@ -36,6 +42,7 @@ object TextExtraction {
             ctx,
             store,
             cfg,
+            ocrMyPdf,
             ctx.args.meta.language,
             ctx.args.meta.collective,
             item
@@ -73,6 +80,7 @@ object TextExtraction {
       ctx: Context[F, ProcessItemArgs],
       store: Store[F],
       cfg: ExtractConfig,
+      ocrMyPdf: OcrMyPdfConfig,
       lang: Language,
       collective: CollectiveId,
       item: ItemData
@@ -98,7 +106,7 @@ object TextExtraction {
         ctx.logger.info("TextExtraction skipped, since text is already available.") *>
           makeTextData((rm, Nil)).pure[F]
       case _ =>
-        extractTextToMeta[F](ctx, store, cfg, lang, item)(ra)
+        extractTextToMeta[F](ctx, store, cfg, ocrMyPdf, lang, item)(ra)
           .map(makeTextData)
     }
   }
@@ -107,6 +115,7 @@ object TextExtraction {
       ctx: Context[F, _],
       store: Store[F],
       cfg: ExtractConfig,
+      ocrMyPdf: OcrMyPdfConfig,
       lang: Language,
       item: ItemData
   )(ra: RAttachment): F[(RAttachmentMeta, List[String])] =
@@ -115,7 +124,10 @@ object TextExtraction {
       dst <- Duration.stopTime[F]
       fids <- filesToExtract(store)(item, ra)
       extracted <- extractTextFallback(ctx, store, cfg, ra, lang)(fids)
-      res <- withOriginalPdfText(ctx, store, cfg, item, ra)(extracted)
+      res <-
+        // if ocrmypdf is told to replace existing text, the original text is not wanted
+        if (ocrMyPdf.replacesText(lang)) extracted.pure[F]
+        else withOriginalPdfText(ctx, store, cfg, item, ra)(extracted)
       meta = item.changeMeta(
         ra.id,
         lang,

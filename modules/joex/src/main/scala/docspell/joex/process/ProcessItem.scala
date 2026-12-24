@@ -83,7 +83,7 @@ object ProcessItem {
   )(item: ItemData): Task[F, Args, ItemData] =
     ConvertPdf(cfg.convert, store, item)
       .flatMap(Task.setProgress(progress._1))
-      .flatMap(TextExtraction(cfg.extraction, fts, store))
+      .flatMap(TextExtraction(cfg.extraction, cfg.convert.ocrmypdf, fts, store))
       .flatMap(AttachmentPreview(cfg.extraction.preview, store))
       .flatMap(AttachmentPageCount(store))
       .flatMap(Task.setProgress(progress._2))
