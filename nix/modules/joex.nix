@@ -6,6 +6,7 @@
 }:
 with lib; let
   cfg = config.services.docspell-joex;
+  unoserver = pkgs.callPackage ../unoserver.nix {};
   # Extract the config without the extraConfig attribute. It will be merged later
   declared_config = attrsets.filterAttrs (n: v: n != "extraConfig") cfg;
   user =
@@ -212,11 +213,13 @@ with lib; let
 
       unoconv = {
         command = {
-          program = "${pkgs.unoconv}/bin/unoconv";
-          args = ["-f" "pdf" "-o" "{{outfile}}" "{{infile}}"];
+          program = "${unoserver}/bin/unoconvert";
+          args = ["{{infile}}" "{{outfile}}" "--convert-to" "pdf"];
           timeout = "2 minutes";
         };
         working-dir = "/tmp/docspell-convert";
+        host = "";
+        port = 2003;
       };
 
       ocrmypdf = {
@@ -268,6 +271,7 @@ with lib; let
       };
     };
     addons = {
+      configs = [];
       working-dir = "/tmp/docspell-addons-work";
       cache-dir = "/tmp/docspell-addons-cache";
       executor-config = {
@@ -1379,18 +1383,27 @@ in {
                     default = defaults.convert.unoconv.command;
                     description = "The system command";
                   };
+                  host = mkOption {
+                    type = types.str;
+                    default = defaults.convert.unoconv.host;
+                    description = ''
+                      The host of a separate unoserver. If empty, a local
+                      unoserver is started and used.
+                    '';
+                  };
+                  port = mkOption {
+                    type = types.port;
+                    default = defaults.convert.unoconv.port;
+                    description = "The port of the unoserver at `host`. Not used if `host` is empty.";
+                  };
                 };
               };
               default = defaults.convert.unoconv;
               description = ''
                 To convert "office" files to PDF files, the external tool
-                unoconv is used. Unoconv uses libreoffice/openoffice for
-                converting. So it supports all formats that are possible to read
-                with libreoffice/openoffic.
-
-                Note: to greatly improve performance, it is recommended to start
-                a libreoffice listener by running `unoconv -l` in a separate
-                process.
+                unoconvert (from unoserver) is used. It talks to a running
+                unoserver, which uses libreoffice for converting. So it
+                supports all formats that libreoffice can read.
               '';
             };
 
@@ -1632,6 +1645,29 @@ in {
       addons = mkOption {
         type = types.submodule {
           options = {
+            configs = mkOption {
+              type = types.listOf types.attrs;
+              default = defaults.addons.configs;
+              description = ''
+                Environment variables to pass to addons, matched by the name of
+                the addon.
+              '';
+              example = [
+                {
+                  name = "postgres-addon";
+                  envs = [
+                    {
+                      name = "PG_HOST";
+                      value = "localhost";
+                    }
+                    {
+                      name = "PG_PASS";
+                      value-from = {env = "DS_PG_PASS";};
+                    }
+                  ];
+                }
+              ];
+            };
             working-dir = mkOption {
               type = types.str;
               default = defaults.addons.working-dir;
@@ -1777,18 +1813,18 @@ in {
       mode = "0400";
     };
 
-    # Setting up a unoconv listener to improve conversion performance
-    systemd.services.unoconv = let
-      cmd = "${pkgs.unoconv}/bin/unoconv --listener -v";
+    # The server for converting office files, not needed when using a remote one
+    systemd.services.unoserver = mkIf (cfg.convert.unoconv.host == "") (let
+      cmd = "${unoserver}/bin/unoserver --executable ${pkgs.libreoffice}/bin/soffice --conversion-timeout 120";
     in {
-      description = "Unoconv Listener";
+      description = "Unoserver for Docspell Joex";
       after = ["networking.target"];
       wantedBy = ["multi-user.target"];
       serviceConfig = {
         Restart = "always";
       };
       script = "${pkgs.su}/bin/su -s ${pkgs.bash}/bin/sh ${user} -c \"${cmd}\"";
-    };
+    });
 
     systemd.services.docspell-joex = let
       args = builtins.concatStringsSep " " cfg.jvmArgs;
