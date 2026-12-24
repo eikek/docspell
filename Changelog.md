@@ -1,15 +1,5 @@
 # Changelog
 
-## v0.45.0
-
-*Unreleased*
-
-### 💚 Maintenance
-
-- Add indexes on `job(group_, state, priority, submitted)`,
-  `job(tracker, state)`, and `attachment(created)` to avoid sequential
-  scans in the JOEX scheduler and preview bulk tasks on large queues.
-
 ## v0.44.0
 
 *Dec 12, 2026*
