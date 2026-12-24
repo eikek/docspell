@@ -46,12 +46,37 @@ object PdfboxExtract {
   def getText(inFile: Path): Either[Throwable, Text] =
     Using(PdfboxLoader.loadPDF(inFile.toNioPath.toFile))(readText).toEither.flatten
 
+  /** Returns the text of each page, in page order. */
+  def getPageTexts[F[_]: Sync](
+      data: Stream[F, Byte]
+  ): F[Either[Throwable, Vector[Text]]] =
+    PdfLoader
+      .withDocumentStream(data) { doc =>
+        readPageTexts(doc).pure[F]
+      }
+      .attempt
+      .map(_.flatten)
+
+  private def newStripper: PDFTextStripper = {
+    val stripper = new PDFTextStripper()
+    stripper.setAddMoreFormatting(true)
+    stripper.setLineSeparator("\n")
+    stripper
+  }
+
   private def readText(doc: PDDocument): Either[Throwable, Text] =
     Try {
-      val stripper = new PDFTextStripper()
-      stripper.setAddMoreFormatting(true)
-      stripper.setLineSeparator("\n")
-      Text(Option(stripper.getText(doc)))
+      Text(Option(newStripper.getText(doc)))
+    }.toEither
+
+  private def readPageTexts(doc: PDDocument): Either[Throwable, Vector[Text]] =
+    Try {
+      val stripper = newStripper
+      (1 to doc.getNumberOfPages).toVector.map { page =>
+        stripper.setStartPage(page)
+        stripper.setEndPage(page)
+        Text(Option(stripper.getText(doc)))
+      }
     }.toEither
 
   def getMetaData[F[_]: Sync](data: Stream[F, Byte]): F[Either[Throwable, PdfMetaData]] =
