@@ -41,6 +41,7 @@
           ocrmypdf
           devshell-tools.packages.${system}.postgres-fg
           python3Packages.weasyprint
+          python3
         ]);
       docspellPkgs = pkgs.callPackage (import ./nix/pkg.nix) {};
       dockerAmd64 = pkgs.pkgsCross.gnu64.callPackage (import ./nix/docker.nix) {
