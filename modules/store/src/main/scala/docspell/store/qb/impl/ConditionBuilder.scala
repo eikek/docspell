@@ -70,30 +70,22 @@ object ConditionBuilder {
   final def build(expr: Condition): Fragment =
     reduce(expr) match {
       case c @ Condition.CompareVal(col, op, value) =>
-        val opFrag = operator(op)
-        val valFrag = buildValue(value)(c.P)
-        val colFrag = op match {
-          case Operator.LowerLike =>
-            lower(col)
-          case Operator.LowerEq =>
-            lower(col)
+        val (colFrag, valFrag) = op match {
+          case Operator.LowerLike | Operator.LowerEq =>
+            lowerCompare(lower(col), NonEmptyList.of(value))(c.P)
           case _ =>
-            SelectExprBuilder.column(col)
+            (SelectExprBuilder.column(col), buildValue(value)(c.P))
         }
-        colFrag ++ opFrag ++ valFrag
+        colFrag ++ operator(op) ++ valFrag
 
       case c @ Condition.CompareFVal(dbf, op, value) =>
-        val opFrag = operator(op)
-        val valFrag = buildValue(value)(c.P)
-        val dbfFrag = op match {
-          case Operator.LowerLike =>
-            lower(dbf)
-          case Operator.LowerEq =>
-            lower(dbf)
+        val (dbfFrag, valFrag) = op match {
+          case Operator.LowerLike | Operator.LowerEq =>
+            lowerCompare(lower(dbf), NonEmptyList.of(value))(c.P)
           case _ =>
-            SelectExprBuilder.build(dbf)
+            (SelectExprBuilder.build(dbf), buildValue(value)(c.P))
         }
-        dbfFrag ++ opFrag ++ valFrag
+        dbfFrag ++ operator(op) ++ valFrag
 
       case Condition.CompareCol(c1, op, c2) =>
         val (c1Frag, c2Frag) = op match {
@@ -124,10 +116,10 @@ object ConditionBuilder {
         SelectExprBuilder.column(col) ++ sql" IN (" ++ sub ++ parenClose
 
       case c @ Condition.InValues(col, values, toLower) =>
-        val cfrag = if (toLower) lower(col) else SelectExprBuilder.build(col)
-        cfrag ++ sql" IN (" ++ values.toList
-          .map(a => buildValue(a)(c.P))
-          .reduce(_ ++ comma ++ _) ++ parenClose
+        val (cfrag, vfrag) =
+          if (toLower) lowerCompare(lower(col), values)(c.P)
+          else (SelectExprBuilder.build(col), buildValues(values)(c.P))
+        cfrag ++ sql" IN (" ++ vfrag ++ parenClose
 
       case Condition.IsNull(col) =>
         SelectExprBuilder.build(col) ++ fr" is null"
@@ -175,6 +167,9 @@ object ConditionBuilder {
   def buildValue[A: Put](v: A): Fragment =
     fr"$v"
 
+  private def buildValues[A: Put](values: NonEmptyList[A]): Fragment =
+    values.map(a => buildValue(a)).reduceLeft(_ ++ comma ++ _)
+
   def buildOptValue[A: Put](v: Option[A]): Fragment =
     fr"$v"
 
@@ -186,4 +181,36 @@ object ConditionBuilder {
 
   def lower(dbf: DBFunction): Fragment =
     Fragment.const0("LOWER(") ++ DBFunctionBuilder.build(dbf) ++ parenClose
+
+  private val sigma = "\u03c3"
+  private val finalSigma = "\u03c2"
+
+  /** Creates both sides of a comparison with an already lowercased column.
+    *
+    * The greek capital sigma has two lowercase forms: a special one at the end of a word
+    * and the normal one. Java considers the position when lowercasing the value, but
+    * databases may not (PostgreSQL always creates the normal form). Therefore the final
+    * form is replaced by the normal one on both sides. This is only done if a value
+    * contains a sigma, otherwise it can't make a difference.
+    */
+  private def lowerCompare[A: Put](
+      lowerCol: Fragment,
+      values: NonEmptyList[A]
+  ): (Fragment, Fragment) = {
+    val hasSigma = values.exists {
+      case s: String => s.contains(sigma) || s.contains(finalSigma)
+      case _         => false
+    }
+    if (hasSigma)
+      (
+        replaceFinalSigma(lowerCol),
+        values
+          .map(v => replaceFinalSigma(buildValue(v)))
+          .reduceLeft(_ ++ comma ++ _)
+      )
+    else (lowerCol, buildValues(values))
+  }
+
+  private def replaceFinalSigma(expr: Fragment): Fragment =
+    sql"REPLACE(" ++ expr ++ sql", $finalSigma, $sigma)"
 }

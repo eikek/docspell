@@ -6,6 +6,8 @@
 
 package docspell.store.qb.impl
 
+import cats.data.{NonEmptyList => Nel}
+
 import docspell.store.qb.DSL._
 import docspell.store.qb._
 import docspell.store.qb.model.{CourseRecord, PersonRecord}
@@ -100,5 +102,24 @@ class ConditionBuilderTest extends FunSuite {
       ConditionBuilder.reduce(Condition.unit || Condition.unit || Condition.unit),
       Condition.unit
     )
+  }
+
+  test("replace final sigma only if the value contains a sigma") {
+    def sql(cond: Condition) =
+      ConditionBuilder.build(cond).internals.sql.replaceAll("\\s+", " ").trim
+
+    assertEquals(sql(c.name.like("Scala%")), "LOWER(c.name) LIKE ?")
+    assertEquals(sql(c.name.inLower(Nel.of("a", "b"))), "LOWER(c.name) IN (? , ? )")
+    assertEquals(sql(c.name === "ΦΑΡΟΣ"), "c.name = ?")
+
+    val replaced = "REPLACE(LOWER(c.name), ?, ?)"
+    List("ΦΑΡΟΣ", "φαρος", "φαροσ").foreach { v =>
+      assertEquals(sql(c.name.like(v)), s"$replaced LIKE REPLACE(? , ?, ?)")
+      assertEquals(sql(c.name.lowerEq(v)), s"$replaced = REPLACE(? , ?, ?)")
+      assertEquals(
+        sql(c.name.inLower(Nel.of("a", v))),
+        s"$replaced IN (REPLACE(? , ?, ?), REPLACE(? , ?, ?))"
+      )
+    }
   }
 }
