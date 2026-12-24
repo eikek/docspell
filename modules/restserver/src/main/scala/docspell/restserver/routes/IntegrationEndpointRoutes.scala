@@ -98,8 +98,7 @@ object IntegrationEndpointRoutes {
       dsl: Http4sDsl[F]
   )(
       req: Request[F]
-  ): F[Response[F]] = {
-    import dsl._
+  ): F[Response[F]] =
     for {
       multipart <- req.as[Multipart[F]]
       updata <- readMultipart(
@@ -110,9 +109,8 @@ object IntegrationEndpointRoutes {
         cfg.backend.files.validMimeTypes
       )
       result <- backend.upload.submit(updata, cid, None, None)
-      res <- Ok(uploadSubmitResult(result))
+      res <- UploadRoutes.uploadResponse(result, dsl)
     } yield res
-  }
 
   object HeaderAuth {
     def apply[F[_]: Async](cfg: Config.IntegrationEndpoint.HttpHeader): HttpRoutes[F] =

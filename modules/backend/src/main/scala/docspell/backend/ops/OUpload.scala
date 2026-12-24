@@ -86,7 +86,16 @@ object OUpload {
       tracker: Option[Ident]
   )
 
-  sealed trait UploadResult
+  sealed trait UploadResult {
+
+    /** Everything other than `Success` means that nothing has been submitted. */
+    def toEither: Either[Throwable, UploadResult.Success] =
+      this match {
+        case r: UploadResult.Success       => Right(r)
+        case UploadResult.StoreFailure(ex) => Left(ex)
+        case other => Left(new Exception(s"Upload was not accepted: $other"))
+      }
+  }
   object UploadResult {
 
     /** File(s) have been successfully submitted. */
@@ -115,7 +124,9 @@ object OUpload {
 
     def noCollective: UploadResult = NoCollective
 
-    /** A file could not be stored due to error in the file backend. */
+    /** A file or its processing job could not be stored, for example due to an error in
+      * the file backend or the database. No file has been submitted for processing.
+      */
     case class StoreFailure(cause: Throwable) extends UploadResult
 
     def storeFailure(cause: Throwable): UploadResult = StoreFailure(cause)
@@ -178,13 +189,17 @@ object OUpload {
             )
           )
           _ <- right(logger.debug(s"Storing jobs: $jobs"))
-          res <- right(
-            submitJobs(files.map(_.fileMetaId).toList, jobs.map(_.encode))
-          )
+          res <- submitJobs(files.map(_.fileMetaId).toList, jobs.map(_.encode))
+          // the jobs are stored at this point, so this must not look like a failed upload
           _ <- right(
-            store.transact(
-              RSource.incrementCounter(data.meta.sourceAbbrev, collectiveId)
-            )
+            store
+              .transact(RSource.incrementCounter(data.meta.sourceAbbrev, collectiveId))
+              .void
+              .handleErrorWith(ex =>
+                logger.warn(ex)(
+                  s"Could not increment counter of source: ${data.meta.sourceAbbrev}"
+                )
+              )
           )
         } yield res).fold(identity, identity)
 
@@ -215,11 +230,15 @@ object OUpload {
       private def submitJobs(
           files: List[FileKey],
           jobs: List[Job[String]]
-      ): F[OUpload.UploadResult] =
+      ): EitherT[F, UploadResult, UploadResult] =
         for {
-          _ <- logger.debug(s"Storing jobs: $jobs")
-          _ <- jobStore.insertAll(jobs)
-        } yield UploadResult.Success(files, jobs.map(_.id))
+          _ <- right(logger.debug(s"Storing jobs: $jobs"))
+          _ <- EitherT(jobStore.insertAll(jobs).attempt)
+            .leftSemiflatTap(ex =>
+              logger.error(ex)(s"Could not store processing jobs for files: $files")
+            )
+            .leftMap(UploadResult.storeFailure)
+        } yield UploadResult.success(files, jobs.map(_.id))
 
       /** Saves the file into the database. */
       private def saveFile(

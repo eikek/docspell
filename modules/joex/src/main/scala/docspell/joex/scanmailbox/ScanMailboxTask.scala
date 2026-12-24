@@ -357,7 +357,8 @@ object ScanMailboxTask {
         mail <- a.loadMail(mh.mh)
         res <- mail match {
           case Some(m) if mh.process =>
-            Kleisli.liftF(submitMail(upload, args)(m).attempt)
+            // only a successful upload may be post-handled, as this can delete the mail
+            Kleisli.liftF(submitMail(upload, args)(m).attempt.map(_.flatMap(_.toEither)))
           case Some(_) =>
             Kleisli.liftF(Either.right(mh).pure[F])
           case None =>

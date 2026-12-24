@@ -13,6 +13,7 @@ import fs2.io.file.Files
 
 import docspell.backend.BackendApp
 import docspell.backend.auth.AuthToken
+import docspell.backend.ops.OUpload
 import docspell.common._
 import docspell.restserver.Config
 import docspell.restserver.conv.Conversions._
@@ -79,6 +80,22 @@ object UploadRoutes {
     }
   }
 
+  /** A failure to store the upload is a server error. It must be visible in the status
+    * code, because clients may delete their local file after a successful response.
+    */
+  private[routes] def uploadResponse[F[_]: Async](
+      result: OUpload.UploadResult,
+      dsl: Http4sDsl[F]
+  ): F[Response[F]] = {
+    import dsl._
+    result match {
+      case OUpload.UploadResult.StoreFailure(_) =>
+        InternalServerError(uploadSubmitResult(result))
+      case _ =>
+        Ok(uploadSubmitResult(result))
+    }
+  }
+
   private def submitFiles[F[_]: Async: Files](
       backend: BackendApp[F],
       cfg: Config,
@@ -90,8 +107,6 @@ object UploadRoutes {
       prio: Priority,
       dsl: Http4sDsl[F]
   ): F[Response[F]] = {
-    import dsl._
-
     val decodeMultipart =
       EntityDecoder
         .mixedMultipartResource(
@@ -110,7 +125,7 @@ object UploadRoutes {
           cfg.backend.files.validMimeTypes
         )
         result <- backend.upload.submitEither(updata, accOrSrc, userId, itemId)
-        res <- Ok(uploadSubmitResult(result))
+        res <- uploadResponse(result, dsl)
       } yield res
     }
   }
