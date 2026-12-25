@@ -12,6 +12,7 @@ module Messages.Comp.ChannelRefInput exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -68,4 +69,13 @@ pt =
     , channelType = Messages.Data.ChannelType.pt
     , placeholder = "Escolher…"
     , noCategory = "Nenhum canal"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , channelType = Messages.Data.ChannelType.zh
+    , placeholder = "選擇…"
+    , noCategory = "無管道"
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxQueryView exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.ItemTemplate as IT
 import Data.TimeZone exposing (TimeZone)
@@ -101,4 +101,19 @@ pt tz =
         , directionLabel = Messages.Data.Direction.pt
         }
     , itemColumn = Messages.Data.ItemColumn.pt
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { httpError = Messages.Comp.HttpError.zh
+    , errorOccurred = "擷取資料時發生錯誤。"
+    , basics = Messages.Basics.zh
+    , noResults = "找不到文件。"
+    , templateCtx =
+        { dateFormatLong = DF.formatDateLong Messages.UiLanguage.Chinese tz
+        , dateFormatShort = DF.formatDateShort Messages.UiLanguage.Chinese tz
+        , directionLabel = Messages.Data.Direction.zh
+        }
+    , itemColumn = Messages.Data.ItemColumn.zh
     }

@@ -12,6 +12,7 @@ module Messages.Comp.OrgManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -101,4 +102,18 @@ pt =
     , reallyDeleteOrg = "Deseja realmente excluir esta organização?"
     , deleteThisOrg = "Excluir esta organização"
     , correctFormErrors = "Por favor, corrija os erros no formulário."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , orgForm = Messages.Comp.OrgForm.zh
+    , orgTable = Messages.Comp.OrgTable.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , newOrganization = "新增組織"
+    , createNewOrganization = "建立新組織"
+    , reallyDeleteOrg = "確定要刪除此組織嗎？"
+    , deleteThisOrg = "刪除此組織"
+    , correctFormErrors = "請修正表單中的錯誤。"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.ShareView exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -118,4 +119,21 @@ pt tz =
     , passwordProtected = "Protegido por senha"
     , views = "Visualizações"
     , lastAccess = "Último acesso"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , date = DF.formatDateLong Messages.UiLanguage.Chinese tz
+    , qrCodeError = "產生 QR Code 時發生錯誤。"
+    , expiredInfo = "此分享已過期。"
+    , disabledInfo = "此分享已停用。"
+    , noName = "無名稱"
+    , copyToClipboard = "複製到剪貼簿"
+    , openInNewTab = "在新分頁／視窗開啟"
+    , publishUntil = "發布至"
+    , passwordProtected = "受密碼保護"
+    , views = "檢視次數"
+    , lastAccess = "最後存取"
     }

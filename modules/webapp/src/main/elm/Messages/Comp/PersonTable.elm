@@ -12,6 +12,7 @@ module Messages.Comp.PersonTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.PersonUse exposing (PersonUse)
@@ -75,4 +76,14 @@ pt =
     , contact = "Contato"
     , use = "Uso"
     , personUseLabel = Messages.Data.PersonUse.pt
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , address = "地址"
+    , contact = "聯絡方式"
+    , use = "用途"
+    , personUseLabel = Messages.Data.PersonUse.zh
     }

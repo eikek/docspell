@@ -12,6 +12,7 @@ module Messages.Comp.SentMails exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -87,4 +88,16 @@ pt tz =
     , sent = "Enviado"
     , sender = "Remetente"
     , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Portuguese tz
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { from = "寄件者"
+    , date = "日期"
+    , recipients = "收件者"
+    , subject = "主旨"
+    , sent = "已寄出"
+    , sender = "寄件者"
+    , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Chinese tz
     }

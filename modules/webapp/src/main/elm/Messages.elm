@@ -73,6 +73,9 @@ get lang tz =
         Portuguese ->
             pt tz
 
+        Chinese ->
+            zh tz
+
 
 {-| Get a ISO-3166-1 code of the given lanugage.
 -}
@@ -226,4 +229,28 @@ pt tz =
     , share = Messages.Page.Share.pt tz
     , shareDetail = Messages.Page.ShareDetail.pt tz
     , dashboard = Messages.Page.Dashboard.pt tz
+    }
+
+
+zh : TimeZone -> Messages
+zh tz =
+    { lang = Chinese
+    , timeZone = tz
+    , iso2 = "zh"
+    , label = "繁體中文（台灣）"
+    , flagIcon = "fi fi-tw"
+    , app = Messages.App.zh
+    , collectiveSettings = Messages.Page.CollectiveSettings.zh tz
+    , login = Messages.Page.Login.zh
+    , register = Messages.Page.Register.zh
+    , newInvite = Messages.Page.NewInvite.zh
+    , upload = Messages.Page.Upload.zh
+    , itemDetail = Messages.Page.ItemDetail.zh tz
+    , queue = Messages.Page.Queue.zh tz
+    , userSettings = Messages.Page.UserSettings.zh tz
+    , manageData = Messages.Page.ManageData.zh tz
+    , search = Messages.Page.Search.zh tz
+    , share = Messages.Page.Share.zh tz
+    , shareDetail = Messages.Page.ShareDetail.zh tz
+    , dashboard = Messages.Page.Dashboard.zh tz
     }

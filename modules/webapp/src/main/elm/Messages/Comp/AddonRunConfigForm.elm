@@ -12,6 +12,7 @@ module Messages.Comp.AddonRunConfigForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -151,4 +152,26 @@ pt tz =
     , argumentsUpdated = "Argumentos atualizados"
     , configureTitle = "Configurar este complemento"
     , configureLabel = "Configurar"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , calEventInput = Messages.Comp.CalEventInput.zh tz
+    , enableDisable = "啟用或停用此執行設定。"
+    , chooseName = "選擇名稱…"
+    , impersonateUser = "以使用者身分執行"
+    , triggerRun = "觸發執行"
+    , schedule = "排程"
+    , addons = "附加元件"
+    , includedAddons = "包含的附加元件"
+    , add = "新增"
+    , readMore = "顯示更多"
+    , readLess = "顯示較少"
+    , arguments = "參數"
+    , update = "更新"
+    , argumentsUpdated = "參數已更新"
+    , configureTitle = "設定此附加元件"
+    , configureLabel = "設定"
     }

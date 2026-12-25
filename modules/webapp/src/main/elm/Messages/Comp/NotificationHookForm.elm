@@ -12,6 +12,7 @@ module Messages.Comp.NotificationHookForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.EventType exposing (EventType)
@@ -149,4 +150,26 @@ pt =
     , jsonPayload = "JSON"
     , messagePayload = "Mensagem"
     , payloadInfo = "Payloads de mensagem são enviados para gotify, e-mail e matrix. O JSON é enviado para o canal http."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , channelRef = Messages.Comp.ChannelRefInput.zh
+    , eventType = Messages.Data.EventType.zh
+    , eventSample = Messages.Comp.EventSample.zh
+    , channelHeader = "選擇管道"
+    , enableDisable = "已啟用／已停用"
+    , eventsInfo = "選擇觸發此 Webhook 的事件"
+    , selectEvents = "選擇…"
+    , events = "事件"
+    , samplePayload = "範例內容"
+    , toggleAllEvents = "所有事件皆通知"
+    , eventFilter = "事件篩選運算式"
+    , eventFilterInfo = "可選擇指定運算式，依事件的 JSON 結構進行篩選。"
+    , eventFilterClickForHelp = "點擊這裡查看說明"
+    , jsonPayload = "JSON"
+    , messagePayload = "訊息"
+    , payloadInfo = "訊息內容會傳送至 Gotify、電子郵件與 Matrix；JSON 則傳送至 HTTP 管道。"
     }

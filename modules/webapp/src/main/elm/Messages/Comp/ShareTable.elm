@@ -12,6 +12,7 @@ module Messages.Comp.ShareTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -76,4 +77,14 @@ pt tz =
     , active = "Ativo"
     , publishUntil = "Publicar até"
     , user = "Usuário"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Chinese tz
+    , active = "有效"
+    , publishUntil = "發布至"
+    , user = "使用者"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.EmailSettingsForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.SSLType exposing (SSLType)
@@ -147,4 +148,26 @@ pt =
     , replyToPlaceholder = "Endereço de e-mail de resposta opcional"
     , ssl = "SSL"
     , ignoreCertCheck = "Ignorar verificação de certificado"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , sslTypeLabel = Messages.Data.SSLType.zh
+    , connectionPlaceholder = "連線名稱，例如 'gmail.com'"
+    , connectionNameInfo = "連線名稱不得包含空白或特殊字元。"
+    , smtpHost = "SMTP 主機"
+    , smtpHostPlaceholder = "SMTP 主機名稱，例如 'mail.gmail.com'"
+    , smtpPort = "SMTP 連接埠"
+    , smtpUser = "SMTP 使用者"
+    , smtpUserPlaceholder = "SMTP 使用者名稱，例如 'your.name@gmail.com'"
+    , smtpPassword = "SMTP 密碼"
+    , smtpPasswordPlaceholder = "密碼"
+    , fromAddress = "寄件地址"
+    , fromAddressPlaceholder = "寄件者電子郵件地址"
+    , replyTo = "回覆地址"
+    , replyToPlaceholder = "選填的回覆電子郵件地址"
+    , ssl = "SSL"
+    , ignoreCertCheck = "忽略憑證檢查"
     }

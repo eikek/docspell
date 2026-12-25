@@ -12,6 +12,7 @@ module Messages.Comp.ImapSettingsForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.SSLType exposing (SSLType)
@@ -135,4 +136,24 @@ pt =
     , ignoreCertCheck = "Ignorar verificação de certificado"
     , enableOAuth2 = "Habilitar autenticação OAuth2"
     , oauth2Info = "Ativar esta opção permite conectar via XOAuth usando a senha como token de acesso."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , sslTypeLabel = Messages.Data.SSLType.zh
+    , connectionNamePlaceholder = "連線名稱，例如 'gmail.com'"
+    , connectionNameInfo = "連線名稱不得包含空白或特殊字元。"
+    , imapHost = "IMAP 主機"
+    , imapHostPlaceholder = "IMAP 主機名稱，例如 'mail.gmail.com'"
+    , imapPort = "IMAP 連接埠"
+    , imapUser = "IMAP 使用者"
+    , imapUserPlaceholder = "IMAP 使用者名稱，例如 'your.name@gmail.com'"
+    , imapPassword = "IMAP 密碼"
+    , imapPasswordPlaceholder = "密碼"
+    , ssl = "SSL"
+    , ignoreCertCheck = "忽略憑證檢查"
+    , enableOAuth2 = "啟用 OAuth2 驗證"
+    , oauth2Info = "啟用後，可透過 XOAuth 連線，並以密碼作為存取權杖。"
     }

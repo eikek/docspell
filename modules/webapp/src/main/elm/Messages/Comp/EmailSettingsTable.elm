@@ -12,6 +12,7 @@ module Messages.Comp.EmailSettingsTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -61,4 +62,12 @@ pt =
     { basics = Messages.Basics.pt
     , hostPort = "Host/Porta"
     , from = "De"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , hostPort = "主機／連接埠"
+    , from = "寄件者"
     }

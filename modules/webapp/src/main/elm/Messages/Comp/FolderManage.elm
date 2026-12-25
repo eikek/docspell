@@ -12,6 +12,7 @@ module Messages.Comp.FolderManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -82,4 +83,15 @@ pt tz =
     , showOwningFoldersOnly = "Mostrar apenas pastas próprias"
     , createNewFolder = "Criar nova pasta"
     , newFolder = "Nova pasta"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , folderDetail = Messages.Comp.FolderDetail.zh
+    , folderTable = Messages.Comp.FolderTable.zh tz
+    , showOwningFoldersOnly = "僅顯示我擁有的資料夾"
+    , createNewFolder = "建立新資料夾"
+    , newFolder = "新增資料夾"
     }

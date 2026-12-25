@@ -12,6 +12,7 @@ module Messages.Comp.BookmarkManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -113,4 +114,20 @@ pt =
     , correctFormErrors = "Por favor, corrija os erros no formulário."
     , userBookmarks = "Favoritos pessoais"
     , collectiveBookmarks = "Favoritos do coletivo"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , bookmarkTable = Messages.Comp.BookmarkTable.zh
+    , bookmarkForm = Messages.Comp.BookmarkQueryForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , newBookmark = "新增書籤"
+    , reallyDeleteBookmark = "確定要刪除此書籤嗎？"
+    , createNewBookmark = "建立新書籤"
+    , deleteThisBookmark = "刪除此書籤"
+    , correctFormErrors = "請修正表單中的錯誤。"
+    , userBookmarks = "個人書籤"
+    , collectiveBookmarks = "群組書籤"
     }

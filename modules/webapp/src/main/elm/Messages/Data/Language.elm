@@ -11,6 +11,7 @@ module Messages.Data.Language exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Language exposing (Language(..))
@@ -409,3 +410,82 @@ pt lang =
 
         Slovak ->
             "Eslovaco"
+
+
+zh : Language -> String
+zh lang =
+    case lang of
+        German ->
+            "德語"
+
+        English ->
+            "英語"
+
+        French ->
+            "法語"
+
+        Italian ->
+            "義大利語"
+
+        Spanish ->
+            "西班牙語"
+
+        Portuguese ->
+            "葡萄牙語"
+
+        Czech ->
+            "捷克語"
+
+        Danish ->
+            "丹麥語"
+
+        Finnish ->
+            "芬蘭語"
+
+        Norwegian ->
+            "挪威語"
+
+        Swedish ->
+            "瑞典語"
+
+        Russian ->
+            "俄語"
+
+        Romanian ->
+            "羅馬尼亞語"
+
+        Dutch ->
+            "荷蘭語"
+
+        Latvian ->
+            "拉脫維亞語"
+
+        Japanese ->
+            "日語"
+
+        JpnVert ->
+            "JpnVert"
+
+        Hebrew ->
+            "希伯來語"
+
+        Hungarian ->
+            "匈牙利語"
+
+        Lithuanian ->
+            "立陶宛語"
+
+        Polish ->
+            "波蘭語"
+
+        Estonian ->
+            "愛沙尼亞語"
+
+        Ukrainian ->
+            "烏克蘭語"
+
+        Khmer ->
+            "高棉語"
+
+        Slovak ->
+            "斯洛伐克語"

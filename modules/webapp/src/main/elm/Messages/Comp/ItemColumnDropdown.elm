@@ -12,6 +12,7 @@ module Messages.Comp.ItemColumnDropdown exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -62,4 +63,12 @@ pt =
     { basics = Messages.Basics.pt
     , column = Messages.Data.ItemColumn.pt
     , placeholder = "Selecionar…"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , column = Messages.Data.ItemColumn.zh
+    , placeholder = "選擇…"
     }

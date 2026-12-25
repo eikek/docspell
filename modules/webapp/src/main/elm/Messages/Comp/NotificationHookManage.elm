@@ -12,6 +12,7 @@ module Messages.Comp.NotificationHookManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -150,4 +151,26 @@ pt =
     , invalidJsonFilter = \m -> "Filtro de evento inválido: " ++ m
     , updateWebhook = "Atualizar webhook"
     , addWebhook = "Adicionar novo webhook"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , notificationForm = Messages.Comp.NotificationHookForm.zh
+    , notificationTable = Messages.Comp.NotificationHookTable.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , channelType = Messages.Data.ChannelType.zh
+    , newHook = "新增 Webhook"
+    , httpRequest = "HTTP 請求"
+    , hookCreated = "Webhook 已建立"
+    , hookUpdated = "Webhook 已更新"
+    , hookStarted = "Webhook 已執行"
+    , hookDeleted = "Webhook 已刪除"
+    , deleteThisHook = "刪除此 Webhook"
+    , reallyDeleteHook = "確定要刪除此 Webhook 嗎？"
+    , formInvalid = "請填寫所有必填欄位"
+    , invalidJsonFilter = \m -> "事件篩選無效：" ++ m
+    , updateWebhook = "更新 Webhook"
+    , addWebhook = "新增 Webhook"
     }

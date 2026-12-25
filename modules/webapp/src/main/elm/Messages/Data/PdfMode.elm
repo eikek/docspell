@@ -11,6 +11,7 @@ module Messages.Data.PdfMode exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Pdf exposing (PdfMode(..))
@@ -79,3 +80,16 @@ pt st =
 
         Server ->
             "Usar fallback de compatibilidade"
+
+
+zh : PdfMode -> String
+zh st =
+    case st of
+        Detect ->
+            "自動偵測"
+
+        Native ->
+            "使用瀏覽器原生的 PDF 檢視"
+
+        Server ->
+            "使用跨瀏覽器備援方案"

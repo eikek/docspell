@@ -12,6 +12,7 @@ module Messages.Comp.ItemCard exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Direction exposing (Direction)
@@ -108,4 +109,19 @@ pt tz =
     , formatDateShort = Messages.DateFormat.formatDateShort Messages.UiLanguage.Portuguese tz
     , directionLabel = Messages.Data.Direction.pt
     , showRelatedItems = "Exibir itens vinculados"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , dueOn = "到期日"
+    , new = "新增"
+    , openAttachmentFile = "開啟附件檔案"
+    , gotoDetail = "前往詳細檢視"
+    , cycleAttachments = "循環切換附件"
+    , formatDateLong = Messages.DateFormat.formatDateLong Messages.UiLanguage.Chinese tz
+    , formatDateShort = Messages.DateFormat.formatDateShort Messages.UiLanguage.Chinese tz
+    , directionLabel = Messages.Data.Direction.zh
+    , showRelatedItems = "顯示已連結的文件"
     }

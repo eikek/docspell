@@ -11,6 +11,7 @@ module Messages.Data.Fields exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Fields exposing (Field(..))
@@ -214,3 +215,43 @@ pt field =
 
         SourceName ->
             "Origem do item"
+
+
+zh : Field -> String
+zh field =
+    case field of
+        Tag ->
+            "標籤"
+
+        Folder ->
+            "資料夾"
+
+        CorrOrg ->
+            "往來組織"
+
+        CorrPerson ->
+            "往來人員"
+
+        ConcPerson ->
+            "相關人員"
+
+        ConcEquip ->
+            "相關設備"
+
+        Date ->
+            "日期"
+
+        DueDate ->
+            "到期日"
+
+        Direction ->
+            "方向"
+
+        PreviewImage ->
+            "預覽圖片"
+
+        CustomFields ->
+            "自訂欄位"
+
+        SourceName ->
+            "文件來源"

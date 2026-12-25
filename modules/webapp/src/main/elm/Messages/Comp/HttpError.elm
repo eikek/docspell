@@ -11,6 +11,7 @@ module Messages.Comp.HttpError exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -160,6 +161,25 @@ pt err =
             , notFound = "O recurso solicitado não existe."
             , invalidBody = \str -> "There was an error decoding the response: " ++ str
             , accessDenied = "Acesso negado"
+            }
+    in
+    errorToString texts err
+
+
+zh : Http.Error -> String
+zh err =
+    let
+        texts =
+            { badUrl = \url -> "此 URL 有問題：" ++ url
+            , timeout = "網路連線逾時。"
+            , networkError = "發生網路錯誤。"
+            , invalidResponseStatus =
+                \status ->
+                    "收到無效的回應狀態：" ++ String.fromInt status ++ "。"
+            , invalidInput = "處理請求時輸入無效。"
+            , notFound = "所請求的資源不存在。"
+            , invalidBody = \str -> "解碼回應時發生錯誤：" ++ str
+            , accessDenied = "存取被拒"
             }
     in
     errorToString texts err

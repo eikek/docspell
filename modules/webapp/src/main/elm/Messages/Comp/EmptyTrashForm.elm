@@ -12,6 +12,7 @@ module Messages.Comp.EmptyTrashForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -75,4 +76,14 @@ pt tz =
     , schedule = "Agendamento"
     , minAge = "Idade Mínima (Dias)"
     , minAgeInfo = "A idade mínima em dias de um item a ser removido. A data da última atualização é utilizada."
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , calEventInput = Messages.Comp.CalEventInput.zh tz
+    , schedule = "排程"
+    , minAge = "最短保留天數"
+    , minAgeInfo = "文件被移除前須保留的最少天數，以最後更新時間計算。"
     }

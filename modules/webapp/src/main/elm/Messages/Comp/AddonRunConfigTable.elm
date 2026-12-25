@@ -12,6 +12,7 @@ module Messages.Comp.AddonRunConfigTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -65,4 +66,12 @@ pt =
     { basics = Messages.Basics.pt
     , enabled = "Ativado"
     , trigger = "Acionado"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , enabled = "已啟用"
+    , trigger = "觸發方式"
     }

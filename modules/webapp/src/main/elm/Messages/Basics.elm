@@ -12,6 +12,7 @@ module Messages.Basics exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 
@@ -283,4 +284,50 @@ item visível. Esta mensagem desaparecerá depois.
     , sources = "Fontes"
     , periodicQueries = "Consultas periódicas"
     , notificationHooks = "Webhooks"
+    }
+
+
+zh : Texts
+zh =
+    { incoming = "收件"
+    , outgoing = "寄件"
+    , deleted = "已刪除"
+    , tags = "標籤"
+    , items = "文件"
+    , submit = "送出"
+    , submitThisForm = "送出此表單"
+    , cancel = "取消"
+    , delete = "刪除"
+    , created = "建立時間"
+    , edit = "編輯"
+    , back = "返回"
+    , backToList = "返回列表"
+    , searchPlaceholder = "搜尋…"
+    , selectPlaceholder = "選擇…"
+    , id = "ID"
+    , ok = "確定"
+    , yes = "是"
+    , no = "否"
+    , chooseTag = "選擇標籤…"
+    , loading = "載入中…"
+    , name = "名稱"
+    , organization = "組織"
+    , person = "人員"
+    , equipment = "設備"
+    , folder = "資料夾"
+    , date = "日期"
+    , correspondent = "往來對象"
+    , concerning = "相關對象"
+    , customFields = "自訂欄位"
+    , direction = "方向"
+    , folderNotOwnerWarning =
+        """
+您**不是**此資料夾的成員。此文件現在將**不會出現**
+在任何搜尋結果中。請改用您是成員的資料夾，
+文件才會顯示，屆時此訊息也會消失。
+                      """
+    , shares = "分享"
+    , sources = "來源"
+    , periodicQueries = "定期查詢"
+    , notificationHooks = "Webhook"
     }

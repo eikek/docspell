@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxUploadEdit exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 
 type alias Texts =
@@ -53,4 +53,12 @@ pt =
     { sourceLabel = "Origem"
     , sourcePlaceholder = "Escolher origem…"
     , infoText = "Escolha opcionalmente uma origem; caso contrário, as configurações padrão se aplicam a todos os uploads."
+    }
+
+
+zh : Texts
+zh =
+    { sourceLabel = "來源"
+    , sourcePlaceholder = "選擇來源…"
+    , infoText = "可選擇來源，否則所有上傳都會套用預設設定。"
     }

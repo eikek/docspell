@@ -12,6 +12,7 @@ module Messages.Comp.PeriodicQueryTaskManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -139,4 +140,24 @@ pt tz =
     , gotify = "Gotify"
     , email = "E-mail"
     , httpRequest = "Requisição HTTP"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , notificationForm = Messages.Comp.PeriodicQueryTaskForm.zh tz
+    , notificationTable = Messages.Comp.PeriodicQueryTaskList.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , channelType = Messages.Data.ChannelType.zh
+    , newTask = "新增任務"
+    , createNewTask = "建立新的通知任務"
+    , taskCreated = "任務已建立。"
+    , taskUpdated = "任務已更新。"
+    , taskStarted = "任務已開始。"
+    , taskDeleted = "任務已刪除。"
+    , matrix = "Matrix"
+    , gotify = "Gotify"
+    , email = "電子郵件"
+    , httpRequest = "HTTP 請求"
     }

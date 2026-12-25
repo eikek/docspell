@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail.ItemInfoHeader exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -82,4 +83,15 @@ pt tz =
     , source = "Origem"
     , new = "Novo"
     , formatDate = DF.formatDateLong Messages.UiLanguage.Portuguese tz
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , itemDate = "文件日期"
+    , dueDate = "到期日"
+    , source = "來源"
+    , new = "新增"
+    , formatDate = DF.formatDateLong Messages.UiLanguage.Chinese tz
     }

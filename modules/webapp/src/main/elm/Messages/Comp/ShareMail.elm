@@ -12,6 +12,7 @@ module Messages.Comp.ShareMail exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -117,4 +118,22 @@ pt =
  Atenciosamente,
 """
     , mailSent = "E-mail enviado."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , itemMail = Messages.Comp.ItemMail.zh
+    , subjectTemplate = \mt -> "分享的文件" ++ (Maybe.map (\n -> "：" ++ n) mt |> Maybe.withDefault "")
+    , bodyTemplate = \url -> """您好，
+
+您可以在這裡找到文件：
+
+    """ ++ url ++ """
+
+祝好
+"""
+    , mailSent = "郵件已寄出。"
     }

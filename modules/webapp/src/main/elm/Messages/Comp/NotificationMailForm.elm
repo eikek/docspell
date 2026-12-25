@@ -12,6 +12,7 @@ module Messages.Comp.NotificationMailForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -85,4 +86,16 @@ pt =
     , recipients = "Destinatário(s)"
     , recipientsInfo = "Um ou mais endereços de e-mail, confirme cada um pressionando 'Enter'."
     , recipientsRequired = "É necessário pelo menos um destinatário."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , selectConnection = "選擇連線…"
+    , sendVia = "傳送方式"
+    , sendViaInfo = "傳送通知郵件時使用的 SMTP 連線。"
+    , recipients = "收件者"
+    , recipientsInfo = "一個或多個郵件地址，每輸入一個請按「Enter」確認。"
+    , recipientsRequired = "至少需要一位收件者。"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.CustomFieldMultiInput exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Comp.CustomFieldInput
@@ -49,4 +50,10 @@ ja =
 pt : Texts
 pt =
     { customFieldInput = Messages.Comp.CustomFieldInput.pt
+    }
+
+
+zh : Texts
+zh =
+    { customFieldInput = Messages.Comp.CustomFieldInput.zh
     }

@@ -12,6 +12,7 @@ module Messages.Page.ItemDetail exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -69,4 +70,13 @@ pt tz =
     , editForm = Messages.Comp.ItemDetail.EditForm.pt tz
     , editMetadata = "Editar metadados"
     , collapseExpand = "Recolher/Expandir"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { itemDetail = Messages.Comp.ItemDetail.zh tz
+    , editForm = Messages.Comp.ItemDetail.EditForm.zh tz
+    , editMetadata = "編輯中繼資料"
+    , collapseExpand = "收合／展開"
     }

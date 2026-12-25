@@ -12,6 +12,7 @@ module Messages.Comp.FolderTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -70,4 +71,13 @@ pt tz =
     , memberCount = "Nº de membros"
     , formatDateShort = DF.formatDateShort Messages.UiLanguage.Portuguese tz
     , owner = "Proprietário"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , memberCount = "成員數"
+    , formatDateShort = DF.formatDateShort Messages.UiLanguage.Chinese tz
+    , owner = "擁有者"
     }
