@@ -12,6 +12,7 @@ module Messages.Comp.AddonArchiveTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -55,4 +56,11 @@ pt : Texts
 pt =
     { basics = Messages.Basics.pt
     , version = "Versão"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , version = "版本"
     }

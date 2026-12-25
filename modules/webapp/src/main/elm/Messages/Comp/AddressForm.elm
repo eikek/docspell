@@ -12,6 +12,7 @@ module Messages.Comp.AddressForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 
@@ -71,4 +72,14 @@ pt =
     , zipCode = "CEP"
     , city = "Cidade"
     , country = "País"
+    }
+
+
+zh : Texts
+zh =
+    { selectCountry = "選擇國家"
+    , street = "街道"
+    , zipCode = "郵遞區號"
+    , city = "城市"
+    , country = "國家"
     }

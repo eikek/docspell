@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail.Notes exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -74,4 +75,14 @@ ja =
     , preview = "プレビュー"
     , supportsMarkdown = "Markdown対応"
     , markdownInput = Messages.Comp.MarkdownInput.ja
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , notes = "備註"
+    , preview = "預覽"
+    , supportsMarkdown = "支援 Markdown"
+    , markdownInput = Messages.Comp.MarkdownInput.zh
     }

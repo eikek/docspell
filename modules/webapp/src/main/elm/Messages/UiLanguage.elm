@@ -20,6 +20,7 @@ type UiLanguage
     | French
     | Japanese
     | Portuguese
+    | Chinese
 
 
 all : List UiLanguage
@@ -29,4 +30,5 @@ all =
     , French
     , Japanese
     , Portuguese
+    , Chinese
     ]

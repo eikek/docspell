@@ -12,6 +12,7 @@ module Messages.Comp.UiSettingsForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Color exposing (Color)
@@ -440,4 +441,80 @@ combinar múltiplas variáveis com `|` para usar a primeira não vazia, por exem
 """
     , pdfMode = Messages.Data.PdfMode.pt
     , resetLabel = "Redefinir"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , general = "一般"
+    , showSideMenuByDefault = "預設顯示側邊選單"
+    , uiLanguage = "介面語言"
+    , itemSearch = "文件搜尋"
+    , maxResultsPerPageInfo =
+        \max ->
+            "搜尋文件時每頁顯示的結果數量上限，最多 "
+                ++ String.fromInt max
+                ++ "。"
+    , maxResultsPerPage = "每頁數量"
+    , showBasicSearchStatsByDefault = "預設顯示基本搜尋統計"
+    , enablePowerSearch = "啟用進階搜尋列"
+    , itemCards = "文件卡片"
+    , maxNoteSize = "備註長度上限"
+    , maxNoteSizeInfo =
+        \max ->
+            "卡片檢視中顯示的文件備註大小上限，介於 0 - "
+                ++ String.fromInt max
+                ++ "。"
+    , sizeOfItemPreview = "文件預覽大小"
+    , cardTitlePattern = "卡片標題格式"
+    , togglePatternHelpText = "切換格式說明文字"
+    , cardSubtitlePattern = "卡片副標題格式"
+    , searchMenu = "搜尋選單"
+    , searchMenuTagCount = "搜尋選單中的標籤數量"
+    , searchMenuTagCountInfo = "搜尋選單中一次顯示的標籤數量，其餘可展開查看。0 表示永遠顯示全部。"
+    , searchMenuCatCount = "搜尋選單中的類別數量"
+    , searchMenuCatCountInfo = "搜尋選單中一次顯示的類別數量，其餘可展開查看。0 表示永遠顯示全部。"
+    , searchMenuFolderCount = "搜尋選單中的資料夾數量"
+    , searchMenuFolderCountInfo = "搜尋選單中一次顯示的資料夾數量，其餘可展開查看。0 表示永遠顯示全部。"
+    , itemDetail = "文件詳細資料"
+    , browserNativePdfView = "瀏覽器原生 PDF 預覽"
+    , keyboardShortcutLabel = "使用鍵盤快速鍵進行導覽，並在開啟編輯選單時確認／取消確認。"
+    , tagCategoryColors = "標籤類別顏色"
+    , colorLabel = Messages.Data.Color.zh
+    , chooseTagColorLabel = "選擇標籤類別顏色"
+    , tagColorDescription = "標籤可依其類別以不同方式呈現。"
+    , fields = "欄位"
+    , fieldsInfo = "選擇要在搜尋與編輯選單中顯示的欄位。"
+    , fieldLabel = Messages.Data.Fields.zh
+    , templateHelpMessage =
+        """
+格式可用來自訂每張卡片的標題與副標題。
+變數運算式以 `{{` 與 `}}` 包圍，其他文字則
+原樣使用。可用變數如下：
+
+- `{{name}}` 文件名稱
+- `{{source}}` 文件建立的來源
+- `{{folder}}` 文件所在的資料夾
+- `{{corrOrg}}` 往來組織
+- `{{corrPerson}}` 往來人員
+- `{{correspondent}}` 組織與人員，以逗號分隔
+- `{{concPerson}}` 相關人員
+- `{{concEquip}}` 相關設備
+- `{{concerning}}` 人員與設備，以逗號分隔
+- `{{fileCount}}` 此文件的附件數量
+- `{{dateLong}}` 文件日期（完整格式）
+- `{{dateShort}}` 文件日期（簡短格式，yyyy/mm/dd）
+- `{{dueDateLong}}` 文件到期日（完整格式）
+- `{{dueDateShort}}` 文件到期日（簡短格式，yyyy/mm/dd）
+- `{{direction}}` 文件方向值（字串）
+
+若某個變數不存在，將呈現為空字串。您可以
+使用 `|` 組合多個變數，採用第一個非空值，
+例如 `{{corrOrg|corrPerson|-}}` 會呈現組織，
+若組織不存在則呈現人員；若兩者皆不存在，
+則呈現連字號 `-`。
+"""
+    , pdfMode = Messages.Data.PdfMode.zh
+    , resetLabel = "重設"
     }

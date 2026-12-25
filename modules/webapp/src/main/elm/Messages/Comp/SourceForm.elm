@@ -12,6 +12,7 @@ module Messages.Comp.SourceForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Language exposing (Language)
@@ -199,4 +200,36 @@ Especifique um padrão de arquivo (glob) para filtrar arquivos ao enviar arquivo
             ++ "do coletivo será usado se não for especificado aqui."
     , languageLabel = Messages.Data.Language.pt
     , attachmentsOnly = "Importar somente anexos de e-mails"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , tagDropdown = Messages.Comp.TagDropdown.zh
+    , description = "說明"
+    , enabled = "已啟用"
+    , priority = "優先順序"
+    , priorityInfo = "排程器處理上傳檔案時使用的優先順序。"
+    , metadata = "中繼資料"
+    , metadataInfoText =
+        "此處指定的中繼資料會自動附加到透過此來源上傳的每份文件，"
+            ++ "除非上傳請求的中繼資料將其覆寫。"
+            ++ "請求中的標籤會加入此處定義的標籤。"
+    , folderInfo = "選擇要自動放入文件的資料夾。"
+    , tagsInfo = "選擇要套用到文件的標籤。"
+    , fileFilter = "檔案篩選"
+    , fileFilterInfo = """
+
+指定檔案 glob，以在上傳壓縮檔（例如電子郵件與 zip）
+時篩選檔案。例如，僅擷取 PDF 檔案：
+`*.pdf`。Glob 可透過 OR 組合，例如：`*.pdf|mail.html`。
+
+"""
+    , language = "語言"
+    , languageInfo =
+        "用於文字擷取與分析。若未在此指定，將使用群組的"
+            ++ "預設語言。"
+    , languageLabel = Messages.Data.Language.zh
+    , attachmentsOnly = "電子郵件僅匯入附件"
     }

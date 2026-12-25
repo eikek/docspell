@@ -12,6 +12,7 @@ module Messages.Page.Login exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -144,4 +145,25 @@ pt =
     , otpCode = "Código de autenticação"
     , or = "Ou"
     , oidcLogoutPending = "Você saiu do Docspell, mas ainda pode estar conectado ao seu provedor de autenticação! Certifique-se de sair de lá também ou faça login novamente clicando no link abaixo."
+    }
+
+
+zh : Texts
+zh =
+    { httpError = Messages.Comp.HttpError.zh
+    , loginToDocspell = "登入 Docspell"
+    , username = "使用者名稱"
+    , collectiveSlashLogin = "群組／登入名稱"
+    , password = "密碼"
+    , rememberMe = "記住我"
+    , loginPlaceholder = "登入"
+    , passwordPlaceholder = "密碼"
+    , loginButton = "登入"
+    , loginSuccessful = "登入成功"
+    , loginFailed = "登入失敗。"
+    , noAccount = "還沒有帳號？"
+    , signupLink = "註冊！"
+    , otpCode = "驗證代碼"
+    , or = "或"
+    , oidcLogoutPending = "您已登出 Docspell，但可能仍登入於您的驗證提供者！請確保也在那裡登出，或點擊下方連結重新登入。"
     }

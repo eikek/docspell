@@ -12,6 +12,7 @@ module Messages.Page.Upload exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Comp.UploadForm
@@ -49,4 +50,10 @@ ja =
 pt : Texts
 pt =
     { uploadForm = Messages.Comp.UploadForm.pt
+    }
+
+
+zh : Texts
+zh =
+    { uploadForm = Messages.Comp.UploadForm.zh
     }

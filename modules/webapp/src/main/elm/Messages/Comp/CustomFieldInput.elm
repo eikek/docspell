@@ -12,6 +12,7 @@ module Messages.Comp.CustomFieldInput exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 
@@ -65,4 +66,13 @@ pt =
     , errorNoNumber = "Nenhum número informado"
     , errorNoAmount = "Nenhuma quantia informada"
     , errorNotANumber = \str -> "Não é um número: " ++ str
+    }
+
+
+zh : Texts
+zh =
+    { errorNoValue = "請填入值"
+    , errorNoNumber = "未提供數字"
+    , errorNoAmount = "未提供金額"
+    , errorNotANumber = \str -> "不是數字：" ++ str
     }

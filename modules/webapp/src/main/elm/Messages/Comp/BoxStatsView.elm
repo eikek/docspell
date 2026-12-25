@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxStatsView exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Http
 import Messages.Basics
@@ -64,4 +64,13 @@ pt =
     , errorOccurred = "Erro ao recuperar dados."
     , statsView = Messages.Comp.SearchStatsView.pt
     , basics = Messages.Basics.pt
+    }
+
+
+zh : Texts
+zh =
+    { httpError = Messages.Comp.HttpError.zh
+    , errorOccurred = "擷取資料時發生錯誤。"
+    , statsView = Messages.Comp.SearchStatsView.zh
+    , basics = Messages.Basics.zh
     }

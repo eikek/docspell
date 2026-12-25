@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.DownloadAll exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Data.DownloadFileType
 import Util.Size
@@ -165,4 +165,31 @@ pt =
     , downloadCreateText = "Você pode criar o download no servidor. Assim que estiver pronto, o botão baixará o arquivo zip."
     , downloadCreate = "Criar download"
     , downloadNow = "Baixar agora!"
+    }
+
+
+zh : Texts
+zh =
+    { downloadFileType = Messages.Data.DownloadFileType.zh
+    , downloadFileTypeLabel = "檔案類型"
+    , noResults = "沒有可下載的結果。"
+    , summary = \files -> \size -> "下載內容包含 " ++ String.fromInt files ++ " 個檔案（" ++ size ++ "）。"
+    , close = "關閉"
+    , downloadPreparing = "正在準備下載…"
+    , downloadTooLarge = "下載檔案過大。"
+    , downloadConfigText =
+        \maxNum ->
+            \maxSize ->
+                \curSize ->
+                    "允許的檔案數量上限為 "
+                        ++ String.fromInt maxNum
+                        ++ "，大小上限為 "
+                        ++ byteStr maxSize
+                        ++ "（目前大小將為 "
+                        ++ byteStr curSize
+                        ++ "）。"
+    , downloadReady = "下載已準備完成！"
+    , downloadCreateText = "您可以在伺服器上建立下載檔案。準備完成後，點擊按鈕即可下載 ZIP 檔案。"
+    , downloadCreate = "建立下載"
+    , downloadNow = "立即下載！"
     }

@@ -11,6 +11,7 @@ module Messages.Data.PersonUse exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.PersonUse exposing (PersonUse(..))
@@ -94,3 +95,19 @@ pt pu =
 
         Disabled ->
             "Desativada"
+
+
+zh : PersonUse -> String
+zh pu =
+    case pu of
+        Correspondent ->
+            "往來對象"
+
+        Concerning ->
+            "相關對象"
+
+        Both ->
+            "兩者皆可"
+
+        Disabled ->
+            "已停用"

@@ -12,6 +12,7 @@ module Messages.Comp.UserForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -73,4 +74,14 @@ pt =
     , state = "Status"
     , email = "E-mail"
     , password = "Senha"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , login = "登入"
+    , state = "狀態"
+    , email = "電子郵件"
+    , password = "密碼"
     }

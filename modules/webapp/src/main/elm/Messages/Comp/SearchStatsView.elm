@@ -12,6 +12,7 @@ module Messages.Comp.SearchStatsView exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 
@@ -77,4 +78,15 @@ pt =
     , avg = "Média"
     , min = "Mín"
     , max = "Máx"
+    }
+
+
+zh : Texts
+zh =
+    { items = "文件"
+    , count = "數量"
+    , sum = "總和"
+    , avg = "平均"
+    , min = "最小"
+    , max = "最大"
     }

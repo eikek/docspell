@@ -11,6 +11,7 @@ module Messages.Data.SSLType exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.SSLType exposing (SSLType(..))
@@ -73,6 +74,19 @@ pt st =
     case st of
         None ->
             "Nenhum"
+
+        SSL ->
+            "SSL/TLS"
+
+        StartTLS ->
+            "StartTLS"
+
+
+zh : SSLType -> String
+zh st =
+    case st of
+        None ->
+            "無"
 
         SSL ->
             "SSL/TLS"

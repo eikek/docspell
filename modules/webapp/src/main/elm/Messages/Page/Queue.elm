@@ -12,6 +12,7 @@ module Messages.Page.Queue exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -180,4 +181,31 @@ pt tz =
     , prio = "Prioridade"
     , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Portuguese tz
     , sidebarTitle = "Processamento"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , currentlyRunning = "目前執行中"
+    , queue = "工作"
+    , waiting = "等待中"
+    , errored = "發生錯誤"
+    , success = "成功"
+    , cancelled = "已取消"
+    , noJobsRunning = "目前沒有執行中的工作。"
+    , noJobsDisplay = "沒有可顯示的工作。"
+    , noJobsWaiting = "沒有等待中的工作。"
+    , noJobsFailed = "沒有可顯示的失敗工作。"
+    , noJobsSuccess = "沒有可顯示的成功工作。"
+    , noJobsCancelled = "沒有可顯示的已取消工作。"
+    , deleteThisJob = "取消／刪除此工作？"
+    , showLog = "顯示記錄"
+    , remove = "移除"
+    , retries = "重試次數"
+    , changePriority = "變更此工作的優先順序"
+    , prio = "優先"
+    , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Chinese tz
+    , sidebarTitle = "處理"
     }

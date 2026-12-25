@@ -12,6 +12,7 @@ module Messages.Comp.OtpSetup exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -182,4 +183,31 @@ pt tz =
     , reloadToTryAgain = "Se quiser tentar novamente, recarregue a página."
     , twoFactorNowActive = "A autenticação de dois fatores agora está ativa!"
     , revertInfo = "Você pode voltar para a autenticação apenas por senha a qualquer momento (recarregue esta página)."
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { httpError = Messages.Comp.HttpError.zh
+    , formatDateShort = Messages.DateFormat.formatDateShort Messages.UiLanguage.Chinese tz
+    , errorTitle = "錯誤"
+    , stateErrorInfoText = "判斷您的雙重驗證目前狀態時發生問題："
+    , errorGeneratingQR = "產生 QR Code 時發生錯誤"
+    , initErrorInfo = "初始化雙重驗證時發生錯誤。"
+    , confirmErrorInfo = "確認設定時發生錯誤！"
+    , disableErrorInfo = "停用雙重驗證（2FA）時發生錯誤！"
+    , twoFaActiveSince = "雙重驗證已啟用，自 "
+    , revert2FAText = "若確定要回復為僅使用密碼驗證，可在此操作。您隨時可重新執行設定，再次啟用第二重驗證。"
+    , disableButton = "停用雙重驗證（2FA）"
+    , disableConfirmBoxInfo = "輸入 TOTP 代碼並點擊按鈕以停用雙重驗證（2FA）。"
+    , setupTwoFactorAuth = "設定雙重驗證"
+    , setupTwoFactorAuthInfo = "您可以使用一次性密碼設定第二重驗證。點擊按鈕後會產生一組密鑰，您可將它載入行動裝置上的應用程式。該應用程式會提供 6 位數代碼，您需將代碼填入欄位，以確認並完成設定。"
+    , activateButton = "啟用雙重驗證"
+    , setupConfirmLabel = "確認"
+    , scanQRCode = "使用您的裝置掃描此 QR Code，並輸入 6 位數代碼："
+    , codeInvalid = "代碼無效！"
+    , ifNotQRCode = "若無法使用 QR Code，請輸入此密鑰："
+    , reloadToTryAgain = "若要重試，請重新載入頁面。"
+    , twoFactorNowActive = "雙重驗證現已啟用！"
+    , revertInfo = "您可以隨時回復為僅使用密碼驗證（重新載入此頁面）。"
     }

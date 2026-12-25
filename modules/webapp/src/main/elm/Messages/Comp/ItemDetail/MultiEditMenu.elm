@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail.MultiEditMenu exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Direction exposing (Direction)
@@ -125,4 +126,22 @@ pt =
     , changeTagMode = "Alterar modo de edição de etiquetas"
     , dueDateTab = "Data de vencimento"
     , direction = Messages.Data.Direction.pt
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , customFieldMultiInput = Messages.Comp.CustomFieldMultiInput.zh
+    , tagDropdown = Messages.Comp.TagDropdown.zh
+    , tagModeAddInfo = "此處選擇的標籤會*新增*到所有已選文件。"
+    , tagModeRemoveInfo = "此處選擇的標籤會從所有已選文件*移除*。"
+    , tagModeReplaceInfo = "此處選擇的標籤會*取代*已選文件原有的標籤。"
+    , chooseDirection = "選擇方向…"
+    , confirmUnconfirm = "確認／取消確認中繼資料"
+    , confirm = "確認"
+    , unconfirm = "取消確認"
+    , changeTagMode = "變更標籤編輯模式"
+    , dueDateTab = "到期日"
+    , direction = Messages.Data.Direction.zh
     }

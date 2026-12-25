@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.SharePasswordForm exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Http
 import Messages.Comp.HttpError
@@ -68,4 +68,14 @@ pt =
     , password = "Senha"
     , passwordSubmitButton = "Enviar"
     , passwordFailed = "A senha está incorreta"
+    }
+
+
+zh : Texts
+zh =
+    { httpError = Messages.Comp.HttpError.zh
+    , passwordRequired = "需要密碼"
+    , password = "密碼"
+    , passwordSubmitButton = "送出"
+    , passwordFailed = "密碼錯誤"
     }

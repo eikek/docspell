@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.DashboardView exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.TimeZone exposing (TimeZone)
 import Messages.Comp.BoxView
@@ -44,4 +44,10 @@ ja tz =
 pt : TimeZone -> Texts
 pt tz =
     { boxView = Messages.Comp.BoxView.pt tz
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { boxView = Messages.Comp.BoxView.zh tz
     }

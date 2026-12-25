@@ -146,3 +146,25 @@ pt tz =
     , loadMore = "Carregar mais…"
     , thatsAll = "Isso é tudo"
     }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { searchMenu = Messages.Comp.SearchMenu.zh
+    , basics = Messages.Basics.zh
+    , itemCardList = Messages.Comp.ItemCardList.zh tz
+    , passwordForm = Messages.Comp.SharePasswordForm.zh
+    , downloadAll = Messages.Comp.DownloadAll.zh
+    , authFailed = "此分享不存在。"
+    , httpError = Messages.Comp.HttpError.zh
+    , fulltextPlaceholder = "全文搜尋…"
+    , powerSearchPlaceholder = "進階搜尋…"
+    , extendedSearch = "進階搜尋查詢"
+    , normalSearchPlaceholder = "搜尋…"
+    , showItemGroups = "依月份分組"
+    , listView = "清單檢視"
+    , tileView = "圖磚檢視"
+    , downloadAllLabel = "下載全部"
+    , loadMore = "載入更多…"
+    , thatsAll = "已顯示全部"
+    }

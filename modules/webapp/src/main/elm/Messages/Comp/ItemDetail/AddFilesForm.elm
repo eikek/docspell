@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail.AddFilesForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -89,4 +90,17 @@ pt =
         "Todos os arquivos foram enviados. Eles estão sendo processados; alguns dados "
             ++ "podem não estar disponíveis imediatamente. "
     , refreshNow = "Atualizar agora"
+    }
+
+
+zh : Texts
+zh =
+    { dropzone = Messages.Comp.Dropzone.zh
+    , basics = Messages.Basics.zh
+    , addMoreFilesToItem = "為此文件新增更多檔案"
+    , reset = "重設"
+    , filesSubmittedInfo =
+        "所有檔案皆已上傳，正在處理中，部分資料"
+            ++ "可能無法立即取得。"
+    , refreshNow = "立即重新整理"
     }

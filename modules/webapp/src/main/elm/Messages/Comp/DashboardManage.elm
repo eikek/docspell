@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.DashboardManage exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Http
 import Messages.Basics
@@ -88,4 +88,17 @@ pt =
     , nameExists = "O nome já está em uso."
     , createDashboard = "Novo"
     , copyDashboard = "Copiar"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , dashboardEdit = Messages.Comp.DashboardEdit.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , reallyDeleteDashboard = "確定要刪除此儀表板嗎？"
+    , nameEmpty = "名稱不得為空。"
+    , nameExists = "此名稱已被使用。"
+    , createDashboard = "新增"
+    , copyDashboard = "複製"
     }

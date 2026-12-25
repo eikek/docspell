@@ -53,6 +53,9 @@ get lang =
         Portuguese ->
             pt
 
+        Chinese ->
+            zh
+
 
 format : UiLanguage -> TimeZone -> (DateTimeMsg -> List Token) -> Int -> String
 format lang zone pattern millis =
@@ -780,3 +783,167 @@ toPortugueseWeekdayName weekday =
 toPortugueseOrdinalSuffix : Int -> String
 toPortugueseOrdinalSuffix n =
     "º"
+
+
+
+zh : DateTimeMsg
+zh =
+    { dateLong =
+        [ DateFormat.yearNumber
+        , DateFormat.text "年"
+        , DateFormat.monthNumber
+        , DateFormat.text "月"
+        , DateFormat.dayOfMonthNumber
+        , DateFormat.text "日（"
+        , DateFormat.dayOfWeekNameAbbreviated
+        , DateFormat.text "）"
+        ]
+    , dateShort =
+        [ DateFormat.yearNumber
+        , DateFormat.text "/"
+        , DateFormat.monthFixed
+        , DateFormat.text "/"
+        , DateFormat.dayOfMonthFixed
+        ]
+    , dateTimeLong =
+        [ DateFormat.yearNumber
+        , DateFormat.text "年"
+        , DateFormat.monthNumber
+        , DateFormat.text "月"
+        , DateFormat.dayOfMonthNumber
+        , DateFormat.text "日（"
+        , DateFormat.dayOfWeekNameAbbreviated
+        , DateFormat.text "） "
+        , DateFormat.hourMilitaryNumber
+        , DateFormat.text ":"
+        , DateFormat.minuteFixed
+        ]
+    , dateTimeShort =
+        [ DateFormat.yearNumber
+        , DateFormat.text "/"
+        , DateFormat.monthFixed
+        , DateFormat.text "/"
+        , DateFormat.dayOfMonthFixed
+        , DateFormat.text " "
+        , DateFormat.hourMilitaryNumber
+        , DateFormat.text ":"
+        , DateFormat.minuteFixed
+        ]
+    , lang = chinese
+    }
+
+
+
+-- Chinese (Traditional, Taiwan)
+
+
+{-| The Chinese (Traditional, Taiwan) language.
+-}
+chinese : DL.Language
+chinese =
+    DL.Language
+        toChineseMonthName
+        toChineseMonthName
+        toChineseWeekdayName
+        toChineseWeekdayAbbreviation
+        toChineseAmPm
+        (\_ -> "")
+
+
+toChineseMonthName : Month -> String
+toChineseMonthName month =
+    case month of
+        Jan ->
+            "1月"
+
+        Feb ->
+            "2月"
+
+        Mar ->
+            "3月"
+
+        Apr ->
+            "4月"
+
+        May ->
+            "5月"
+
+        Jun ->
+            "6月"
+
+        Jul ->
+            "7月"
+
+        Aug ->
+            "8月"
+
+        Sep ->
+            "9月"
+
+        Oct ->
+            "10月"
+
+        Nov ->
+            "11月"
+
+        Dec ->
+            "12月"
+
+
+toChineseWeekdayName : Weekday -> String
+toChineseWeekdayName weekday =
+    case weekday of
+        Mon ->
+            "星期一"
+
+        Tue ->
+            "星期二"
+
+        Wed ->
+            "星期三"
+
+        Thu ->
+            "星期四"
+
+        Fri ->
+            "星期五"
+
+        Sat ->
+            "星期六"
+
+        Sun ->
+            "星期日"
+
+
+toChineseWeekdayAbbreviation : Weekday -> String
+toChineseWeekdayAbbreviation weekday =
+    case weekday of
+        Mon ->
+            "週一"
+
+        Tue ->
+            "週二"
+
+        Wed ->
+            "週三"
+
+        Thu ->
+            "週四"
+
+        Fri ->
+            "週五"
+
+        Sat ->
+            "週六"
+
+        Sun ->
+            "週日"
+
+
+toChineseAmPm : Int -> String
+toChineseAmPm hour =
+    if hour > 11 then
+        "下午"
+
+    else
+        "上午"

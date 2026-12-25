@@ -12,6 +12,7 @@ module Messages.Comp.UiSettingsManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -125,4 +126,22 @@ pt =
     , collectiveHeader = "Configurações do coletivo"
     , collectiveInfo = "Estas configurações se aplicam a todos os usuários, a menos que sejam sobrepostas por configurações pessoais. A redefinição carrega os valores padrão fornecidos pelo aplicativo."
     , expandCollapse = "Expandir/recolher tudo"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , uiSettingsForm = Messages.Comp.UiSettingsForm.zh
+    , accountScope = Messages.Data.AccountScope.zh
+    , saveSettings = "儲存設定"
+    , settingsUnchanged = "設定未變更或無效。"
+    , settingsSaved = "設定已儲存。"
+    , unknownSaveError = "儲存設定時發生未知錯誤。"
+    , httpError = Messages.Comp.HttpError.zh
+    , userHeader = "個人設定"
+    , userInfo = "您的個人設定會覆寫群組設定。重設後，設定將取自群組設定。"
+    , collectiveHeader = "群組設定"
+    , collectiveInfo = "這些設定適用於所有使用者，除非被個人設定覆寫。重設會載入應用程式提供的預設值。"
+    , expandCollapse = "展開／收合全部"
     }

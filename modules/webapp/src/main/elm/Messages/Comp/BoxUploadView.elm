@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxUploadView exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Comp.UploadForm
 
@@ -49,4 +49,11 @@ pt : Texts
 pt =
     { uploadForm = Messages.Comp.UploadForm.pt
     , moreOptions = "Mais opções…"
+    }
+
+
+zh : Texts
+zh =
+    { uploadForm = Messages.Comp.UploadForm.zh
+    , moreOptions = "更多選項…"
     }

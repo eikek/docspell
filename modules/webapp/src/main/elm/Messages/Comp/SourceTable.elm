@@ -12,6 +12,7 @@ module Messages.Comp.SourceTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -85,4 +86,16 @@ pt =
     , priority = "Prioridade"
     , id = "ID"
     , show = "Exibir"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , abbrev = "縮寫"
+    , enabled = "已啟用"
+    , counter = "計數器"
+    , priority = "優先順序"
+    , id = "ID"
+    , show = "顯示"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.UserTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -94,4 +95,17 @@ pt tz =
     , logins = "Acessos"
     , lastLogin = "Último acesso"
     , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Portuguese tz
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , login = "登入"
+    , state = "狀態"
+    , source = "類型"
+    , email = "電子郵件"
+    , logins = "登入次數"
+    , lastLogin = "最後登入"
+    , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Chinese tz
     }

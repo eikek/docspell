@@ -57,3 +57,11 @@ pt =
     , eventType = Messages.Data.EventType.pt
     , channelType = "Tipo de canal"
     }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , eventType = Messages.Data.EventType.zh
+    , channelType = "管道類型"
+    }

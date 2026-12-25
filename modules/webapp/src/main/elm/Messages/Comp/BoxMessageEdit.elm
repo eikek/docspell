@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxMessageEdit exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 
 type alias Texts =
@@ -65,4 +65,14 @@ pt =
     , bodyLabel = "Corpo"
     , bodyPlaceholder = "Corpo da mensagem…"
     , infoText = "O Markdown pode ser usado em ambos os campos para formatação simples."
+    }
+
+
+zh : Texts
+zh =
+    { titleLabel = "標題"
+    , titlePlaceholder = "訊息標題…"
+    , bodyLabel = "內容"
+    , bodyPlaceholder = "訊息內容…"
+    , infoText = "兩個欄位都可使用 Markdown 進行簡單格式化。"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.UserManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -144,4 +145,25 @@ pt tz =
     , sentMails = "e-mails enviados"
     , shares = "compartilhamentos"
     , deleteFollowingData = "Os seguintes dados serão excluídos"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { userTable = Messages.Comp.UserTable.zh tz
+    , userForm = Messages.Comp.UserForm.zh
+    , basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , users = "使用者"
+    , newUser = "新增使用者"
+    , addNewUser = "新增使用者"
+    , reallyDeleteUser = "確定要刪除此使用者嗎？"
+    , createNewUser = "建立新使用者"
+    , deleteThisUser = "刪除此使用者"
+    , pleaseCorrectErrors = "請修正表單中的錯誤。"
+    , notDeleteCurrentUser = "您無法刪除目前登入的使用者。"
+    , folders = "資料夾"
+    , sentMails = "已寄出的郵件"
+    , shares = "分享"
+    , deleteFollowingData = "以下資料將被刪除"
     }

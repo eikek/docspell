@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxView exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.TimeZone exposing (TimeZone)
 import Messages.Comp.BoxQueryView
@@ -58,4 +58,12 @@ pt tz =
     { queryView = Messages.Comp.BoxQueryView.pt tz
     , statsView = Messages.Comp.BoxStatsView.pt
     , uploadView = Messages.Comp.BoxUploadView.pt
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { queryView = Messages.Comp.BoxQueryView.zh tz
+    , statsView = Messages.Comp.BoxStatsView.zh
+    , uploadView = Messages.Comp.BoxUploadView.zh
     }

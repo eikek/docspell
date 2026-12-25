@@ -12,6 +12,7 @@ module Messages.Comp.AddonArchiveForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -71,4 +72,13 @@ pt =
     , addonUrl = "URL do addon"
     , addonUrlPlaceholder = "ex: https://github.com/some-user/project/refs/tags/1.0.zip"
     , installInfoText = "Apenas URLs para arquivos zip de addons remotos são suportadas."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , addonUrl = "附加元件 URL"
+    , addonUrlPlaceholder = "例如：https://github.com/some-user/project/refs/tags/1.0.zip"
+    , installInfoText = "僅支援指向遠端附加元件 ZIP 檔案的 URL。"
     }

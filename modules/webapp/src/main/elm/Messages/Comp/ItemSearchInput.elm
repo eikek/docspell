@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.ItemSearchInput exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Http
 import Messages.Basics
@@ -57,4 +57,12 @@ pt =
     { noResults = "Nenhum resultado"
     , placeholder = Messages.Basics.pt.searchPlaceholder
     , httpError = Messages.Comp.HttpError.pt
+    }
+
+
+zh : Texts
+zh =
+    { noResults = "無結果"
+    , placeholder = Messages.Basics.zh.searchPlaceholder
+    , httpError = Messages.Comp.HttpError.zh
     }

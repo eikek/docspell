@@ -12,6 +12,7 @@ module Messages.Comp.SourceManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -189,4 +190,34 @@ pt =
     , deleteThisSource = "Excluir esta fonte"
     , errorGeneratingQR = "Erro ao gerar QR Code"
     , correctFormErrors = "Por favor, corrija os erros no formulário."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , sourceTable = Messages.Comp.SourceTable.zh
+    , sourceForm = Messages.Comp.SourceForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , addSourceUrl = "新增來源 URL"
+    , newSource = "新增來源"
+    , publicUploads = "公開上傳"
+    , sourceInfoText =
+        "此來源定義任何人都可用來將檔案傳送給您的 URL。"
+            ++ "您可以分享網頁，或透過 API URL 使用"
+            ++ "其他用戶端。"
+    , itemsCreatedInfo =
+        \n ->
+            "已透過此來源建立 "
+                ++ String.fromInt n
+                ++ " 份文件。"
+    , publicUploadPage = "公開上傳頁面"
+    , copyToClipboard = "複製到剪貼簿"
+    , openInNewTab = "在新分頁／視窗開啟"
+    , publicUploadUrl = "公開 API 上傳 URL"
+    , reallyDeleteSource = "確定要刪除此來源嗎？"
+    , createNewSource = "建立新來源"
+    , deleteThisSource = "刪除此來源"
+    , errorGeneratingQR = "產生 QR Code 時發生錯誤"
+    , correctFormErrors = "請修正表單中的錯誤。"
     }

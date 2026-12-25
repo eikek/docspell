@@ -105,3 +105,18 @@ pt tz =
     , noName = "Sem nome"
     , unconfirmed = "Não confirmado"
     }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { passwordForm = Messages.Comp.SharePasswordForm.zh
+    , basics = Messages.Basics.zh
+    , field = Messages.Data.Fields.zh
+    , formatDateLong = Messages.DateFormat.formatDateLong Chinese tz
+    , formatDateShort = Messages.DateFormat.formatDateShort Chinese tz
+    , authFailed = "此分享不存在。"
+    , httpError = Messages.Comp.HttpError.zh
+    , tagsAndFields = "標籤與欄位"
+    , noName = "無名稱"
+    , unconfirmed = "未確認"
+    }
