@@ -8,7 +8,7 @@
   ocrmypdf,
   tesseract4,
   python3Packages,
-  unoconv,
+  callPackage,
   docspell-restserver,
   docspell-joex,
 }: let
@@ -74,6 +74,6 @@ in {
     name = "docspell-joex";
     port = 7878;
     pkg = docspell-joex;
-    tools = [unpaper ghostscript ocrmypdf tesseract4 python3Packages.weasyprint unoconv];
+    tools = [unpaper ghostscript ocrmypdf tesseract4 python3Packages.weasyprint (callPackage ./unoserver.nix {})];
   };
 }
