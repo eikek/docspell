@@ -39,6 +39,9 @@ object RAttachment {
     val all = NonEmptyList.of[Column[_]](id, itemId, fileId, position, created, name)
   }
 
+  /** Pattern to select pdf files by their mimetype */
+  private val pdfType = "application/pdf%"
+
   val T = Table(None)
   def as(alias: String): Table =
     Table(Some(alias))
@@ -271,17 +274,25 @@ object RAttachment {
     }
   }
 
+  /** Finds pdf attachments without a page count. Other files are not returned, because a
+    * page count can only be obtained from pdfs.
+    */
   def findAllWithoutPageCount(chunkSize: Int): Stream[ConnectionIO, RAttachment] = {
     val a = RAttachment.as("a")
     val m = RAttachmentMeta.as("m")
+    val f = RFileMeta.as("f")
     Select(
       select(a.all),
       from(a)
+        .innerJoin(f, f.id === a.fileId)
         .leftJoin(m, a.id === m.id),
-      m.pages.isNull
+      m.pages.isNull && f.mimetype.likes(pdfType)
     ).build.query[RAttachment].streamWithChunkSize(chunkSize)
   }
 
+  /** Finds pdf attachments without a preview image. Other files are not returned, because
+    * a preview can only be created from pdfs.
+    */
   def findWithoutPreview(
       coll: Option[CollectiveId],
       chunkSize: Int
@@ -289,12 +300,16 @@ object RAttachment {
     val a = RAttachment.as("a")
     val p = RAttachmentPreview.as("p")
     val i = RItem.as("i")
+    val m = RFileMeta.as("m")
 
-    val baseJoin = from(a).leftJoin(p, p.id === a.id)
+    val baseJoin =
+      from(a)
+        .innerJoin(m, m.id === a.fileId)
+        .leftJoin(p, p.id === a.id)
     Select(
       select(a.all),
       coll.map(_ => baseJoin.innerJoin(i, i.id === a.itemId)).getOrElse(baseJoin),
-      p.id.isNull &&? coll.map(cid => i.cid === cid)
+      p.id.isNull && m.mimetype.likes(pdfType) &&? coll.map(cid => i.cid === cid)
     ).orderBy(a.created.asc).build.query[RAttachment].streamWithChunkSize(chunkSize)
   }
 
@@ -302,7 +317,6 @@ object RAttachment {
       coll: Option[CollectiveId],
       chunkSize: Int
   ): Stream[ConnectionIO, RAttachment] = {
-    val pdfType = "application/pdf%"
     val a = RAttachment.as("a")
     val s = RAttachmentSource.as("s")
     val i = RItem.as("i")
