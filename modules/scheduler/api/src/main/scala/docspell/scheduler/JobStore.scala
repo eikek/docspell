@@ -23,7 +23,10 @@ trait JobStore[F[_]] {
     */
   def insertIfNew(job: Job[String]): F[Boolean]
 
-  def insertAll(jobs: Seq[Job[String]]): F[List[Boolean]]
+  /** Inserts either all jobs or none of them. If a job cannot be inserted, the error is
+    * raised.
+    */
+  def insertAll(jobs: Seq[Job[String]]): F[Unit]
 
   def insertAllIfNew(jobs: Seq[Job[String]]): F[List[Boolean]]
 

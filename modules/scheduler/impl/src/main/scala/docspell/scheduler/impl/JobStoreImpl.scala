@@ -15,6 +15,8 @@ import docspell.scheduler._
 import docspell.store.Store
 import docspell.store.records.RJob
 
+import doobie.ConnectionIO
+
 final class JobStoreImpl[F[_]: Sync](store: Store[F]) extends JobStore[F] {
   private[this] val logger = docspell.logging.getLogger[F]
 
@@ -25,14 +27,15 @@ final class JobStoreImpl[F[_]: Sync](store: Store[F]) extends JobStore[F] {
     } yield ()
 
   def insert0(job: Job[String], submitted: Timestamp): F[Unit] =
-    store
-      .transact(RJob.insert(toRecord(job, submitted)))
-      .flatMap { n =>
-        if (n != 1)
-          Sync[F]
-            .raiseError(new Exception(s"Inserting job failed. Update count: $n"))
-        else ().pure[F]
-      }
+    store.transact(insertRecord(job, submitted))
+
+  private def insertRecord(job: Job[String], submitted: Timestamp): ConnectionIO[Unit] =
+    RJob.insert(toRecord(job, submitted)).flatMap { n =>
+      if (n != 1)
+        Sync[ConnectionIO]
+          .raiseError(new Exception(s"Inserting job failed. Update count: $n"))
+      else ().pure[ConnectionIO]
+    }
 
   def insertIfNew(job: Job[String]): F[Boolean] =
     Timestamp.current[F].flatMap(now => insertIfNew0(job, now))
@@ -50,15 +53,9 @@ final class JobStoreImpl[F[_]: Sync](store: Store[F]) extends JobStore[F] {
         else insert0(job, submitted).as(true)
     } yield ret
 
-  def insertAll(jobs: Seq[Job[String]]): F[List[Boolean]] =
+  def insertAll(jobs: Seq[Job[String]]): F[Unit] =
     Timestamp.current[F].flatMap { now =>
-      jobs.toList
-        .traverse(j => insert0(j, now).attempt)
-        .flatMap(_.traverse {
-          case Right(()) => true.pure[F]
-          case Left(ex) =>
-            logger.error(ex)("Could not insert job. Skipping it.").as(false)
-        })
+      store.transact(jobs.toList.traverse_(insertRecord(_, now)))
     }
 
   def insertAllIfNew(jobs: Seq[Job[String]]) =

@@ -23,6 +23,7 @@ final class JobStorePublish[F[_]: Sync](
     eventSink: EventSink[F],
     findJobOwner: FindJobOwner[F]
 ) extends JobStore[F] {
+  private[this] val logger = docspell.logging.getLogger[F]
 
   private def msg(job: Job[String]): JobSubmitted =
     JobSubmitted(job.id, job.group, job.task, job.args)
@@ -59,15 +60,12 @@ final class JobStorePublish[F[_]: Sync](
     }
 
   def insertAll(jobs: Seq[Job[String]]) =
-    delegate
-      .insertAll(jobs)
-      .flatTap { results =>
-        results.zip(jobs).traverse { case (res, job) =>
-          if (res) publish(job)
-          else ().pure[F]
-        }
-      }
-      .flatTap(_ => notifyJoex)
+    delegate.insertAll(jobs).flatTap { _ =>
+      // the jobs are stored at this point, so this must not look like a failed insert
+      (jobs.toList.traverse_(publish) *> notifyJoex).handleErrorWith(ex =>
+        logger.warn(ex)("Could not notify about new jobs. They are picked up later.")
+      )
+    }
 
   def insertAllIfNew(jobs: Seq[Job[String]]) =
     delegate
