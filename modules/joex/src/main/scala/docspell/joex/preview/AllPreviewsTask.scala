@@ -57,7 +57,7 @@ object AllPreviewsTask {
   private def findAttachments[F[_]](ctx: Context[F, Args]) =
     ctx.args.storeMode match {
       case StoreMode.Replace =>
-        RAttachment.findAll(ctx.args.collective, 50)
+        RAttachment.findAllPdf(ctx.args.collective, 50)
       case StoreMode.WhenMissing =>
         RAttachment.findWithoutPreview(ctx.args.collective, 50)
     }
