@@ -252,26 +252,22 @@ object RAttachment {
     ).build.query[(Ident, Option[Language])].option
   }
 
-  def findAll(
+  /** Finds all attachments that are pdf files, optionally of a single collective. */
+  def findAllPdf(
       coll: Option[CollectiveId],
       chunkSize: Int
   ): Stream[ConnectionIO, RAttachment] = {
+    val pdfType = "application/pdf%"
     val a = RAttachment.as("a")
     val i = RItem.as("i")
+    val m = RFileMeta.as("m")
 
-    coll match {
-      case Some(cid) =>
-        Select(
-          select(a.all),
-          from(a)
-            .innerJoin(i, i.id === a.itemId),
-          i.cid === cid
-        ).build.query[RAttachment].streamWithChunkSize(chunkSize)
-      case None =>
-        Select(select(a.all), from(a)).build
-          .query[RAttachment]
-          .streamWithChunkSize(chunkSize)
-    }
+    val baseJoin = from(a).innerJoin(m, m.id === a.fileId)
+    Select(
+      select(a.all),
+      coll.map(_ => baseJoin.innerJoin(i, i.id === a.itemId)).getOrElse(baseJoin),
+      m.mimetype.likes(pdfType) &&? coll.map(cid => i.cid === cid)
+    ).build.query[RAttachment].streamWithChunkSize(chunkSize)
   }
 
   /** Finds pdf attachments without a page count. Other files are not returned, because a
