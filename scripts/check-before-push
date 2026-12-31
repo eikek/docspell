@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Runs the same lint as CI (including compilation with -Werror and
+# scalafix) before pushing, so CI does not fail on things that can be
+# found locally. Tests still run in CI.
+# Claude Code runs this before an agent's `git push` (see
+# .claude/hooks/pre-git-checks.py). Nothing runs it for humans; call it
+# from your own git hook if you want.
+set -euo pipefail
+
+if ! command -v sbt >/dev/null; then
+  echo "check-before-push: sbt not found; run inside 'nix develop' or install sbt." >&2
+  exit 1
+fi
+
+echo "check-before-push: sbt lint" >&2
+if ! sbt --client lint; then
+  cat >&2 <<'MSG'
+
+check-before-push: lint failed. Run `sbt fix`, fix remaining compiler errors or
+warnings, commit, and push again.
+MSG
+  exit 1
+fi

@@ -1160,6 +1160,7 @@ addCommandAlias(
   "lint",
   "restapi/openapiLint; joexapi/openapiLint; headerCheck; scalafmtSbtCheck; scalafmtCheckAll; Compile/scalafix --check; Test/scalafix --check"
 )
+addCommandAlias("lint-fast", "headerCheck; scalafmtSbtCheck; scalafmtCheckAll")
 addCommandAlias(
   "fix",
   "headerCreateAll; Compile/scalafix; Test/scalafix; scalafmtSbt; scalafmtAll"
