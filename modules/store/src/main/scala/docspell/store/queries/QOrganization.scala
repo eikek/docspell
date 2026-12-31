@@ -82,7 +82,7 @@ object QOrganization {
     val sql = Select(
       select(p.all, org.all, c.all),
       from(p)
-        .leftJoin(org, org.oid === p.oid)
+        .leftJoin(org, org.oid === p.oid && org.cid === coll)
         .leftJoin(c, c.personId === p.pid),
       p.cid === coll &&? valFilter
     ).orderBy(order(p, org))
@@ -106,7 +106,7 @@ object QOrganization {
       run(
         select(p.all, org.all, c.all),
         from(p)
-          .leftJoin(org, p.oid === org.oid)
+          .leftJoin(org, p.oid === org.oid && org.cid === coll)
           .leftJoin(c, c.personId === p.pid),
         p.cid === coll && p.pid === persId
       )
@@ -179,9 +179,11 @@ object QOrganization {
       cs <- contacts.toList.traverse(RContact.insert)
     } yield n + cs.sum + d
 
+    val update = whenOwned(ROrganization.findById(org.oid).map(_.map(_.cid)), cid)(insert)
+
     val exists = ROrganization.existsByName(cid, org.name)
 
-    store => store.add(insert, exists)
+    store => store.add(update, exists)
   }
 
   def updatePerson[F[_]](
@@ -195,24 +197,32 @@ object QOrganization {
       cs <- contacts.toList.traverse(RContact.insert)
     } yield n + cs.sum + d
 
+    val update = whenOwned(RPerson.findById(person.pid).map(_.map(_.cid)), cid)(insert)
+
     val exists = RPerson.existsByName(cid, person.name)
 
-    store => store.add(insert, exists)
+    store => store.add(update, exists)
   }
 
   def deleteOrg(orgId: Ident, collective: CollectiveId): ConnectionIO[Int] =
-    for {
+    whenOwned(ROrganization.findById(orgId).map(_.map(_.cid)), collective)(for {
       n0 <- RItem.removeCorrOrg(collective, orgId)
       n1 <- RContact.deleteOrg(orgId)
       n2 <- RPerson.removeOrg(orgId)
       n3 <- ROrganization.delete(orgId, collective)
-    } yield n0 + n1 + n2 + n3
+    } yield n0 + n1 + n2 + n3)
 
   def deletePerson(personId: Ident, collective: CollectiveId): ConnectionIO[Int] =
-    for {
+    whenOwned(RPerson.findById(personId).map(_.map(_.cid)), collective)(for {
       n0 <- RItem.removeCorrPerson(collective, personId)
       n1 <- RItem.removeConcPerson(collective, personId)
       n2 <- RContact.deletePerson(personId)
       n3 <- RPerson.delete(personId, collective)
-    } yield n0 + n1 + n2 + n3
+    } yield n0 + n1 + n2 + n3)
+
+  /** Contacts don't know their collective, so it must be checked on what they belong to. */
+  private def whenOwned(owner: ConnectionIO[Option[CollectiveId]], cid: CollectiveId)(
+      change: ConnectionIO[Int]
+  ): ConnectionIO[Int] =
+    owner.flatMap(o => if (o.contains(cid)) change else 0.pure[ConnectionIO])
 }

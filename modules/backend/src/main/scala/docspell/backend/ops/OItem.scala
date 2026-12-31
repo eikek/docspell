@@ -24,6 +24,7 @@ import docspell.store.queries.{QAttachment, QItem, QMoveAttachment}
 import docspell.store.records._
 import docspell.store.{AddResult, Store, UpdateResult}
 
+import doobie.ConnectionIO
 import doobie.implicits._
 
 trait OItem[F[_]] {
@@ -196,7 +197,12 @@ trait OItem[F[_]] {
       collective: CollectiveId
   ): F[Int]
 
-  def moveAttachmentBefore(itemId: Ident, source: Ident, target: Ident): F[AddResult]
+  def moveAttachmentBefore(
+      itemId: Ident,
+      source: Ident,
+      target: Ident,
+      collective: CollectiveId
+  ): F[AddResult]
 
   def setAttachmentName(
       attachId: Ident,
@@ -231,6 +237,7 @@ trait OItem[F[_]] {
 
   /** Submits a task that (re)generates the preview image for an attachment. */
   def generatePreview(
+      collective: CollectiveId,
       args: MakePreviewArgs,
       account: UserTaskScope
   ): F[UpdateResult]
@@ -274,10 +281,13 @@ object OItem {
         def moveAttachmentBefore(
             itemId: Ident,
             source: Ident,
-            target: Ident
+            target: Ident,
+            collective: CollectiveId
         ): F[AddResult] =
           store
-            .transact(QMoveAttachment.moveAttachmentBefore(itemId, source, target))
+            .transact(
+              QMoveAttachment.moveAttachmentBefore(itemId, source, target, collective)
+            )
             .attempt
             .map(AddResult.fromUpdate)
 
@@ -409,10 +419,11 @@ object OItem {
         ): F[AttachedEvent[UpdateResult]] = {
           val dbTask =
             for {
+              itemIds <- RItem.filterItems(items, collective)
               k <- RTagItem.deleteItemTags(items, collective)
               given <- RTag.findAllByNameOrId(tags, collective)
-              res <- items.traverse(i => RTagItem.setAllTags(i, given.map(_.tagId)))
-              n = res.fold
+              res <- itemIds.traverse(i => RTagItem.setAllTags(i, given.map(_.tagId)))
+              n = res.sum
               mkEvent = Event.TagsChanged.partial(
                 items,
                 given.map(_.tagId.id).toList,
@@ -516,9 +527,8 @@ object OItem {
             org: Option[Ident],
             collective: CollectiveId
         ): F[UpdateResult] =
-          UpdateResult.fromUpdate(
-            store
-              .transact(RItem.updateCorrOrg(items, collective, org))
+          updateRef(org, collective)(ROrganization.findById(_).map(_.map(_.cid)))(
+            RItem.updateCorrOrg(items, collective, org)
           )
 
         def addCorrOrg(item: Ident, org: OOrganization.OrgAndContacts): F[AddResult] =
@@ -550,9 +560,8 @@ object OItem {
             person: Option[Ident],
             collective: CollectiveId
         ): F[UpdateResult] =
-          UpdateResult.fromUpdate(
-            store
-              .transact(RItem.updateCorrPerson(items, collective, person))
+          updateRef(person, collective)(RPerson.findById(_).map(_.map(_.cid)))(
+            RItem.updateCorrPerson(items, collective, person)
           )
 
         def addCorrPerson(
@@ -588,9 +597,8 @@ object OItem {
             person: Option[Ident],
             collective: CollectiveId
         ): F[UpdateResult] =
-          UpdateResult.fromUpdate(
-            store
-              .transact(RItem.updateConcPerson(items, collective, person))
+          updateRef(person, collective)(RPerson.findById(_).map(_.map(_.cid)))(
+            RItem.updateConcPerson(items, collective, person)
           )
 
         def addConcPerson(
@@ -626,9 +634,8 @@ object OItem {
             equip: Option[Ident],
             collective: CollectiveId
         ): F[UpdateResult] =
-          UpdateResult.fromUpdate(
-            store
-              .transact(RItem.updateConcEquip(items, collective, equip))
+          updateRef(equip, collective)(REquipment.findById(_).map(_.map(_.cid)))(
+            RItem.updateConcEquip(items, collective, equip)
           )
 
         def addConcEquip(item: Ident, equip: REquipment): F[AddResult] =
@@ -798,8 +805,9 @@ object OItem {
 
         def setDeletedState(items: Nel[Ident], collective: CollectiveId): F[Int] =
           for {
+            itemIds <- store.transact(RItem.filterItems(items, collective))
             n <- store.transact(RItem.setState(items, collective, ItemState.Deleted))
-            _ <- items.traverse(id => fts.removeItem(logger, id))
+            _ <- itemIds.traverse(id => fts.removeItem(logger, id))
           } yield n
 
         def getProposals(item: Ident, collective: CollectiveId): F[MetaProposalList] =
@@ -808,7 +816,7 @@ object OItem {
         def deleteAttachment(id: Ident, collective: CollectiveId): F[Int] =
           QAttachment
             .deleteSingleAttachment(store)(id, collective)
-            .flatTap(_ => fts.removeAttachment(logger, id))
+            .flatTap(n => if (n > 0) fts.removeAttachment(logger, id) else ().pure[F])
 
         def deleteAttachmentMultiple(
             attachments: Nel[Ident],
@@ -893,13 +901,21 @@ object OItem {
           } yield UpdateResult.success
 
         def generatePreview(
+            collective: CollectiveId,
             args: MakePreviewArgs,
             submitter: UserTaskScope
         ): F[UpdateResult] =
-          for {
-            job <- JobFactory.makePreview[F](args, submitter)
-            _ <- jobStore.insertIfNew(job.encode)
-          } yield UpdateResult.success
+          store
+            .transact(RAttachment.existsByIdAndCollective(args.attachment, collective))
+            .flatMap {
+              case true =>
+                for {
+                  job <- JobFactory.makePreview[F](args, submitter)
+                  _ <- jobStore.insertIfNew(job.encode)
+                } yield UpdateResult.success
+              case false =>
+                UpdateResult.notFound.pure[F]
+            }
 
         def generateAllPreviews(
             storeMode: MakePreviewArgs.StoreMode
@@ -909,6 +925,22 @@ object OItem {
               .allPreviews[F](AllPreviewsArgs(None, storeMode), UserTaskScope.system)
             _ <- jobStore.insertIfNew(job.encode)
           } yield UpdateResult.success
+
+        /** Updates a reference, if it is empty or points into the same collective. */
+        private def updateRef(
+            ref: Option[Ident],
+            collective: CollectiveId
+        )(
+            findOwner: Ident => ConnectionIO[Option[CollectiveId]]
+        )(update: ConnectionIO[Int]): F[UpdateResult] =
+          UpdateResult.fromUpdate(
+            store.transact(
+              ref.traverse(findOwner).flatMap {
+                case Some(owner) if !owner.contains(collective) => 0.pure[ConnectionIO]
+                case _                                          => update
+              }
+            )
+          )
 
         private def onSuccessIgnoreError(update: F[Unit])(ar: UpdateResult): F[Unit] =
           ar match {

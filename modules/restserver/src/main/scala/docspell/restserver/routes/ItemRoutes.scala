@@ -279,7 +279,12 @@ object ItemRoutes {
           for {
             data <- req.as[MoveAttachment]
             _ <- logger.debug(s"Move item (${id.id}) attachment $data")
-            res <- backend.item.moveAttachmentBefore(id, data.source, data.target)
+            res <- backend.item.moveAttachmentBefore(
+              id,
+              data.source,
+              data.target,
+              user.account.collectiveId
+            )
             resp <- Ok(Conversions.basicResult(res, "Attachment moved."))
           } yield resp
 
