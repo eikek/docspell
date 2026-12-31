@@ -54,16 +54,22 @@ object RDownloadQuery {
       sql"${r.id},${r.cid},${r.fileId},${r.fileCount},${r.created},${r.lastAccess},${r.accessCount}"
     )
 
-  def existsById(id: Ident): ConnectionIO[Boolean] =
-    Select(select(count(T.id)), from(T), T.id === id).build.query[Int].unique.map(_ > 0)
+  def existsByIdAndCollective(id: Ident, cid: CollectiveId): ConnectionIO[Boolean] =
+    Select(select(count(T.id)), from(T), T.id === id && T.cid === cid).build
+      .query[Int]
+      .unique
+      .map(_ > 0)
 
-  def findById(id: Ident): ConnectionIO[Option[(RDownloadQuery, RFileMeta)]] = {
+  def findByIdAndCollective(
+      id: Ident,
+      cid: CollectiveId
+  ): ConnectionIO[Option[(RDownloadQuery, RFileMeta)]] = {
     val dq = RDownloadQuery.as("dq")
     val fm = RFileMeta.as("fm")
     Select(
       select(dq.all, fm.all),
       from(dq).innerJoin(fm, fm.id === dq.fileId),
-      dq.id === id
+      dq.id === id && dq.cid === cid
     ).build
       .query[(RDownloadQuery, RFileMeta)]
       .option

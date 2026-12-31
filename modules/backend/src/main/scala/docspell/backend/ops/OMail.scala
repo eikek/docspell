@@ -250,7 +250,9 @@ object OMail {
           import _root_.emil.builder._
 
           for {
-            _ <- OptionT.liftF(store.transact(RItem.existsById(m.item))).filter(identity)
+            _ <- OptionT
+              .liftF(store.transact(RItem.existsByIdAndCollective(m.item, collectiveId)))
+              .filter(identity)
             ras <- OptionT.liftF(
               store.transact(
                 RAttachment.findByItemAndCollectiveWithMeta(m.item, collectiveId)

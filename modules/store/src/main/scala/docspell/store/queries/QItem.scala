@@ -85,7 +85,7 @@ object QItem extends FtsSupport {
           .leftJoin(pers1, pers1.pid === i.concPerson)
           .leftJoin(equip, equip.eid === i.concEquipment)
           .leftJoin(f, f.id === i.folder),
-        i.id === id
+        i.id === id && i.cid === collective
       ).build
 
     val q = cq

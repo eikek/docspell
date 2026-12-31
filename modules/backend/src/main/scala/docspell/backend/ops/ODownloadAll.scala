@@ -47,8 +47,8 @@ trait ODownloadAll[F[_]] {
   /** Returns the file if it is present, given a summary id. */
   def getFile(collective: CollectiveId, id: Ident): F[Option[DownloadAllFile[F]]]
 
-  /** Deletes a download archive given it's id. */
-  def deleteFile(id: Ident): F[Unit]
+  /** Deletes a download archive of the collective given it's id. */
+  def deleteFile(cid: CollectiveId, id: Ident): F[Unit]
 
   /** Deletes one file at a time going through all older than `ts`. */
   def deleteOlderThan(ts: Timestamp): F[Int]
@@ -75,10 +75,10 @@ object ODownloadAll {
           today = now.toUtcDate
           summary <- store
             .transact(QItem.findFiles(query, req.fileType, today, req.maxFiles + 1, 50))
-            .through(DownloadSummary.accumulate)
+            .through(DownloadSummary.accumulate(account.collectiveId))
             .compile
             .lastOrError
-          state <- getState(summary, req)
+          state <- getState(account.collectiveId, summary, req)
         } yield summary.copy(state = state)
       }
 
@@ -104,15 +104,16 @@ object ODownloadAll {
             logger.info(s"Not inserting job. State = ${summary.state}")
           )
           .value
-        state <- getState(summary, req)
+        state <- getState(account.collectiveId, summary, req)
       } yield summary.copy(state = state)
 
       private def getState(
+          cid: CollectiveId,
           summary: DownloadSummary,
           req: DownloadRequest
       ): F[DownloadState] =
         for {
-          inDB <- store.transact(RDownloadQuery.existsById(summary.id))
+          inDB <- store.transact(RDownloadQuery.existsByIdAndCollective(summary.id, cid))
           inQueue <- store.transact(RJob.findNonFinalByTracker(summary.id))
           state =
             if (inDB) DownloadState.Present
@@ -125,7 +126,7 @@ object ODownloadAll {
         } yield state
 
       def getFile(collective: CollectiveId, id: Ident) =
-        OptionT(store.transact(RDownloadQuery.findById(id)))
+        OptionT(store.transact(RDownloadQuery.findByIdAndCollective(id, collective)))
           .map(_._2)
           .map(md =>
             DownloadAllFile(id, md.toFileMetadata, store.fileRepo.getBytes(md.id))
@@ -133,9 +134,9 @@ object ODownloadAll {
           .semiflatTap(_ => store.transact(RDownloadQuery.updateAccessNow(id)))
           .value
 
-      def deleteFile(id: Ident): F[Unit] =
+      def deleteFile(cid: CollectiveId, id: Ident): F[Unit] =
         (for {
-          x <- OptionT(store.transact(RDownloadQuery.findById(id)))
+          x <- OptionT(store.transact(RDownloadQuery.findByIdAndCollective(id, cid)))
           fileKey = x._1.fileId
           _ <- OptionT.liftF(deleteByFileKey(fileKey))
         } yield ())
@@ -159,7 +160,7 @@ object ODownloadAll {
         } yield ()
 
       def cancelDownload(cid: CollectiveId, id: Ident) =
-        OptionT(store.transact(RDownloadQuery.findById(id)))
+        OptionT(store.transact(RDownloadQuery.findByIdAndCollective(id, cid)))
           .flatMap(t => OptionT(store.transact(RJob.findNonFinalByTracker(t._1.id))))
           .semiflatMap(job => jobs.cancelJob(job.id, UserTaskScope.collective(cid)))
           .getOrElse(JobCancelResult.jobNotFound)
@@ -208,18 +209,22 @@ object ODownloadAll {
           DownloadState.Empty
         )
 
-      def accumulate[F[_]]: Pipe[F, RFileMeta, DownloadSummary] =
+      /** The id is derived from the files *and* the collective. Otherwise two collectives
+        * with the same files would share an archive.
+        */
+      def accumulate[F[_]](cid: CollectiveId): Pipe[F, RFileMeta, DownloadSummary] =
         in =>
           Stream
             .suspend {
-              in.fold((empty, MessageDigest.getInstance("SHA-256"))) {
-                case ((summary, digest), meta) =>
-                  val next = summary.copy(
-                    fileCount = summary.fileCount + 1,
-                    uncompressedSize = summary.uncompressedSize + meta.length
-                  )
-                  digest.update(meta.checksum.toArray)
-                  (next, digest)
+              val init = MessageDigest.getInstance("SHA-256")
+              init.update(ByteVector.fromLong(cid.value).toArray)
+              in.fold((empty, init)) { case ((summary, digest), meta) =>
+                val next = summary.copy(
+                  fileCount = summary.fileCount + 1,
+                  uncompressedSize = summary.uncompressedSize + meta.length
+                )
+                digest.update(meta.checksum.toArray)
+                (next, digest)
               }
             }
             .map { case (summary, digest) =>
