@@ -20,7 +20,8 @@ object QMoveAttachment {
   def moveAttachmentBefore(
       itemId: Ident,
       source: Ident,
-      target: Ident
+      target: Ident,
+      collective: CollectiveId
   ): ConnectionIO[Int] = {
 
     // rs < rt
@@ -43,6 +44,7 @@ object QMoveAttachment {
           Sync[ConnectionIO].raiseError(new Exception("Attachments are the same!"))
         else ().pure[ConnectionIO]
       )
+      _ <- OptionT(RItem.checkByIdAndCollective(itemId, collective))
       rs <- OptionT(RAttachment.findById(source)).filter(_.itemId == itemId)
       rt <- OptionT(RAttachment.findById(target)).filter(_.itemId == itemId)
       n <- OptionT.liftF(

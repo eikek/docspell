@@ -74,19 +74,26 @@ object SourceData {
     } yield n0 + n1.sum
 
   def update(data: RSource, tags: List[String]): ConnectionIO[Int] =
-    for {
+    whenOwned(data.sid, data.cid)(for {
       n0 <- RSource.updateNoCounter(data)
       tags <- RTag.findAllByNameOrId(tags, data.cid)
       _ <- RTagSource.deleteSourceTags(data.sid)
       n1 <- tags.traverse(tag =>
         RTagSource.createNew[ConnectionIO](data.sid, tag.tagId).flatMap(RTagSource.insert)
       )
-    } yield n0 + n1.sum
+    } yield n0 + n1.sum)
 
   def delete(source: Ident, coll: CollectiveId): ConnectionIO[Int] =
-    for {
+    whenOwned(source, coll)(for {
       n0 <- RTagSource.deleteSourceTags(source)
       n1 <- RSource.delete(source, coll)
-    } yield n0 + n1
+    } yield n0 + n1)
+
+  private def whenOwned(source: Ident, coll: CollectiveId)(
+      change: ConnectionIO[Int]
+  ): ConnectionIO[Int] =
+    RSource
+      .findCollectiveId(source)
+      .flatMap(c => if (c.contains(coll)) change else 0.pure[ConnectionIO])
 
 }

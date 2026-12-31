@@ -90,7 +90,7 @@ object RQueryBookmark {
   def update(r: RQueryBookmark): ConnectionIO[Int] =
     DML.update(
       T,
-      T.id === r.id,
+      T.id === r.id && T.cid === r.cid,
       DML.set(
         T.name.setTo(r.name),
         T.label.setTo(r.label),

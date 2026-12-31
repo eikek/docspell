@@ -84,7 +84,7 @@ object QAttachment {
       ne <- RAttachmentArchive.countEntries(attachId)
     } yield (ra.toSeq ++ rs.toSeq ++ rp.toSeq, ne)
 
-    for {
+    val delete = for {
       files <- store.transact(loadFiles)
       k <-
         if (files._2 == 1) deleteArchive(store)(attachId)
@@ -98,6 +98,11 @@ object QAttachment {
           .compile
           .foldMonoid
     } yield n + k + f
+
+    store.transact(RAttachment.existsByIdAndCollective(attachId, coll)).flatMap {
+      case true  => delete
+      case false => 0.pure[F]
+    }
   }
 
   /** This deletes the attachment and *all* its related files. This used when deleting an

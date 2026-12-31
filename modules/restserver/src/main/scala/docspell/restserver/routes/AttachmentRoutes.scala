@@ -128,6 +128,7 @@ object AttachmentRoutes {
       case POST -> Root / Ident(id) / "preview" =>
         for {
           res <- backend.item.generatePreview(
+            user.account.collectiveId,
             MakePreviewArgs.replace(id),
             UserTaskScope(user.account)
           )
