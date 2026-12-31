@@ -8,7 +8,7 @@ package docspell.store.queries
 
 import java.time.LocalDate
 
-import cats.data.{NonEmptyList => Nel}
+import cats.data.{NonEmptyList => Nel, OptionT}
 import cats.effect.Ref
 import cats.effect.Sync
 import cats.implicits._
@@ -73,7 +73,17 @@ object QItem extends FtsSupport {
       sql.query[ListItem].stream
   }
 
-  def findItem(id: Ident, collective: CollectiveId): ConnectionIO[Option[ItemData]] = {
+  /** Whether the item exists and the user is allowed to see it. */
+  def isAccessible(id: Ident, account: AccountInfo): ConnectionIO[Boolean] =
+    Select(
+      count(i.id).s,
+      from(i),
+      i.id === id &&
+        QFolder.itemAccessCondition(i, account.collectiveId, account.userId)
+    ).build.query[Int].unique.map(_ > 0)
+
+  /** Finds the item, if the user is allowed to see it. */
+  def findItem(id: Ident, account: AccountInfo): ConnectionIO[Option[ItemData]] = {
     val cq =
       Select(
         select(i.all, org.all, pers0.all, pers1.all, equip.all)
@@ -85,7 +95,8 @@ object QItem extends FtsSupport {
           .leftJoin(pers1, pers1.pid === i.concPerson)
           .leftJoin(equip, equip.eid === i.concEquipment)
           .leftJoin(f, f.id === i.folder),
-        i.id === id
+        i.id === id &&
+          QFolder.itemAccessCondition(i, account.collectiveId, account.userId)
       ).build
 
     val q = cq
@@ -106,19 +117,30 @@ object QItem extends FtsSupport {
     val archives = RAttachmentArchive.findByItemWithMeta(id)
     val tags = RTag.findByItem(id)
     val customfields = findCustomFieldValuesForItem(id)
-    val related = findRelatedItems(id, collective)
+    val related = findRelatedItems(id, account.collectiveId)
 
-    for {
-      data <- q
-      att <- attachs
-      srcs <- sources
-      arch <- archives
-      ts <- tags
-      cfs <- customfields
-      rel <- related
-    } yield data.map(d =>
-      ItemData(d._1, d._2, d._3, d._4, d._5, d._6, ts, att, srcs, arch, cfs, rel)
-    )
+    (for {
+      d <- OptionT(q)
+      att <- OptionT.liftF(attachs)
+      srcs <- OptionT.liftF(sources)
+      arch <- OptionT.liftF(archives)
+      ts <- OptionT.liftF(tags)
+      cfs <- OptionT.liftF(customfields)
+      rel <- OptionT.liftF(related)
+    } yield ItemData(
+      d._1,
+      d._2,
+      d._3,
+      d._4,
+      d._5,
+      d._6,
+      ts,
+      att,
+      srcs,
+      arch,
+      cfs,
+      rel
+    )).value
   }
 
   def findRelatedItems(

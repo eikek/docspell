@@ -30,6 +30,15 @@ object QAttachment {
   private val im = RItemProposal.as("im")
   private val fm = RFileMeta.as("fm")
 
+  /** Whether the attachment exists and the user is allowed to see its item. */
+  def isAccessible(attachId: Ident, account: AccountInfo): ConnectionIO[Boolean] =
+    Select(
+      count(a.id).s,
+      from(a).innerJoin(item, item.id === a.itemId),
+      a.id === attachId &&
+        QFolder.itemAccessCondition(item, account.collectiveId, account.userId)
+    ).build.query[Int].unique.map(_ > 0)
+
   def attachmentSourceFile(itemId: Ident): ConnectionIO[List[AttachedFile]] =
     Select(
       combineNel(

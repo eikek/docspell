@@ -13,7 +13,7 @@ import cats.implicits._
 import docspell.backend.ops.OMail._
 import docspell.common._
 import docspell.store._
-import docspell.store.queries.QMails
+import docspell.store.queries.{QItem, QMails}
 import docspell.store.records._
 import docspell.store.syntax.MimeTypes._
 
@@ -42,8 +42,7 @@ trait OMail[F[_]] {
   def deleteImapSettings(userId: Ident, name: Ident): F[Int]
 
   def sendMail(
-      userId: Ident,
-      collectiveId: CollectiveId,
+      account: AccountInfo,
       name: Ident,
       m: ItemMail
   ): F[SendResult]
@@ -237,23 +236,24 @@ object OMail {
         store.transact(RUserImap.delete(userId, name))
 
       def sendMail(
-          userId: Ident,
-          collectiveId: CollectiveId,
+          account: AccountInfo,
           name: Ident,
           m: ItemMail
       ): F[SendResult] = {
 
         val getSmtpSettings: OptionT[F, RUserEmail] =
-          OptionT(store.transact(RUserEmail.getByName(userId, name)))
+          OptionT(store.transact(RUserEmail.getByName(account.userId, name)))
 
         def createMail(sett: RUserEmail): OptionT[F, Mail[F]] = {
           import _root_.emil.builder._
 
           for {
-            _ <- OptionT.liftF(store.transact(RItem.existsById(m.item))).filter(identity)
+            _ <- OptionT
+              .liftF(store.transact(QItem.isAccessible(m.item, account)))
+              .filter(identity)
             ras <- OptionT.liftF(
               store.transact(
-                RAttachment.findByItemAndCollectiveWithMeta(m.item, collectiveId)
+                RAttachment.findByItemAndCollectiveWithMeta(m.item, account.collectiveId)
               )
             )
           } yield {
@@ -285,7 +285,7 @@ object OMail {
           val save = for {
             data <- RSentMail.forItem(
               m.item,
-              userId,
+              account.userId,
               msgId,
               cfg.mailFrom,
               name,

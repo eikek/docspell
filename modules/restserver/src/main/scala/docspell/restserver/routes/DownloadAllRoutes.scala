@@ -125,7 +125,7 @@ object DownloadAllRoutes {
 
       case DELETE -> Root / "file" / Ident(id) =>
         for {
-          _ <- backend.downloadAll.deleteFile(id)
+          _ <- backend.downloadAll.deleteFile(token.account.collectiveId, id)
           resp <- Ok(BasicResult(success = true, "File deleted."))
         } yield resp
 

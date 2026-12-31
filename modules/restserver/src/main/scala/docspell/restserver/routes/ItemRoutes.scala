@@ -44,7 +44,7 @@ object ItemRoutes {
       HttpRoutes.of {
         case GET -> Root / Ident(id) =>
           for {
-            item <- backend.itemSearch.findItem(id, user.account.collectiveId)
+            item <- backend.itemSearch.findItem(id, user.account)
             result = item.map(Conversions.mkItemDetail)
             resp <-
               result
@@ -287,7 +287,7 @@ object ItemRoutes {
           def notFound =
             NotFound(BasicResult(success = false, "Not found"))
           for {
-            preview <- backend.itemSearch.findItemPreview(id, user.account.collectiveId)
+            preview <- backend.itemSearch.findItemPreview(id, user.account)
             inm = req.headers.get[`If-None-Match`].flatMap(_.tags)
             matches = BinaryUtil.matchETag(preview.map(_.meta), inm)
             fallback = flag.getOrElse(false)
@@ -305,7 +305,7 @@ object ItemRoutes {
 
         case HEAD -> Root / Ident(id) / "preview" =>
           for {
-            preview <- backend.itemSearch.findItemPreview(id, user.account.collectiveId)
+            preview <- backend.itemSearch.findItemPreview(id, user.account)
             resp <-
               preview
                 .map(data => BinaryUtil.withResponseHeaders(dsl, Ok())(data))
