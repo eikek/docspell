@@ -24,7 +24,6 @@ import docspell.store.records._
 
 import _root_.io.circe.syntax._
 import emil.SearchQuery.{All, ReceivedDate}
-import emil.SearchResult.searchResultMonoid
 import emil.javamail.syntax._
 import emil.{MimeType => _, _}
 
@@ -102,7 +101,8 @@ object ScanMailboxTask {
           .run(
             impl.handleFolder(theEmil.access, upload)(
               name,
-              ctx.args.scanRecursively.getOrElse(false)
+              ctx.args.scanRecursively.getOrElse(false),
+              acc
             )
           )
           .map(_ ++ acc)
@@ -130,12 +130,29 @@ object ScanMailboxTask {
       .drain
   }
 
-  case class ScanResult(folders: List[(String, Int)], processed: Int) {
+  /** The state of one task run.
+    *
+    * @param folders
+    *   the number of mails not looked at yet, by folder name as given by the user
+    * @param processed
+    *   how many mails have been looked at
+    * @param seen
+    *   ids of all mails already looked at, by folder id. Mails may stay in their folder,
+    *   so this is required to not read them again.
+    */
+  case class ScanResult(
+      folders: List[(String, Int)],
+      processed: Int,
+      seen: Map[String, Set[String]]
+  ) {
 
     def ++(sr: ScanResult): ScanResult = {
       val fs = (folders ++ sr.folders).sortBy(_._2).distinctBy(_._1)
-      ScanResult(fs, processed + sr.processed)
+      ScanResult(fs, processed + sr.processed, seen |+| sr.seen)
     }
+
+    def seenIn(folder: MailFolder): Set[String] =
+      seen.getOrElse(folder.id, Set.empty)
 
     def noneLeft(name: String): Boolean =
       folders.find(_._1 == name).exists(_._2 <= 0)
@@ -146,9 +163,7 @@ object ScanMailboxTask {
   }
 
   object ScanResult {
-    val empty = ScanResult(Nil, 0)
-    def apply(folder: String, processed: Int, left: Int): ScanResult =
-      ScanResult(List(folder -> left), processed)
+    val empty = ScanResult(Nil, 0, Map.empty)
   }
 
   final private class Impl[F[_]: Sync](
@@ -162,20 +177,32 @@ object ScanMailboxTask {
 
     def handleFolder[C](a: Access[F, C], upload: OUpload[F])(
         name: String,
-        scanRecursively: Boolean
+        scanRecursively: Boolean,
+        previous: ScanResult
     ): MailOp[F, C, ScanResult] =
       for {
         _ <- Kleisli.liftF(ctx.logger.info(s"Processing folder $name"))
         folder <- requireFolder(a)(name)
-        search <-
-          if (scanRecursively) searchMailsRecursively(a)(folder)
-          else searchMails(a)(folder)
-        items = search.mails.map(MailHeaderItem(_))
+        subFolders <-
+          if (scanRecursively) a.listFoldersRecursive(Some(folder))
+          else MailOp.pure[F, C, Vector[MailFolder]](Vector.empty)
+        budget = cfg.maxMails - previous.processed
+        found <- (folder +: subFolders).traverse(f =>
+          searchMails(a)(f, previous.seenIn(f), budget).map(f.id -> _)
+        )
+        next = found
+          .flatMap { case (id, result) => result.mails.map(id -> _) }
+          .take(budget)
         headers <- Kleisli.liftF(
-          filterSubjects(items).flatMap(filterMessageIds)
+          filterSubjects(next.map { case (_, mh) => MailHeaderItem(mh) })
+            .flatMap(filterMessageIds)
         )
         _ <- headers.traverse(handleOne(ctx.args, a, upload))
-      } yield ScanResult(name, search.mails.size, search.count - search.mails.size)
+      } yield ScanResult(
+        List(name -> (found.map(_._2.count).sum - next.size)),
+        next.size,
+        next.groupMap(_._1)(_._2.id).view.mapValues(_.toSet).toMap
+      )
 
     def requireFolder[C](a: Access[F, C])(name: String): MailOp[F, C, MailFolder] =
       if ("INBOX".equalsIgnoreCase(name)) a.getInbox
@@ -184,36 +211,37 @@ object ScanMailboxTask {
           .map(_.toRight(new Exception(s"Folder '$name' not found")))
           .mapF(_.rethrow)
 
-    def searchMailsRecursively[C](
-        a: Access[F, C]
-    )(folder: MailFolder): MailOp[F, C, SearchResult[MailHeader]] =
-      for {
-        subFolders <- a.listFoldersRecursive(Some(folder))
-        foldersToSearch = Vector(folder) ++ subFolders
-        search <- foldersToSearch.traverse(searchMails(a))
-      } yield searchResultMonoid.combineAll(search)
-
-    def searchMails[C](
-        a: Access[F, C]
-    )(folder: MailFolder): MailOp[F, C, SearchResult[MailHeader]] = {
+    /** Finds the next mails that are not in `seen`. The `count` of the result doesn't
+      * include mails that have been seen. It can return more than `limit` mails, if seen
+      * mails have been moved or deleted.
+      *
+      * A search always returns the first mails of a folder, there is no way to specify an
+      * offset. So it must ask for the mails already seen, too. To not transfer these over
+      * and over again, the number of new mails grows with each search.
+      */
+    def searchMails[C](a: Access[F, C])(
+        folder: MailFolder,
+        seen: Set[String],
+        limit: Int
+    ): MailOp[F, C, SearchResult[MailHeader]] = {
       val q = ctx.args.receivedSince match {
         case Some(d) =>
           Timestamp.current[F].map(now => ReceivedDate >= now.minus(d).value)
         case None => All.pure[F]
       }
+      val max = seen.size + math.min(cfg.mailBatchSize + seen.size, limit)
 
       for {
-        _ <- logOp(
-          _.debug(s"Searching next ${cfg.mailBatchSize} mails in ${folder.name}.")
-        )
+        _ <- logOp(_.debug(s"Searching first $max mails in ${folder.name}."))
         query <- Kleisli.liftF(q)
-        mails <- a.search(folder, cfg.mailBatchSize)(query)
+        mails <- a.search(folder, max)(query)
+        unseen = mails.mails.filterNot(mh => seen.contains(mh.id))
         _ <- logOp(
           _.debug(
-            s"Found ${mails.count} mails in folder. Reading first ${mails.mails.size}"
+            s"Found ${mails.count} mails in folder. Read first ${mails.mails.size}, ${unseen.size} of them are next."
           )
         )
-      } yield mails
+      } yield SearchResult(unseen, mails.count - (mails.mails.size - unseen.size))
     }
 
     def filterSubjects(headers: Vector[MailHeaderItem]): F[Vector[MailHeaderItem]] =

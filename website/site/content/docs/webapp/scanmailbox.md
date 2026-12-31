@@ -159,9 +159,10 @@ The admin can tweak some properties in the config file at
 
 - `max-folders`: Maximum number of folders to scan. This sets a hard
   limit on the folder selection of the user settings.
-- `mail-chunk-size`: the batch size to use when fetching mails; after
-  this many mails have been processed, the connection is
-  re-established to get the next `mail-chunk-size` mails.
+- `mail-chunk-size`: the size of the first batch when fetching mails
+  from a folder; after a batch has been processed, the connection is
+  re-established to get the next one. The following batches are larger,
+  up to `max-mails` in total.
 - `max-mails`: the maximum amount of mails to process in one job run.
   If the mailbox contains more than this amount of mails, it must be
   waited for the next scheduled executon.

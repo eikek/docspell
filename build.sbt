@@ -813,7 +813,7 @@ val joex = project
     config,
     loggingApi,
     loggingScribe,
-    store,
+    store % "compile->compile;test->test",
     backend,
     extract,
     convert,
