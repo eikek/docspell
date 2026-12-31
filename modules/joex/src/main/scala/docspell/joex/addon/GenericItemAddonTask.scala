@@ -22,7 +22,7 @@ import docspell.scheduler.Task
 import docspell.store.Store
 import docspell.store.queries.QAttachment
 
-object GenericItemAddonTask extends LoggerExtension {
+object GenericItemAddonTask extends LoggerExtension with AddonTaskExtension {
 
   private val itemSubdir = "item"
   private val itemDataJson = s"$itemSubdir/item-data.json"
@@ -53,8 +53,8 @@ object GenericItemAddonTask extends LoggerExtension {
       data: ItemData,
       maybeMeta: Option[ProcessItemArgs.ProcessMeta]
   ): Task[F, Unit, ItemData] =
-    addonResult(ops, store, trigger, addonTaskIds)(collective, data, maybeMeta).as(
-      data
+    addonResult(ops, store, trigger, addonTaskIds)(collective, data, maybeMeta).andThenC(
+      (_, execResult) => execResult.combined.raiseErrorIfNeeded[F].as(data)
     )
 
   def addonResult[F[_]: Async: Files](
