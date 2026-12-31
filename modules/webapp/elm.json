@@ -9,7 +9,6 @@
         "direct": {
             "CurrySoftware/elm-datepicker": "4.0.0",
             "NoRedInk/elm-json-decode-pipeline": "1.0.0",
-            "NoRedInk/elm-simple-fuzzy": "1.0.3",
             "ThinkAlexandria/elm-pretty-print-json": "1.0.1",
             "elm/browser": "1.0.2",
             "elm/core": "1.0.5",

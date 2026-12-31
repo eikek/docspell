@@ -32,7 +32,7 @@ import Data.UiSettings exposing (UiSettings)
 import Html exposing (..)
 import Html.Attributes exposing (..)
 import Html.Events exposing (onClick, onInput)
-import Simple.Fuzzy
+import Util.Fuzzy
 import Util.Html exposing (onKeyUp)
 import Util.List
 
@@ -235,7 +235,7 @@ selectItem model item =
 
 filterOptions : String -> (a -> String) -> List (Item a) -> List (Item a)
 filterOptions str mkText list =
-    List.map (\e -> { e | visible = Simple.Fuzzy.match str (mkText e.value), active = False }) list
+    List.map (\e -> { e | visible = Util.Fuzzy.match str (mkText e.value), active = False }) list
 
 
 applyFilter : String -> (a -> String) -> Model a -> Model a
