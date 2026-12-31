@@ -11,6 +11,7 @@ module Messages.Data.ContactType exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.ContactType exposing (ContactType(..))
@@ -109,3 +110,22 @@ pt ct =
 
         Website ->
             "Website"
+
+
+zh : ContactType -> String
+zh ct =
+    case ct of
+        Phone ->
+            "電話"
+
+        Mobile ->
+            "手機"
+
+        Fax ->
+            "傳真"
+
+        Email ->
+            "電子郵件"
+
+        Website ->
+            "網站"

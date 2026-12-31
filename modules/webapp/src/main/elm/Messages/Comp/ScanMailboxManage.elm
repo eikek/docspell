@@ -12,6 +12,7 @@ module Messages.Comp.ScanMailboxManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -108,4 +109,19 @@ pt tb =
     , taskUpdated = "Tarefa atualizada."
     , taskStarted = "Tarefa iniciada."
     , taskDeleted = "Tarefa excluída."
+    }
+
+
+zh : TimeZone -> Texts
+zh tb =
+    { basics = Messages.Basics.zh
+    , form = Messages.Comp.ScanMailboxForm.zh tb
+    , table = Messages.Comp.ScanMailboxTable.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , newTask = "新增任務"
+    , createNewTask = "建立新的掃描信箱任務"
+    , taskCreated = "任務已建立。"
+    , taskUpdated = "任務已更新。"
+    , taskStarted = "任務已開始。"
+    , taskDeleted = "任務已刪除。"
     }

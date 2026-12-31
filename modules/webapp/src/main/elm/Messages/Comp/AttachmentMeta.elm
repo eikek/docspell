@@ -12,6 +12,7 @@ module Messages.Comp.AttachmentMeta exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -126,4 +127,22 @@ pt tz =
     , itemDate = "Data do item"
     , itemDueDate = "Data de vencimento do item"
     , formatDateShort = DF.formatDateShort Messages.UiLanguage.Portuguese tz
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , extractedMetadata = "擷取的中繼資料"
+    , content = "內容"
+    , labels = "標籤"
+    , proposals = "建議"
+    , correspondentOrg = "往來組織"
+    , correspondentPerson = "往來人員"
+    , concerningPerson = "相關人員"
+    , concerningEquipment = "相關設備"
+    , itemDate = "文件日期"
+    , itemDueDate = "文件到期日"
+    , formatDateShort = DF.formatDateShort Messages.UiLanguage.Chinese tz
     }

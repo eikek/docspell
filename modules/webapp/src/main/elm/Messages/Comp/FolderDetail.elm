@@ -12,6 +12,7 @@ module Messages.Comp.FolderDetail exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -129,4 +130,23 @@ pt =
     , folderCreated = "A pasta foi criada."
     , nameChangeSuccessful = "O nome foi alterado."
     , deleteSuccessful = "A pasta foi excluída."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , reallyDeleteThisFolder = "確定要刪除此資料夾嗎？"
+    , autoOwnerInfo = "您已自動被設為此新資料夾的擁有者。"
+    , modifyInfo = "透過變更名稱或新增／移除成員來修改此資料夾。"
+    , notOwnerInfo = "您不是此資料夾的擁有者，因此無權編輯。"
+    , members = "成員"
+    , addMember = "新增成員"
+    , add = "新增"
+    , removeMember = "移除此成員"
+    , deleteThisFolder = "刪除此資料夾"
+    , folderCreated = "資料夾已建立。"
+    , nameChangeSuccessful = "名稱已變更。"
+    , deleteSuccessful = "資料夾已刪除。"
     }

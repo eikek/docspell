@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxQueryEdit exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Comp.BoxSearchQueryInput
 import Messages.Comp.ItemColumnDropdown
@@ -56,4 +56,12 @@ pt =
     { columnDropdown = Messages.Comp.ItemColumnDropdown.pt
     , searchQuery = Messages.Comp.BoxSearchQueryInput.pt
     , showColumnHeaders = "Mostrar cabeçalhos das colunas"
+    }
+
+
+zh : Texts
+zh =
+    { columnDropdown = Messages.Comp.ItemColumnDropdown.zh
+    , searchQuery = Messages.Comp.BoxSearchQueryInput.zh
+    , showColumnHeaders = "顯示欄位標題"
     }

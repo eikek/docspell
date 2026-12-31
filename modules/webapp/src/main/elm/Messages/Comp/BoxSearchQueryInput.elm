@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxSearchQueryInput exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Comp.BookmarkDropdown
 
@@ -61,4 +61,13 @@ pt =
     , switchToBookmark = "Marcadores"
     , switchToQuery = "Consulta de busca"
     , searchPlaceholder = "Buscar…"
+    }
+
+
+zh : Texts
+zh =
+    { bookmarkDropdown = Messages.Comp.BookmarkDropdown.zh
+    , switchToBookmark = "書籤"
+    , switchToQuery = "搜尋查詢"
+    , searchPlaceholder = "搜尋…"
     }

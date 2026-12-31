@@ -12,6 +12,7 @@ module Messages.Comp.PersonForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.ContactType exposing (ContactType)
@@ -126,4 +127,22 @@ pt =
     , contacts = "Contatos"
     , contactTypeLabel = Messages.Data.ContactType.pt
     , notes = "Notas"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , addressForm = Messages.Comp.AddressForm.zh
+    , personUseLabel = Messages.Data.PersonUse.zh
+    , useOfPerson = "此人員的用途"
+    , useAsConcerningOnly = "僅用作相關人員"
+    , useAsCorrespondentOnly = "僅用作往來人員"
+    , useAsBoth = "用作相關人員或往來人員"
+    , dontUseForSuggestions = "不要用於建議。"
+    , chooseAnOrg = "選擇組織"
+    , address = "地址"
+    , contacts = "聯絡方式"
+    , contactTypeLabel = Messages.Data.ContactType.zh
+    , notes = "備註"
     }

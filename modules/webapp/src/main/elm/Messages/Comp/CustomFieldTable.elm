@@ -12,6 +12,7 @@ module Messages.Comp.CustomFieldTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -76,4 +77,14 @@ pt tz =
     , format = "Formato"
     , usageCount = "Nº de usos"
     , formatDateShort = DF.formatDateShort Messages.UiLanguage.Portuguese tz
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , nameLabel = "名稱／標籤"
+    , format = "格式"
+    , usageCount = "使用次數"
+    , formatDateShort = DF.formatDateShort Messages.UiLanguage.Chinese tz
     }

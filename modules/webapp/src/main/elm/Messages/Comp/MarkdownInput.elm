@@ -12,6 +12,7 @@ module Messages.Comp.MarkdownInput exposing
     , gb
     , ja
     , pt
+    , zh
     )
 
 
@@ -47,4 +48,10 @@ ja =
 pt : Texts
 pt =
     { placeholder = "Adicionar notas aqui..."
+    }
+
+
+zh : Texts
+zh =
+    { placeholder = "在此新增備註…"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.SearchMenu exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Direction exposing (Direction)
@@ -241,4 +242,41 @@ pt =
     , selection = "Seleção"
     , showSelection = "Exibir seleção"
     , clearSelection = "Limpar seleção"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , customFieldMultiInput = Messages.Comp.CustomFieldMultiInput.zh
+    , tagSelect = Messages.Comp.TagSelect.zh
+    , folderSelect = Messages.Comp.FolderSelect.zh
+    , bookmarkChooser = Messages.Comp.BookmarkChooser.zh
+    , chooseDirection = "選擇方向…"
+    , choosePerson = "選擇人員"
+    , chooseEquipment = "選擇設備"
+    , inbox = "收件匣"
+    , fulltextSearch = "全文搜尋"
+    , searchInNames = "依名稱搜尋"
+    , switchSearchModes = "切換文字搜尋模式"
+    , contentSearch = "內容搜尋…"
+    , searchInNamesPlaceholder = "搜尋各種名稱…"
+    , fulltextSearchInfo = "在文件內容與備註中進行全文搜尋。"
+    , nameSearchInfo = "搜尋往來對象、相關實體、文件名稱與備註。"
+    , tagCategoryTab = "標籤類別"
+    , chooseOrganization = "選擇組織"
+    , createCustomFieldTitle = "建立新自訂欄位"
+    , from = "寄件者"
+    , to = "至"
+    , dueDateTab = "到期日"
+    , dueFrom = "到期日自"
+    , dueTo = "到期日至"
+    , sourceTab = "來源"
+    , searchInItemSource = "搜尋文件來源…"
+    , direction = Messages.Data.Direction.zh
+    , trashcan = "垃圾桶"
+    , bookmarks = "書籤"
+    , selection = "選取"
+    , showSelection = "顯示已選取項目"
+    , clearSelection = "清除選取"
     }

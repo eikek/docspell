@@ -12,6 +12,7 @@ module Messages.Comp.ImapSettingsManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -101,4 +102,18 @@ pt =
     , reallyDeleteSettings = "Deseja realmente excluir esta conexão de caixa postal?"
     , deleteThisEntry = "Excluir esta entrada de configurações"
     , fillRequiredFields = "Por favor, preencha os campos obrigatórios."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , imapForm = Messages.Comp.ImapSettingsForm.zh
+    , imapTable = Messages.Comp.ImapSettingsTable.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , addNewImapSettings = "新增 IMAP 設定"
+    , newSettings = "新增連線"
+    , reallyDeleteSettings = "確定要刪除此信箱連線嗎？"
+    , deleteThisEntry = "刪除此設定項目"
+    , fillRequiredFields = "請填寫必填欄位。"
     }

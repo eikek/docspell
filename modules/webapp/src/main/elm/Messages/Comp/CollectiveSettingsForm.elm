@@ -12,6 +12,7 @@ module Messages.Comp.CollectiveSettingsForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Language exposing (Language)
@@ -225,4 +226,39 @@ pt tz =
     , emptyTrash = "Esvaziar lixeira"
     , passwords = "Senhas"
     , passwordsInfo = "Estas senhas são usadas quando PDFs criptografados estão sendo processados. Observe que elas são armazenadas no banco de dados como **texto sem formatação**!"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , classifierSettingsForm = Messages.Comp.ClassifierSettingsForm.zh tz
+    , emptyTrashForm = Messages.Comp.EmptyTrashForm.zh tz
+    , httpError = Messages.Comp.HttpError.zh
+    , save = "儲存"
+    , saveSettings = "儲存設定"
+    , documentLanguage = "文件語言"
+    , documentLanguageHelp = "您的文件語言，有助於文字辨識（OCR）與文字分析。"
+    , integrationEndpoint = "整合端點"
+    , integrationEndpointLabel = "啟用整合端點"
+    , integrationEndpointHelp =
+        "整合端點允許（本機）應用程式提交檔案。"
+            ++ "您可以選擇為您的群組停用它。"
+    , fulltextSearch = "全文搜尋"
+    , reindexAllData = "重新索引所有資料"
+    , reindexAllDataHelp =
+        "這會啟動一項任務，清除全文索引並重新索引您的所有資料。"
+            ++ "為避免誤觸重新索引，點擊按鈕前必須先輸入 OK。"
+    , autoTagging = "自動標籤"
+    , startNow = "立即開始"
+    , languageLabel = Messages.Data.Language.zh
+    , classifierTaskStarted = "分類器任務已開始。"
+    , emptyTrashTaskStarted = "清空垃圾桶任務已開始。"
+    , emptyTrashStartInvalidForm = "清空垃圾桶表單包含錯誤。"
+    , fulltextReindexSubmitted = "全文重新索引已開始。"
+    , fulltextReindexOkMissing =
+        "若確定要開始重新索引您的資料，請在欄位中輸入 OK。"
+    , emptyTrash = "清空垃圾桶"
+    , passwords = "密碼"
+    , passwordsInfo = "這些密碼用於處理加密的 PDF。請注意，它們會以**純文字**形式儲存在資料庫中！"
     }

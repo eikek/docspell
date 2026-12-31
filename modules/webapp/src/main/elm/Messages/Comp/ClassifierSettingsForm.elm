@@ -12,6 +12,7 @@ module Messages.Comp.ClassifierSettingsForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -153,4 +154,28 @@ Use uma whitelist vazia para desativar a etiquetação automática.
     , itemCount = "Quantidade de itens"
     , schedule = "Agendamento"
     , itemCountHelp = "O número máximo de itens para aprendizagem, ordenados pela data mais recente primeiro. Use 0 para todos."
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , calEventInput = Messages.Comp.CalEventInput.zh tz
+    , autoTaggingText =
+        """
+
+自動標籤是透過學習現有文件來運作。正確標記的
+文件越多，效果越好。學習會依排程定期進行。
+您可以指定要納入學習（白名單）或排除學習（黑名單）
+的標籤類別。
+
+將白名單留空即可停用自動標籤。
+
+            """
+    , blacklistOrWhitelist = "以下為黑名單還是白名單？"
+    , whitelistLabel = "納入學習的標籤類別"
+    , blacklistLabel = "排除學習的標籤類別"
+    , itemCount = "文件數量"
+    , schedule = "排程"
+    , itemCountHelp = "學習使用的文件數量上限，依日期由新到舊排序。0 表示全部。"
     }

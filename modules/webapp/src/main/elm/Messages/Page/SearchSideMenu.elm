@@ -12,6 +12,7 @@ module Messages.Page.SearchSideMenu exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Comp.ItemDetail.MultiEditMenu
@@ -86,4 +87,16 @@ pt =
     , multiEditHeader = "Edição múltipla"
     , multiEditInfo = "Note que uma alteração aqui afeta imediatamente todos os itens selecionados à direita!"
     , close = "Fechar"
+    }
+
+
+zh : Texts
+zh =
+    { searchMenu = Messages.Comp.SearchMenu.zh
+    , multiEdit = Messages.Comp.ItemDetail.MultiEditMenu.zh
+    , editMode = "編輯模式"
+    , resetSearchForm = "重設搜尋表單"
+    , multiEditHeader = "批次編輯"
+    , multiEditInfo = "請注意，此處的變更會立即影響右側所有已選文件！"
+    , close = "關閉"
     }

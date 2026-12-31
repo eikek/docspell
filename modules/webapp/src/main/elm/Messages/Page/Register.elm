@@ -12,6 +12,7 @@ module Messages.Page.Register exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -135,4 +136,24 @@ pt =
     , registrationSuccessful = "Cadastro realizado com sucesso."
     , passwordsDontMatch = "As senhas não coincidem."
     , allFieldsRequired = "Todos os campos são obrigatórios!"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , signupToDocspell = "註冊 Docspell"
+    , collectiveId = "群組 ID"
+    , collective = "群組"
+    , userLogin = "使用者登入名稱"
+    , username = "使用者名稱"
+    , password = "密碼"
+    , passwordRepeat = "密碼（再次輸入）"
+    , invitationKey = "邀請金鑰"
+    , alreadySignedUp = "已經註冊了？"
+    , signIn = "登入"
+    , registrationSuccessful = "註冊成功。"
+    , passwordsDontMatch = "密碼不一致。"
+    , allFieldsRequired = "所有欄位皆為必填！"
     }

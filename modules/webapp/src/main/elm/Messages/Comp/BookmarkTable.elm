@@ -12,6 +12,7 @@ module Messages.Comp.BookmarkTable exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -55,4 +56,11 @@ pt : Texts
 pt =
     { basics = Messages.Basics.pt
     , user = "Usuário"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , user = "使用者"
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.ItemDetail.RunAddonForm exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Basics
 
@@ -65,4 +65,13 @@ pt =
     , runAddon = "Executar um addon"
     , addonRunConfig = "Configuração de execução do addon"
     , runAddonTitle = "Executar o addon selecionado neste item."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , runAddon = "執行附加元件"
+    , addonRunConfig = "附加元件執行設定"
+    , runAddonTitle = "在此文件上執行所選的附加元件。"
     }

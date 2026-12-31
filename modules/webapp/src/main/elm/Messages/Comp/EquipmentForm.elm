@@ -12,6 +12,7 @@ module Messages.Comp.EquipmentForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.EquipmentUse exposing (EquipmentUse)
@@ -81,4 +82,15 @@ pt =
     , useNotSuggestions = "Não usar para sugestões."
     , equipmentUseLabel = Messages.Data.EquipmentUse.pt
     , notes = "Observações"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , use = "用途"
+    , useAsConcerning = "用作相關設備"
+    , useNotSuggestions = "不要用於建議。"
+    , equipmentUseLabel = Messages.Data.EquipmentUse.zh
+    , notes = "備註"
     }

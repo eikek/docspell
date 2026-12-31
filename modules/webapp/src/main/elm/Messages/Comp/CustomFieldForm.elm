@@ -12,6 +12,7 @@ module Messages.Comp.CustomFieldForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.CustomFieldType exposing (CustomFieldType)
@@ -173,4 +174,32 @@ pt =
     , fieldNameRequired = "Um nome é obrigatório."
     , fieldTypeRequired = "Um tipo é obrigatório."
     , updateSuccessful = "O campo foi salvo."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , reallyDeleteField = "確定要刪除此自訂欄位嗎？"
+    , fieldTypeLabel = Messages.Data.CustomFieldType.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , createCustomField = "建立新的自訂欄位。"
+    , modifyTypeWarning =
+        "請注意，變更格式可能導致不符合新格式的值"
+            ++ "在介面中無法顯示！"
+    , nameInfo =
+        "名稱可唯一識別此欄位，必須是有效的"
+            ++ "識別碼，不得包含空格或特殊字元。"
+    , fieldFormat = "欄位格式"
+    , fieldFormatInfo =
+        "欄位必須有格式，值會依此格式"
+            ++ "進行驗證。"
+    , label = "標籤"
+    , labelInfo =
+        "使用者為此欄位定義的標籤，用於在介面中表示"
+            ++ "此欄位；若未設定，則使用名稱。"
+    , deleteThisField = "刪除此欄位"
+    , fieldNameRequired = "名稱為必填。"
+    , fieldTypeRequired = "類型為必填。"
+    , updateSuccessful = "欄位已儲存。"
     }

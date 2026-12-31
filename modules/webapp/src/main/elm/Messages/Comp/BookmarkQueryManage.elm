@@ -12,6 +12,7 @@ module Messages.Comp.BookmarkQueryManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -76,4 +77,14 @@ pt =
     , httpError = Messages.Comp.HttpError.pt
     , formInvalid = "Por favor, corrija os erros no formulário"
     , saved = "Marcador salvo"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , form = Messages.Comp.BookmarkQueryForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , formInvalid = "請修正表單中的錯誤"
+    , saved = "書籤已儲存"
     }

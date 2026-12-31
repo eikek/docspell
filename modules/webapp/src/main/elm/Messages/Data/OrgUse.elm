@@ -11,6 +11,7 @@ module Messages.Data.OrgUse exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.OrgUse exposing (OrgUse(..))
@@ -64,3 +65,13 @@ pt pu =
 
         Disabled ->
             "Desativada"
+
+
+zh : OrgUse -> String
+zh pu =
+    case pu of
+        Correspondent ->
+            "往來對象"
+
+        Disabled ->
+            "已停用"

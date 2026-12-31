@@ -12,6 +12,7 @@ module Messages.Comp.TagManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -101,4 +102,18 @@ pt =
     , reallyDeleteTag = "Deseja realmente excluir esta etiqueta?"
     , deleteThisTag = "Excluir esta etiqueta"
     , correctFormErrors = "Por favor, corrija os erros no formulário."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , tagTable = Messages.Comp.TagTable.zh
+    , tagForm = Messages.Comp.TagForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , createNewTag = "建立新標籤"
+    , newTag = "新增標籤"
+    , reallyDeleteTag = "確定要刪除此標籤嗎？"
+    , deleteThisTag = "刪除此標籤"
+    , correctFormErrors = "請修正表單中的錯誤。"
     }

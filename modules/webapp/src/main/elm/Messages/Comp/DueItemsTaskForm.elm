@@ -12,6 +12,7 @@ module Messages.Comp.DueItemsTaskForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -263,4 +264,45 @@ pt tz =
     , queryLabel = "Consulta"
     , channelRequired = "Um canal válido deve ser informado."
     , channelHeader = "Canais"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , calEventInput = Messages.Comp.CalEventInput.zh tz
+    , httpError = Messages.Comp.HttpError.zh
+    , channelForm = Messages.Comp.ChannelForm.zh
+    , tagDropdown = Messages.Comp.TagDropdown.zh
+    , channelType = Messages.Data.ChannelType.zh
+    , channelRef = Messages.Comp.ChannelRefInput.zh
+    , reallyDeleteTask = "確定要刪除此通知任務嗎？"
+    , startOnce = "立即執行一次"
+    , startTaskNow = "立即開始此任務"
+    , deleteThisTask = "刪除此任務"
+    , enableDisable = "啟用或停用此任務。"
+    , summary = "摘要"
+    , summaryInfo = "易讀的名稱，僅供顯示"
+    , tagsInclude = "包含標籤（AND）"
+    , tagsIncludeInfo = "文件必須同時具有此處指定的所有標籤。"
+    , tagsExclude = "排除標籤（OR）"
+    , tagsExcludeInfo = "文件不得具有此處指定的任何標籤。"
+    , remindDaysLabel = "提醒天數"
+    , remindDaysInfo = "選取到期日*早於* `today+remindDays` 的文件"
+    , capOverdue = "限制逾期文件範圍"
+    , capOverdueInfo = "勾選後，僅考慮到期日*晚於* `today - remindDays` 的文件。"
+    , schedule = "排程"
+    , scheduleClickForHelp = "點擊這裡查看說明"
+    , scheduleInfo =
+        "指定此任務的執行頻率與時間。"
+            ++ "星期請使用英文 3 字母縮寫。每個部分可填單一值、"
+            ++ "清單（例如 1,2,3）、範圍（例如 1..3）或 '*'（表示全部），"
+            ++ "皆可接受。"
+    , connectionMissing = "尚未設定電子郵件連線。請前往電子郵件設定新增。"
+    , invalidCalEvent = "行事曆事件無效。"
+    , remindDaysRequired = "提醒天數為必填。"
+    , recipientsRequired = "至少需要一位收件者。"
+    , queryLabel = "查詢"
+    , channelRequired = "必須提供有效的管道。"
+    , channelHeader = "管道"
     }

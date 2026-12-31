@@ -12,6 +12,7 @@ module Messages.Comp.BookmarkQueryForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -85,4 +86,16 @@ pt =
     , collectiveLocation = "Escopo do coletivo"
     , collectiveLocationText = "A consulta favoritada pode ser usada e editada por todos os usuários"
     , nameExistsWarning = "Já existe um favorito com este nome! Escolha outro nome."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , queryLabel = "查詢"
+    , userLocation = "個人範圍"
+    , userLocationText = "此書籤查詢僅供您個人使用"
+    , collectiveLocation = "群組範圍"
+    , collectiveLocationText = "所有使用者都可使用與編輯此書籤查詢"
+    , nameExistsWarning = "已有同名書籤！請選擇其他名稱。"
     }

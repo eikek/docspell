@@ -12,6 +12,7 @@ module Messages.Page.CollectiveSettings exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -140,4 +141,24 @@ pt tz =
     , size = "Tamanho"
     , items = "Itens"
     , submitSuccessful = "Configurações salvas."
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , userManage = Messages.Comp.UserManage.zh tz
+    , collectiveSettingsForm = Messages.Comp.CollectiveSettingsForm.zh tz
+    , sourceManage = Messages.Comp.SourceManage.zh
+    , shareManage = Messages.Comp.ShareManage.zh tz
+    , httpError = Messages.Comp.HttpError.zh
+    , collectiveSettings = "群組設定"
+    , insights = "深入分析"
+    , settings = "設定"
+    , users = "使用者"
+    , user = "使用者"
+    , collective = "群組"
+    , size = "大小"
+    , items = "文件"
+    , submitSuccessful = "設定已儲存。"
     }

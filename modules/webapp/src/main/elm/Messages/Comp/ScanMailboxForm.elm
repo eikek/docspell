@@ -12,6 +12,7 @@ module Messages.Comp.ScanMailboxForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -510,4 +511,91 @@ pt tz =
     , save = "Salvar"
     , saveNewTitle = "Salvar nova tarefa"
     , updateTitle = "Atualizar tarefa"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , calEventInput = Messages.Comp.CalEventInput.zh tz
+    , httpError = Messages.Comp.HttpError.zh
+    , tagDropdown = Messages.Comp.TagDropdown.zh
+    , reallyDeleteTask = "確定要刪除此掃描信箱任務嗎？"
+    , startOnce = "立即執行一次"
+    , startNow = "立即開始此任務"
+    , deleteThisTask = "刪除此任務"
+    , generalTab = "一般"
+    , processingTab = "處理"
+    , additionalFilterTab = "額外篩選"
+    , postProcessingTab = "後續處理"
+    , metadataTab = "中繼資料"
+    , scheduleTab = "排程"
+    , processingTabInfo = "這些設定定義要從郵件伺服器擷取哪些郵件。"
+    , additionalFilterTabInfo = "這些篩選條件會套用到已從信箱擷取的郵件，以選取應匯入的郵件。"
+    , postProcessingTabInfo = "這定義已下載郵件的後續處理方式。"
+    , metadataTabInfo = "定義要附加到此任務所建立所有文件的中繼資料。"
+    , scheduleTabInfo = "定義匯入郵件的時間。"
+    , selectConnection = "選擇連線…"
+    , enableDisable = "啟用或停用此任務。"
+    , mailbox = "信箱"
+    , summary = "摘要"
+    , summaryInfo = "易讀的名稱，僅供顯示"
+    , connectionInfo = "擷取郵件時使用的 IMAP 連線。"
+    , folders = "資料夾"
+    , foldersInfo = "要尋找郵件的資料夾。"
+    , receivedHoursInfo = "選取晚於 `now - receivedHours` 的郵件"
+    , receivedHoursLabel = "接收時間（小時內）"
+    , fileFilter = "檔案篩選"
+    , fileFilterInfo =
+        "指定檔案 glob 以篩選附件。例如，僅擷取 PDF 檔案："
+            ++ "`*.pdf`。若要包含郵件內文，請允許 HTML 檔案或"
+            ++ "`mail.html`。Glob 可透過 OR 組合，例如："
+            ++ "`*.pdf|mail.html`。未設定檔案篩選時，預設為"
+            ++ "`*`，包含全部檔案"
+    , subjectFilter = "主旨篩選"
+    , subjectFilterInfo =
+        "指定檔案 glob 以依主旨篩選郵件。例如："
+            ++ "`*Scanned Document*`。未設定檔案篩選時，預設為 `*`，包含全部郵件。"
+    , postProcessingLabel = "對所有擷取的郵件套用後續處理。"
+    , postProcessingInfo =
+        "當郵件已擷取但因「額外篩選」而未匯入時，此選項可"
+            ++ "控制是否仍將它們移至目標資料夾或刪除（依此處"
+            ++ "定義而定）。若未勾選，僅已匯入的郵件會進行後續處理，"
+            ++ "其他郵件則維持原狀。"
+    , targetFolder = "目標資料夾"
+    , targetFolderInfo = "將郵件移至此資料夾。"
+    , deleteMailLabel = "刪除已匯入的郵件"
+    , deleteMailInfo =
+        "是否刪除 Docspell 擷取的所有郵件。僅在未設定"
+            ++ "*目標資料夾*時適用。"
+    , itemDirection = "文件方向"
+    , automatic = "自動"
+    , itemDirectionInfo =
+        "設定文件的方向。若您知道所有郵件皆為收件或"
+            ++ "寄件，可在此設定。否則系統會依寄件者與"
+            ++ "收件者進行推測。"
+    , itemFolder = "文件資料夾"
+    , itemFolderInfo = "將此信箱的所有文件放入所選資料夾"
+    , tagsInfo = "選擇要套用到文件的標籤。"
+    , documentLanguage = "語言"
+    , documentLanguageInfo =
+        "用於文字擷取與文字分析。若未在此指定，"
+            ++ "將使用群組的預設語言。"
+    , scanRecursivelyInfo = "同時掃描指定資料夾的子資料夾中的電子郵件。"
+    , scanRecursivelyLabel = "遞迴掃描資料夾"
+    , schedule = "排程"
+    , scheduleClickForHelp = "點擊這裡查看說明"
+    , scheduleInfo =
+        "指定此任務的執行頻率與時間。"
+            ++ "星期請使用英文 3 字母縮寫。每個部分可填單一值、"
+            ++ "清單（例如 1,2,3）、範圍（例如 1..3）或 '*'（表示全部），"
+            ++ "皆可接受。"
+    , connectionMissing = "尚未設定電子郵件連線。請前往電子郵件設定新增。"
+    , noProcessingFolders = "未提供處理資料夾。"
+    , invalidCalEvent = "行事曆事件無效。"
+    , attachmentsOnlyLabel = "僅匯入電子郵件附件"
+    , attachmentsOnlyInfo = "捨棄電子郵件內文，僅匯入附件。"
+    , save = "儲存"
+    , saveNewTitle = "儲存新任務"
+    , updateTitle = "更新任務"
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Page.DefaultDashboard exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Basics
 
@@ -85,4 +85,17 @@ pt =
     , summaryName = "Resumo"
     , dueInDays = \n -> "Vence em " ++ String.fromInt n ++ " dias"
     , newDocsName = "Novos documentos"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , default = "預設"
+    , welcomeName = "歡迎訊息"
+    , welcomeTitle = "# 歡迎使用 Docspell"
+    , welcomeBody = "Docspell 協助您整理文件。"
+    , summaryName = "摘要"
+    , dueInDays = \n -> "將於 " ++ String.fromInt n ++ " 天後到期"
+    , newDocsName = "新文件"
     }

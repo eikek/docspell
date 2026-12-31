@@ -12,6 +12,7 @@ module Messages.Comp.Dropzone exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -76,4 +77,15 @@ pt =
     , selectInfo =
         "Escolha arquivos de documento (pdf, docx, txt, html, …). Arquivos (zip e eml) serão extraídos."
             ++ "Archives (zip and eml) are extracted."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , dropFilesHere = "將檔案拖放到這裡"
+    , or = "或"
+    , selectInfo =
+        "選擇文件檔案（pdf、docx、txt、html 等）。"
+            ++ "壓縮檔（zip 與 eml）會被解壓縮。"
     }

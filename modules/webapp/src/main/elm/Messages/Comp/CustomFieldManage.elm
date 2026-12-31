@@ -12,6 +12,7 @@ module Messages.Comp.CustomFieldManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -76,4 +77,14 @@ pt tz =
     , fieldTable = Messages.Comp.CustomFieldTable.pt tz
     , addCustomField = "Adicionar campo personalizado"
     , newCustomField = "Novo campo personalizado"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , fieldForm = Messages.Comp.CustomFieldForm.zh
+    , fieldTable = Messages.Comp.CustomFieldTable.zh tz
+    , addCustomField = "新增自訂欄位"
+    , newCustomField = "新增自訂欄位"
     }

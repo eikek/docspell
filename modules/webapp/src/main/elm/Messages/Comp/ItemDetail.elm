@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -289,4 +290,47 @@ pt tz =
     , relatedItems = "Itens vinculados"
     , runAddonLabel = "Executar complemento"
     , runAddonTitle = "Executar um complemento neste item"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { addFilesForm = Messages.Comp.ItemDetail.AddFilesForm.zh
+    , itemInfoHeader = Messages.Comp.ItemDetail.ItemInfoHeader.zh tz
+    , singleAttachment = Messages.Comp.ItemDetail.SingleAttachment.zh tz
+    , sentMails = Messages.Comp.SentMails.zh tz
+    , notes = Messages.Comp.ItemDetail.Notes.zh
+    , itemMail = Messages.Comp.ItemMail.zh
+    , detailEdit = Messages.Comp.DetailEdit.zh
+    , confirmModal = Messages.Comp.ItemDetail.ConfirmModal.zh
+    , itemLinkForm = Messages.Comp.ItemLinkForm.zh tz
+    , runAddonForm = Messages.Comp.ItemDetail.RunAddonForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , key = "金鑰"
+    , backToSearchResults = "返回搜尋結果"
+    , previousItem = "上一份文件"
+    , nextItem = "下一份文件"
+    , sendMail = "傳送郵件"
+    , addMoreFiles = "為此文件新增更多檔案"
+    , confirmItemMetadata = "確認中繼資料"
+    , confirm = "確認"
+    , unconfirmItemMetadata = "取消確認文件中繼資料"
+    , reprocessItem = "重新處理此文件"
+    , deleteThisItem = "刪除此文件"
+    , undeleteThisItem = "還原此文件"
+    , sentEmails = "已寄出的電子郵件"
+    , sendThisItemViaEmail = "透過電子郵件傳送此文件"
+    , itemId = "文件 ID"
+    , createdOn = "建立於"
+    , lastUpdateOn = "最後更新於"
+    , sendingMailNow = "正在傳送電子郵件…"
+    , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Chinese tz
+    , mailSendSuccessful = "郵件已寄出。"
+    , showQrCode = "以 QR Code 顯示 URL"
+    , close = "關閉"
+    , selectItem = "選取此文件"
+    , deselectItem = "取消選取此文件"
+    , relatedItems = "已連結的文件"
+    , runAddonLabel = "執行附加元件"
+    , runAddonTitle = "在此文件上執行附加元件"
     }

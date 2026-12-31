@@ -12,6 +12,7 @@ module Messages.Comp.PersonManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -101,4 +102,18 @@ pt =
     , reallyDeletePerson = "Realmente excluir esta pessoa?"
     , deleteThisPerson = "Excluir esta pessoa"
     , correctFormErrors = "Por favor, corrija os erros no formulário."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , personForm = Messages.Comp.PersonForm.zh
+    , personTable = Messages.Comp.PersonTable.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , newPerson = "新增人員"
+    , createNewPerson = "建立新人員"
+    , reallyDeletePerson = "確定要刪除此人員嗎？"
+    , deleteThisPerson = "刪除此人員"
+    , correctFormErrors = "請修正表單中的錯誤。"
     }

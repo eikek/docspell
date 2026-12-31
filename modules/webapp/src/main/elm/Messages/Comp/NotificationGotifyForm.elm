@@ -12,6 +12,7 @@ module Messages.Comp.NotificationGotifyForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -73,4 +74,14 @@ pt =
     , appKey = "Chave do App"
     , priority = "Prioridade"
     , priorityInfo = "Um número que indica a importância de uma mensagem e controla o comportamento das notificações. Quanto maior, mais importante."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , gotifyUrl = "Gotify URL"
+    , appKey = "應用程式金鑰"
+    , priority = "優先順序"
+    , priorityInfo = "表示訊息重要程度的數字，用於控制通知行為。數字越大越重要。"
     }

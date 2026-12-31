@@ -12,6 +12,7 @@ module Messages.Comp.ExpandCollapse exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 
@@ -53,4 +54,11 @@ pt : Texts
 pt =
     { showMoreLabel = "Mostrar mais …"
     , showLessLabel = "Mostrar menos …"
+    }
+
+
+zh : Texts
+zh =
+    { showMoreLabel = "顯示更多 …"
+    , showLessLabel = "顯示較少 …"
     }

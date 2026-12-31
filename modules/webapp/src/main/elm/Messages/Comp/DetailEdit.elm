@@ -12,6 +12,7 @@ module Messages.Comp.DetailEdit exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -134,4 +135,23 @@ pt =
     , addOrgHeader = "Adicionar organização"
     , addEquipmentHeader = "Adicionar equipamento"
     , addCustomFieldHeader = "Adicionar campo personalizado"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , tagForm = Messages.Comp.TagForm.zh
+    , personForm = Messages.Comp.PersonForm.zh
+    , orgForm = Messages.Comp.OrgForm.zh
+    , equipmentForm = Messages.Comp.EquipmentForm.zh
+    , customFieldForm = Messages.Comp.CustomFieldForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , submitSuccessful = "儲存成功。"
+    , missingRequiredFields = "請填寫必填欄位。"
+    , addTagHeader = "新增標籤"
+    , addPersonHeader = "新增人員"
+    , addOrgHeader = "新增組織"
+    , addEquipmentHeader = "新增設備"
+    , addCustomFieldHeader = "新增自訂欄位"
     }

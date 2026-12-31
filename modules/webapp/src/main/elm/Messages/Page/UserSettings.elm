@@ -12,6 +12,7 @@ module Messages.Page.UserSettings exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -367,4 +368,65 @@ deve ser criado previamente.
     , periodicQueryInfoText = "Você pode definir uma consulta personalizada que é executada periodicamente."
     , channels = "Canais de notificação"
     , channelInfoText = "Os canais são usados para enviar mensagens de notificação."
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , changePasswordForm = Messages.Comp.ChangePasswordForm.zh
+    , uiSettingsManage = Messages.Comp.UiSettingsManage.zh
+    , emailSettingsManage = Messages.Comp.EmailSettingsManage.zh
+    , imapSettingsManage = Messages.Comp.ImapSettingsManage.zh
+    , notificationManage = Messages.Comp.DueItemsTaskManage.zh tz
+    , scanMailboxManage = Messages.Comp.ScanMailboxManage.zh tz
+    , notificationHookManage = Messages.Comp.NotificationHookManage.zh
+    , periodicQueryTask = Messages.Comp.PeriodicQueryTaskManage.zh tz
+    , channelManage = Messages.Comp.NotificationChannelManage.zh
+    , otpSetup = Messages.Comp.OtpSetup.zh tz
+    , userSettings = "使用者設定"
+    , uiSettings = "介面設定"
+    , notifications = "通知"
+    , scanMailbox = "掃描信箱"
+    , emailSettingSmtp = "電子郵件設定（SMTP）"
+    , emailSettingImap = "電子郵件設定（IMAP）"
+    , changePassword = "變更密碼"
+    , channelSettings = "通知管道"
+    , uiSettingsInfo =
+        "這些設定僅影響網頁介面。設定可儲存至群組或您的個人使用者。當兩者皆存在時，以個人設定優先。"
+    , scanMailboxInfo1 =
+        "Docspell 可掃描您信箱中的資料夾以匯入郵件。"
+            ++ "您需要在"
+            ++ "電子郵件（IMAP）設定中提供連線。"
+    , scanMailboxInfo2 =
+        """
+            Docspell 會逐一檢查所有已設定的資料夾，匯入
+            符合搜尋條件的郵件。若郵件已在先前執行時匯入，
+            且對應文件仍然存在，則會略過該郵件。將郵件提交
+            至 Docspell 後，您可以選擇將它移至其他資料夾、
+            刪除它，或就讓它留在原處。若選擇留在原處，
+            應調整排程，避免再次讀取相同的郵件。"""
+    , otpMenu = "雙重驗證"
+    , dueItems = "到期文件查詢"
+    , notificationInfoText = """
+
+Docspell 可在各種事件發生時傳送通知訊息。您可以
+選擇以下管道傳送訊息：
+[Matrix](https://matrix.org)、[Gotify](https://gotify.net) 或電子郵件。
+最後，您也可以傳送一般的 HTTP 請求，並在內容中
+附帶事件詳細資料。
+
+此外，您可以設定定期執行的查詢，
+結果將以通知訊息傳送。
+
+通知設定至少需要一個通訊管道，
+且必須事先建立。
+
+"""
+    , webhookInfoText = """Webhook 會在 Docspell 發生特定事件時執行 HTTP 請求。
+"""
+    , dueItemsInfoText = """當您的文件到期日接近時，Docspell 可通知您。"""
+    , periodicQueryInfoText = "您可以定義定期執行的自訂查詢。"
+    , channels = "通知管道"
+    , channelInfoText = "管道用於傳送通知訊息。"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.ChangePasswordForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -111,4 +112,20 @@ pt =
     , passwordMismatch = "As senhas não coincidem."
     , fillRequiredFields = "Por favor, preencha os campos obrigatórios."
     , passwordChangeSuccessful = "A senha foi alterada."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , currentPassword = "目前密碼"
+    , newPassword = "新密碼"
+    , repeatPassword = "新密碼（再次輸入）"
+    , currentPasswordPlaceholder = "密碼"
+    , newPasswordPlaceholder = "密碼"
+    , repeatPasswordPlaceholder = "密碼"
+    , passwordMismatch = "密碼不一致。"
+    , fillRequiredFields = "請填寫必填欄位。"
+    , passwordChangeSuccessful = "密碼已變更。"
     }

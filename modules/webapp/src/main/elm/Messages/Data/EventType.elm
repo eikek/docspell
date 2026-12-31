@@ -12,6 +12,7 @@ module Messages.Data.EventType exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.EventType exposing (EventType(..))
@@ -165,4 +166,33 @@ pt et =
         JobDone ->
             { name = "Tarefa concluída"
             , info = "Sempre que uma nova tarefa for concluída"
+            }
+
+
+zh : EventType -> Texts
+zh et =
+    case et of
+        TagsChanged ->
+            { name = "標籤已變更"
+            , info = "每當文件上的標籤被新增或移除時"
+            }
+
+        SetFieldValue ->
+            { name = "設定欄位值"
+            , info = "每當自訂欄位被設定為某個值時"
+            }
+
+        DeleteFieldValue ->
+            { name = "刪除欄位值"
+            , info = "每當自訂欄位被移除時"
+            }
+
+        JobSubmitted ->
+            { name = "工作已提交"
+            , info = "每當新工作被提交時"
+            }
+
+        JobDone ->
+            { name = "工作完成"
+            , info = "每當新工作完成時"
             }

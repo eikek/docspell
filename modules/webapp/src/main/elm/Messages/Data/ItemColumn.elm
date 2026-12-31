@@ -6,7 +6,7 @@
 
 
 module Messages.Data.ItemColumn exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.ItemColumn exposing (ItemColumn(..))
 
@@ -276,6 +276,59 @@ pt =
 
                 DueDateLong ->
                     headerName col ++ " (longo)"
+
+                _ ->
+                    headerName col
+    }
+
+
+zh : Texts
+zh =
+    let
+        headerName col =
+            case col of
+                Name ->
+                    "名稱"
+
+                DateLong ->
+                    "日期"
+
+                DateShort ->
+                    "日期"
+
+                DueDateLong ->
+                    "到期日"
+
+                DueDateShort ->
+                    "到期日"
+
+                Folder ->
+                    "資料夾"
+
+                Correspondent ->
+                    "往來對象"
+
+                Concerning ->
+                    "相關對象"
+
+                Tags ->
+                    "標籤"
+    in
+    { header = headerName
+    , label =
+        \col ->
+            case col of
+                DateShort ->
+                    headerName col ++ "（簡短）"
+
+                DateLong ->
+                    headerName col ++ "（完整）"
+
+                DueDateShort ->
+                    headerName col ++ "（簡短）"
+
+                DueDateLong ->
+                    headerName col ++ "（完整）"
 
                 _ ->
                     headerName col

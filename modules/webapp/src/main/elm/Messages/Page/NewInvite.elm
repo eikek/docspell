@@ -12,6 +12,7 @@ module Messages.Page.NewInvite exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -150,4 +151,27 @@ criar uma chave para cada pessoa que desejar convidar.
 
 A criação de um convite exige o fornecimento da senha
 da configuração."""
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , createNewInvitations = "建立新邀請"
+    , invitationKey = "邀請金鑰"
+    , password = "密碼"
+    , reset = "重設"
+    , newInvitationCreated = "新邀請已建立。"
+    , inviteInfo =
+        """
+註冊 Docspell 需要邀請。您可以在這裡
+建立邀請，並傳送給朋友，讓他們
+註冊 Docspell。
+
+每個邀請僅能使用一次。您需要為每位
+想邀請的人各建立一組金鑰。
+
+建立邀請需要提供設定中的密碼。
+"""
     }

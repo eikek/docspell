@@ -11,6 +11,7 @@ module Messages.Data.Color exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Color exposing (Color(..))
@@ -229,3 +230,46 @@ pt color =
 
         Black ->
             "Preto"
+
+
+zh : Color -> String
+zh color =
+    case color of
+        Red ->
+            "紅色"
+
+        Orange ->
+            "橙色"
+
+        Yellow ->
+            "黃色"
+
+        Olive ->
+            "橄欖綠"
+
+        Green ->
+            "綠色"
+
+        Teal ->
+            "藍綠色"
+
+        Blue ->
+            "藍色"
+
+        Violet ->
+            "紫羅蘭色"
+
+        Purple ->
+            "紫色"
+
+        Pink ->
+            "粉紅色"
+
+        Brown ->
+            "棕色"
+
+        Grey ->
+            "灰色"
+
+        Black ->
+            "黑色"

@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.ItemLinkForm exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.Direction exposing (Direction)
 import Data.TimeZone exposing (TimeZone)
@@ -74,4 +74,14 @@ pt tz =
     , directionLabel = Messages.Data.Direction.pt
     , itemSearchInput = Messages.Comp.ItemSearchInput.pt
     , httpError = Messages.Comp.HttpError.pt
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { dateFormatLong = DF.formatDateLong Chinese tz
+    , dateFormatShort = DF.formatDateShort Chinese tz
+    , directionLabel = Messages.Data.Direction.zh
+    , itemSearchInput = Messages.Comp.ItemSearchInput.zh
+    , httpError = Messages.Comp.HttpError.zh
     }

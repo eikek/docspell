@@ -12,6 +12,7 @@ module Messages.Comp.PublishItems exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -159,4 +160,27 @@ pt tz =
     , correctFormErrors = "Corrija os erros no formulário."
     , doneLabel = "Concluir"
     , sendViaMail = "Enviar por E-mail"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , shareForm = Messages.Comp.ShareForm.zh
+    , shareView = Messages.Comp.ShareView.zh tz
+    , shareMail = Messages.Comp.ShareMail.zh
+    , title = "發布文件"
+    , infoText = "發布文件會建立一個難以猜測的連結，任何人都可透過它檢視所選文件。此連結無法被猜出，但屬於公開連結！它會在一段時間內有效，也可再以密碼保護。"
+    , formatDateLong = Messages.DateFormat.formatDateLong Messages.UiLanguage.Chinese tz
+    , formatDateShort = Messages.DateFormat.formatDateShort Messages.UiLanguage.Chinese tz
+    , submitPublish = "發布"
+    , submitPublishTitle = "立即發布文件"
+    , cancelPublish = "取消"
+    , cancelPublishTitle = "返回選取檢視"
+    , publishSuccessful = "文件發布成功"
+    , publishInProcess = "正在發布文件 …"
+    , correctFormErrors = "請修正表單中的錯誤。"
+    , doneLabel = "完成"
+    , sendViaMail = "透過電子郵件傳送"
     }

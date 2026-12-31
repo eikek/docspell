@@ -12,6 +12,7 @@ module Messages.Comp.EmailSettingsManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -101,4 +102,18 @@ pt =
     , reallyDeleteConnection = "Realmente excluir esta conexão?"
     , deleteThisEntry = "Excluir esta conexão"
     , fillRequiredFields = "Por favor, preencha os campos obrigatórios."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , settingsForm = Messages.Comp.EmailSettingsForm.zh
+    , settingsTable = Messages.Comp.EmailSettingsTable.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , newSettings = "新增連線"
+    , addNewSmtpSettings = "新增 SMTP 設定"
+    , reallyDeleteConnection = "確定要刪除此連線嗎？"
+    , deleteThisEntry = "刪除此連線"
+    , fillRequiredFields = "請填寫必填欄位。"
     }

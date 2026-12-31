@@ -12,6 +12,7 @@ module Messages.Comp.PeriodicQueryTaskForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -220,4 +221,38 @@ pt tz =
     , messageContentLabel = "Início da mensagem"
     , messageContentInfo = "Insira o texto que será adicionado ao início da mensagem gerada."
     , messageContentPlaceholder = "Olá, aqui é o Docspell informando sobre novos itens …"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , calEventInput = Messages.Comp.CalEventInput.zh tz
+    , channelForm = Messages.Comp.ChannelForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , bookmarkDropdown = Messages.Comp.BookmarkDropdown.zh
+    , channelRef = Messages.Comp.ChannelRefInput.zh
+    , reallyDeleteTask = "確定要刪除此通知任務嗎？"
+    , startOnce = "立即執行一次"
+    , startTaskNow = "立即開始此任務"
+    , deleteThisTask = "刪除此任務"
+    , enableDisable = "啟用或停用此任務。"
+    , summary = "摘要"
+    , summaryInfo = "易讀的名稱，僅供顯示"
+    , schedule = "排程"
+    , scheduleClickForHelp = "點擊這裡查看說明"
+    , scheduleInfo =
+        "指定此任務的執行頻率與時間。"
+            ++ "星期請使用英文 3 字母縮寫。每個部分可填單一值、"
+            ++ "清單（例如 1,2,3）、範圍（例如 1..3）或 '*'（表示全部），"
+            ++ "皆可接受。"
+    , invalidCalEvent = "行事曆事件無效。"
+    , queryLabel = "查詢"
+    , channelRequired = "必須提供有效的管道。"
+    , queryStringRequired = "必須提供查詢字串及／或書籤"
+    , channelHeader = "管道"
+    , messageContentTitle = "自訂訊息"
+    , messageContentLabel = "訊息開頭"
+    , messageContentInfo = "插入要加在產生訊息開頭的文字。"
+    , messageContentPlaceholder = "您好，這是 Docspell 通知您有新文件 …"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.ItemMerge exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -78,4 +79,14 @@ pt tz =
     , formatDateLong = Messages.DateFormat.formatDateLong Messages.UiLanguage.Portuguese tz
     , formatDateShort = Messages.DateFormat.formatDateShort Messages.UiLanguage.Portuguese tz
     , cancelView = "Cancelar"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , formatDateLong = Messages.DateFormat.formatDateLong Messages.UiLanguage.Chinese tz
+    , formatDateShort = Messages.DateFormat.formatDateShort Messages.UiLanguage.Chinese tz
+    , cancelView = "取消"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.ItemMail exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -129,4 +130,23 @@ pt =
     , sendLabel = "Enviar"
     , moreRecipients = "Mais…"
     , lessRecipients = "Menos…"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , selectConnection = "選擇連線…"
+    , sendVia = "傳送方式"
+    , recipients = "收件者"
+    , ccRecipients = "副本"
+    , bccRecipients = "密件副本"
+    , subject = "主旨"
+    , body = "內容"
+    , includeAllAttachments = "包含文件的所有附件"
+    , connectionMissing = "尚未設定電子郵件連線。請前往使用者設定新增。"
+    , sendLabel = "傳送"
+    , moreRecipients = "更多…"
+    , lessRecipients = "較少…"
     }

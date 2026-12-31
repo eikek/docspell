@@ -12,6 +12,7 @@ module Messages.Comp.AddonArchiveManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -119,4 +120,21 @@ pt =
     , installNow = "Instalar addon"
     , updateNow = "Atualizar addon"
     , description = "Descrição"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , addonArchiveTable = Messages.Comp.AddonArchiveTable.zh
+    , addonArchiveForm = Messages.Comp.AddonArchiveForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , newAddonArchive = "新增附加元件"
+    , reallyDeleteAddonArchive = "確定要刪除此附加元件嗎？"
+    , createNewAddonArchive = "安裝新附加元件"
+    , deleteThisAddonArchive = "刪除此附加元件"
+    , correctFormErrors = "請修正表單中的錯誤。"
+    , installNow = "安裝附加元件"
+    , updateNow = "更新附加元件"
+    , description = "說明"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.NotificationMatrixForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -67,4 +68,13 @@ pt =
     , homeServer = "URL do homeserver"
     , roomId = "ID da sala"
     , accessKey = "Token de acesso"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , homeServer = "Homeserver URL"
+    , roomId = "聊天室 ID"
+    , accessKey = "存取權杖"
     }

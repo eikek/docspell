@@ -6,7 +6,7 @@
 
 
 module Messages.Data.AccountScope exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.AccountScope exposing (AccountScope)
 
@@ -38,3 +38,8 @@ ja =
 pt : Texts
 pt =
     Data.AccountScope.fold "Pessoal" "Coletivo"
+
+
+zh : Texts
+zh =
+    Data.AccountScope.fold "個人" "群組"

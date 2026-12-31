@@ -12,6 +12,7 @@ module Messages.Page.Search exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -387,4 +388,65 @@ pt tz =
     , linkItemsHeader = "Vincular itens"
     , downloadAll = "Baixar tudo"
     , downloadAllQueryNeeded = "Aplique um critério para reduzir o que baixar."
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , itemCardList = Messages.Comp.ItemCardList.zh tz
+    , searchStatsView = Messages.Comp.SearchStatsView.zh
+    , sideMenu = Messages.Page.SearchSideMenu.zh
+    , itemMerge = Messages.Comp.ItemMerge.zh tz
+    , publishItems = Messages.Comp.PublishItems.zh tz
+    , bookmarkManage = Messages.Comp.BookmarkQueryManage.zh
+    , downloadAllComp = Messages.Comp.DownloadAll.zh
+    , contentSearch = "內容搜尋…"
+    , searchInNames = "依名稱搜尋…"
+    , selectModeTitle = "選取模式"
+    , fullHeightPreviewTitle = "全高預覽"
+    , fullWidthPreviewTitle = "全寬預覽"
+    , powerSearchPlaceholder = "搜尋查詢 …"
+    , reallyReprocessQuestion = "確定要重新處理所有已選文件嗎？未確認文件的中繼資料可能會變更。"
+    , reallyDeleteQuestion = "確定要刪除所有已選文件嗎？"
+    , reallyRestoreQuestion = "確定要還原所有已選文件嗎？"
+    , editSelectedItems = \n -> "編輯 " ++ String.fromInt n ++ " 份已選文件"
+    , reprocessSelectedItems = \n -> "重新處理 " ++ String.fromInt n ++ " 份已選文件"
+    , deleteSelectedItems = \n -> "刪除 " ++ String.fromInt n ++ " 份已選文件"
+    , undeleteSelectedItems = \n -> "還原 " ++ String.fromInt n ++ " 份已選文件"
+    , selectAllVisible = "選取所有可見項目"
+    , selectNone = "取消全選"
+    , resetSearchForm = "重設搜尋表單"
+    , exitSelectMode = "離開選取模式"
+    , mergeItemsTitle = \n -> "合併 " ++ String.fromInt n ++ " 份已選文件"
+    , publishItemsTitle = \n -> "發布 " ++ String.fromInt n ++ " 份已選文件"
+    , publishCurrentQueryTitle = "發布目前結果"
+    , shareResults = "分享結果"
+    , nothingSelectedToShare = "無法分享全部內容，您需要套用一些條件。"
+    , loadMore = "載入更多…"
+    , thatsAll = "已顯示全部"
+    , showItemGroups = "依月份分組"
+    , listView = "清單檢視"
+    , tileView = "圖磚檢視"
+    , expandCollapseRows = "展開／收合全部"
+    , bookmarkQuery = "將查詢加入書籤"
+    , nothingToBookmark = "未選取任何項目可加入書籤"
+    , submitMerge = "合併"
+    , mergeInfoText = "合併文件時，清單中的第一份文件為目標文件。其他文件的中繼資料會複製到目標文件。若屬性為單一值（例如往來對象），僅在目標尚未設定時才會寫入。標籤、自訂欄位與附件會被加入。文件可透過拖放重新排序。"
+    , mergeDeleteWarn = "請注意，合併成功後，除第一份外的所有文件都會被刪除！"
+    , submitMergeTitle = "立即合併文件"
+    , cancelMergeTitle = "返回選取檢視"
+    , mergeSuccessful = "文件合併成功"
+    , mergeInProcess = "正在合併文件 …"
+    , linkItemsTitle = \n -> "連結 " ++ String.fromInt n ++ " 份文件"
+    , linkItemsMessage = "清單中至少需要 2 份文件。第一份為目標文件，其餘文件會加入其相關文件清單。"
+    , submitLinkItems = "連結"
+    , submitLinkItemsTitle = ""
+    , cancelLinkItemsTitle = ""
+    , linkItemsSuccessful = "文件連結成功"
+    , linkItemsInProcess = "正在連結文件 …"
+    , mergeHeader = "合併文件"
+    , linkItemsHeader = "連結文件"
+    , downloadAll = "下載全部"
+    , downloadAllQueryNeeded = "請套用條件以縮小下載範圍。"
     }

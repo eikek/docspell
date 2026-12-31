@@ -12,6 +12,7 @@ module Messages.Page.ManageData exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -137,4 +138,23 @@ pt tz =
     , bookmarks = "Favoritos"
     , addonArchives = "Extensões"
     , addonRunConfigs = "Configurações de execução de extensões"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , tagManage = Messages.Comp.TagManage.zh
+    , equipmentManage = Messages.Comp.EquipmentManage.zh
+    , orgManage = Messages.Comp.OrgManage.zh
+    , personManage = Messages.Comp.PersonManage.zh
+    , folderManage = Messages.Comp.FolderManage.zh tz
+    , customFieldManage = Messages.Comp.CustomFieldManage.zh tz
+    , bookmarkManage = Messages.Comp.BookmarkManage.zh
+    , addonArchiveManage = Messages.Comp.AddonArchiveManage.zh
+    , addonRunConfigManage = Messages.Comp.AddonRunConfigManage.zh tz
+    , manageData = "管理資料"
+    , bookmarks = "書籤"
+    , addonArchives = "附加元件"
+    , addonRunConfigs = "附加元件執行設定"
     }

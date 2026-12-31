@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail.ConfirmModal exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -163,4 +164,32 @@ pt =
         "Deseja realmente mover este item para a lixeira? Ele poderá ser restaurado por algum tempo."
     , confirmDeleteFile = "Deseja realmente excluir este arquivo?"
     , confirmDeleteAllFiles = "Deseja realmente excluir estes arquivos?"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , confirmReprocessItem =
+        \state ->
+            if state == "created" then
+                "重新處理此文件可能會變更其中繼資料，"
+                    ++ "因為它尚未確認。要繼續嗎？"
+
+            else
+                "重新處理此文件不會變更其中繼資料，"
+                    ++ "因為它已確認。要繼續嗎？"
+    , confirmReprocessFile =
+        \state ->
+            if state == "created" then
+                "重新處理此檔案可能會變更此文件的"
+                    ++ "中繼資料，因為它尚未確認。要繼續嗎？"
+
+            else
+                "重新處理此檔案不會變更此文件的"
+                    ++ "中繼資料，因為它已確認。要繼續嗎？"
+    , confirmDeleteItem =
+        "確定要將此文件移到垃圾桶嗎？一段時間內仍可從垃圾桶還原。"
+    , confirmDeleteFile = "確定要刪除此檔案嗎？"
+    , confirmDeleteAllFiles = "確定要刪除這些檔案嗎？"
     }

@@ -11,6 +11,7 @@ module Messages.Comp.PeriodicQueryTaskList exposing
     , gb
     , ja
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -63,4 +64,14 @@ pt =
     , summary = "Resumo"
     , schedule = "Agendamento"
     , connection = "Canal"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , channelType = Messages.Data.ChannelType.zh
+    , summary = "摘要"
+    , schedule = "排程"
+    , connection = "管道"
     }

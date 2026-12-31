@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.UploadForm exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.Language exposing (Language)
 import Messages.Basics
@@ -269,4 +269,49 @@ pt =
     , flattenArchives = "Extrair o conteúdo do arquivo zip em itens separados, em vez de criar um único item com vários anexos."
     , priority = "Prioridade"
     , priorityInfo = "A prioridade utilizada pelo agendador ao processar arquivos enviados."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , dropzone = Messages.Comp.Dropzone.zh
+    , reset = "重設"
+    , allFilesOneItem = "所有檔案合併為一份文件"
+    , skipExistingFiles = "略過 Docspell 中已存在的檔案"
+    , processFiles = "處理檔案"
+    , processFilesInfo =
+        "若未勾選，檔案將儲存為文件，但不進行轉換、OCR 或分析。"
+            ++ "附加元件仍會執行，除非在下方停用。之後可從文件中開始處理檔案。"
+    , runAddons = "執行附加元件"
+    , runAddonsInfo =
+        "上傳後執行 final-process-item 附加元件。附加元件可使用上傳的自訂資料。"
+            ++ "與「處理檔案」一同取消勾選，即可進行完全不處理、僅儲存的上傳。"
+    , language = "語言"
+    , languageInfo =
+        "用於文字擷取與分析。若未在此指定，將使用群組的"
+            ++ "預設語言。"
+    , uploadErrorMessage = "上傳部分檔案時發生錯誤。"
+    , successBox =
+        { allFilesUploaded = "所有檔案皆已上傳"
+        , line1 =
+            "您的檔案已成功上傳。"
+                ++ "現在正在處理中。請查看"
+        , itemsPage = "文件頁面"
+        , line2 = "，檔案稍後會出現在那裡。或前往"
+        , processingPage = "處理頁面"
+        , line3 = "以檢視目前的處理狀態。"
+        , storeOnlyLine1 =
+            "您的檔案已成功上傳並儲存，未經處理。請查看"
+        , storeOnlyLine2 = "，檔案已在那裡可供使用。"
+        , storeOnlyLine3 = ""
+        , resetLine1 = " 點擊「"
+        , reset = "重設"
+        , resetLine2 = "」以上傳更多檔案。"
+        }
+    , selectedFiles = "已選檔案"
+    , languageLabel = Messages.Data.Language.zh
+    , flattenArchives = "將 ZIP 檔案內容解壓為多份獨立文件，而非一份包含多個附件的文件。"
+    , priority = "優先順序"
+    , priorityInfo = "排程器處理上傳檔案時使用的優先順序。"
     }

@@ -12,6 +12,7 @@ module Messages.App exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 
@@ -113,4 +114,21 @@ pt =
     , help = "Ajuda"
     , newItemsArrived = "Novos itens chegaram!"
     , dashboard = "Painel"
+    }
+
+
+zh : Texts
+zh =
+    { collectiveProfile = "群組資料"
+    , userProfile = "使用者資料"
+    , lightDark = "淺色／深色"
+    , logout = "登出"
+    , items = "文件"
+    , manageData = "管理資料"
+    , uploadFiles = "上傳檔案"
+    , processingQueue = "處理佇列"
+    , newInvites = "新增邀請"
+    , help = "說明"
+    , newItemsArrived = "有新文件送達！"
+    , dashboard = "儀表板"
     }

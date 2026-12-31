@@ -6,7 +6,7 @@
 
 
 module Messages.Page.Dashboard exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Data.TimeZone exposing (TimeZone)
 import Messages.Basics
@@ -209,4 +209,35 @@ pt tz =
     , editDashboard = "Editar painel"
     , dashboards = "Painéis"
     , predefinedMessage = "Este painel é pré-definido e não pode ser excluído. Ele será substituído pelo primeiro que você salvar."
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , bookmarkChooser = Messages.Comp.BookmarkChooser.zh
+    , notificationHookManage = Messages.Comp.NotificationHookManage.zh
+    , periodicQueryManage = Messages.Comp.PeriodicQueryTaskManage.zh tz
+    , sourceManage = Messages.Comp.SourceManage.zh
+    , shareManage = Messages.Comp.ShareManage.zh tz
+    , organizationManage = Messages.Comp.OrgManage.zh
+    , personManage = Messages.Comp.PersonManage.zh
+    , equipManage = Messages.Comp.EquipmentManage.zh
+    , tagManage = Messages.Comp.TagManage.zh
+    , folderManage = Messages.Comp.FolderManage.zh tz
+    , uploadForm = Messages.Comp.UploadForm.zh
+    , dashboard = Messages.Comp.DashboardView.zh tz
+    , dashboardManage = Messages.Comp.DashboardManage.zh
+    , defaultDashboard = Messages.Page.DefaultDashboard.zh
+    , accountScope = Messages.Data.AccountScope.zh
+    , manage = "管理"
+    , dashboardLink = "儀表板"
+    , bookmarks = "書籤"
+    , misc = "其他"
+    , settings = "設定"
+    , documentation = "文件說明"
+    , uploadFiles = "上傳文件"
+    , editDashboard = "編輯儀表板"
+    , dashboards = "儀表板"
+    , predefinedMessage = "此儀表板為預先定義，無法刪除。當您儲存第一個儀表板時，它將被取代。"
     }

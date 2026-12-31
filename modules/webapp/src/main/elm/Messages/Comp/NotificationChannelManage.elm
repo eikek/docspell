@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.NotificationChannelManage exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Http
 import Messages.Basics
@@ -150,4 +150,27 @@ pt =
     , updateChannel = "Atualizar canal"
     , deleteThisChannel = "Excluir este canal"
     , reallyDeleteChannel = "Deseja realmente excluir este canal?"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , notificationForm = Messages.Comp.ChannelForm.zh
+    , notificationTable = Messages.Comp.NotificationChannelTable.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , channelType = Messages.Data.ChannelType.zh
+    , newChannel = "新增管道"
+    , channelCreated = "管道已建立"
+    , channelUpdated = "管道已更新"
+    , channelDeleted = "管道已刪除"
+    , formInvalid = "請填寫所有必填欄位"
+    , integrate = "整合"
+    , intoDocspell = "至 Docspell"
+    , postRequestInfo = "Docspell 將傳送附帶 JSON 內容的 POST 請求。"
+    , notifyEmailInfo = "透過電子郵件接收通知。"
+    , addChannel = "新增管道"
+    , updateChannel = "更新管道"
+    , deleteThisChannel = "刪除此管道"
+    , reallyDeleteChannel = "確定要刪除此管道嗎？"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.ShareManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -170,4 +171,29 @@ pt tz =
     , sendViaMail = "Enviar por e-mail"
     , notOwnerInfo = "Apenas o usuário que criou este compartilhamento pode editar suas propriedades."
     , showOwningSharesOnly = "Mostrar apenas meus compartilhamentos"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , shareTable = Messages.Comp.ShareTable.zh tz
+    , shareForm = Messages.Comp.ShareForm.zh
+    , shareView = Messages.Comp.ShareView.zh tz
+    , shareMail = Messages.Comp.ShareMail.zh
+    , newShare = "新增分享"
+    , copyToClipboard = "複製到剪貼簿"
+    , openInNewTab = "在新分頁／視窗開啟"
+    , publicUrl = "公開 URL"
+    , reallyDeleteShare = "確定要刪除此分享嗎？"
+    , createNewShare = "建立新分享"
+    , deleteThisShare = "刪除此分享"
+    , errorGeneratingQR = "產生 QR Code 時發生錯誤"
+    , correctFormErrors = "請修正表單中的錯誤。"
+    , noName = "無名稱"
+    , shareInformation = "分享資訊"
+    , sendViaMail = "透過電子郵件傳送"
+    , notOwnerInfo = "僅建立此分享的使用者可編輯其屬性。"
+    , showOwningSharesOnly = "僅顯示我的分享"
     }

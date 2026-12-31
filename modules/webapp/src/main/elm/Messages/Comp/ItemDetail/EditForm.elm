@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail.EditForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.Direction exposing (Direction)
@@ -164,4 +165,28 @@ pt tz =
     , noSuggestions = "Nenhuma sugestão"
     , formatDate = DF.formatDateLong Messages.UiLanguage.Portuguese tz
     , direction = Messages.Data.Direction.pt
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { basics = Messages.Basics.zh
+    , customFieldInput = Messages.Comp.CustomFieldMultiInput.zh
+    , tagDropdown = Messages.Comp.TagDropdown.zh
+    , createNewCustomField = "建立新自訂欄位"
+    , chooseDirection = "選擇方向…"
+    , dueDateTab = "到期日"
+    , addNewOrg = "新增組織"
+    , editOrg = "編輯組織"
+    , chooseOrg = "選擇組織"
+    , addNewCorrespondentPerson = "新增往來人員"
+    , editPerson = "編輯人員"
+    , personOrgInfo = "所選人員不屬於所選組織。"
+    , addNewConcerningPerson = "新增相關人員"
+    , addNewEquipment = "新增設備"
+    , editEquipment = "編輯設備"
+    , suggestions = "建議"
+    , noSuggestions = "無建議"
+    , formatDate = DF.formatDateLong Messages.UiLanguage.Chinese tz
+    , direction = Messages.Data.Direction.zh
     }

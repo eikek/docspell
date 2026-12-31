@@ -12,6 +12,7 @@ module Messages.Comp.CalEventInput exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -113,4 +114,20 @@ pt tz =
     , next = "Próxima"
     , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Portuguese tz
     , httpError = Messages.Comp.HttpError.pt
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { weekday = "星期"
+    , year = "年"
+    , month = "月"
+    , day = "日"
+    , hour = "時"
+    , minute = "分"
+    , error = "錯誤"
+    , schedule = "排程"
+    , next = "下一步"
+    , formatDateTime = DF.formatDateTimeLong Messages.UiLanguage.Chinese tz
+    , httpError = Messages.Comp.HttpError.zh
     }

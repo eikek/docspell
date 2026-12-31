@@ -12,6 +12,7 @@ module Messages.Comp.ItemDetail.SingleAttachment exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Data.TimeZone exposing (TimeZone)
@@ -141,4 +142,25 @@ pt tz =
     , exitSelectMode = "Sair do modo de seleção"
     , deleteAttachments = "Excluir anexos"
     , showQrCode = "Exibir URL como código QR"
+    }
+
+
+zh : TimeZone -> Texts
+zh tz =
+    { attachmentMeta = Messages.Comp.AttachmentMeta.zh tz
+    , confirmModal = Messages.Comp.ItemDetail.ConfirmModal.zh
+    , noName = "無名稱"
+    , openFileInNewTab = "在新分頁開啟檔案"
+    , downloadFile = "下載檔案"
+    , renameFile = "重新命名檔案"
+    , downloadOriginalArchiveFile = "下載原始壓縮檔"
+    , originalFile = "原始檔案"
+    , renderPdfByBrowser = "由瀏覽器呈現 PDF"
+    , viewExtractedData = "檢視擷取的資料"
+    , reprocessFile = "重新處理此檔案"
+    , deleteThisFile = "刪除此檔案"
+    , selectModeTitle = "選取模式"
+    , exitSelectMode = "離開選取模式"
+    , deleteAttachments = "刪除附件"
+    , showQrCode = "以 QR Code 顯示 URL"
     }

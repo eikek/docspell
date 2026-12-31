@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.DashboardEdit exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Basics
 import Messages.Comp.BoxEdit
@@ -100,4 +100,19 @@ pt =
     , newBox = "Novo bloco"
     , defaultDashboard = "Dashboard padrão"
     , gap = "Espaçamento"
+    }
+
+
+zh : Texts
+zh =
+    { boxView = Messages.Comp.BoxEdit.zh
+    , boxContent = Messages.Data.BoxContent.zh
+    , basics = Messages.Basics.zh
+    , accountScope = Messages.Data.AccountScope.zh
+    , namePlaceholder = "儀表板名稱"
+    , columns = "欄數"
+    , dashboardBoxes = "儀表板區塊"
+    , newBox = "新增區塊"
+    , defaultDashboard = "預設儀表板"
+    , gap = "間距"
     }

@@ -12,6 +12,7 @@ module Messages.Comp.EquipmentManage exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Http
@@ -101,4 +102,18 @@ pt =
     , reallyDeleteEquipment = "Realmente excluir este equipamento?"
     , deleteThisEquipment = "Excluir este equipamento"
     , correctFormErrors = "Por favor, corrija os erros no formulário."
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , equipmentTable = Messages.Comp.EquipmentTable.zh
+    , equipmentForm = Messages.Comp.EquipmentForm.zh
+    , httpError = Messages.Comp.HttpError.zh
+    , createNewEquipment = "建立新設備"
+    , newEquipment = "新增設備"
+    , reallyDeleteEquipment = "確定要刪除此設備嗎？"
+    , deleteThisEquipment = "刪除此設備"
+    , correctFormErrors = "請修正表單中的錯誤。"
     }

@@ -6,7 +6,7 @@
 
 
 module Messages.Comp.BoxEdit exposing (Texts, de, fr
-    , ja, gb, pt)
+    , ja, gb, pt, zh)
 
 import Messages.Basics
 import Messages.Comp.BoxMessageEdit
@@ -132,4 +132,24 @@ pt =
     , moveToLeft = "Mover para a esquerda"
     , moveToRight = "Mover para a direita"
     , deleteBox = "Excluir caixa"
+    }
+
+
+zh : Texts
+zh =
+    { messageEdit = Messages.Comp.BoxMessageEdit.zh
+    , uploadEdit = Messages.Comp.BoxUploadEdit.zh
+    , queryEdit = Messages.Comp.BoxQueryEdit.zh
+    , statsEdit = Messages.Comp.BoxStatsEdit.zh
+    , boxContent = Messages.Data.BoxContent.zh
+    , basics = Messages.Basics.zh
+    , namePlaceholder = "區塊名稱"
+    , visible = "可見"
+    , decorations = "區塊裝飾"
+    , colspan = "跨欄數"
+    , contentProperties = "內容"
+    , reallyDeleteBox = "確定要刪除此區塊嗎？"
+    , moveToLeft = "向左移動"
+    , moveToRight = "向右移動"
+    , deleteBox = "刪除區塊"
     }

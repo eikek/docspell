@@ -12,6 +12,7 @@ module Messages.Comp.ShareForm exposing
     , ja
     , gb
     , pt
+    , zh
     )
 
 import Messages.Basics
@@ -79,4 +80,15 @@ pt =
     , password = "Senha"
     , publishUntil = "Publicar até"
     , clearPassword = "Remover senha"
+    }
+
+
+zh : Texts
+zh =
+    { basics = Messages.Basics.zh
+    , queryLabel = "查詢"
+    , enabled = "已啟用"
+    , password = "密碼"
+    , publishUntil = "發布至"
+    , clearPassword = "移除密碼"
     }
