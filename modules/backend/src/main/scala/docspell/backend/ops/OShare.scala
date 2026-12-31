@@ -303,7 +303,7 @@ object OShare {
           sq <- findShareQuery(shareId)
           _ <- checkAttachment(sq, AttachId(attachId.id))
           res <- OptionT(
-            itemSearch.findAttachmentPreview(attachId, sq.account)
+            itemSearch.findAttachmentPreview(attachId, sq.account.collectiveId)
           )
         } yield res
 
@@ -311,14 +311,14 @@ object OShare {
         for {
           sq <- findShareQuery(shareId)
           _ <- checkAttachment(sq, AttachId(attachId.id))
-          res <- OptionT(itemSearch.findAttachment(attachId, sq.account))
+          res <- OptionT(itemSearch.findAttachment(attachId, sq.account.collectiveId))
         } yield res
 
       def findItem(itemId: Ident, shareId: Ident): OptionT[F, ItemData] =
         for {
           sq <- findShareQuery(shareId)
           _ <- checkAttachment(sq, Expr.itemIdEq(itemId.id))
-          res <- OptionT(itemSearch.findItem(itemId, sq.account))
+          res <- OptionT(itemSearch.findItem(itemId, sq.account.collectiveId))
         } yield res
 
       /** Check whether the attachment with the given id is in the results of the given

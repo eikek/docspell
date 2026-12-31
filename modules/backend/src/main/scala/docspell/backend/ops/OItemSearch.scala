@@ -18,11 +18,10 @@ import docspell.store.file.FileMetadata
 import docspell.store.queries.{QAttachment, QItem}
 import docspell.store.records._
 
-import doobie.ConnectionIO
 import doobie.implicits._
 
 trait OItemSearch[F[_]] {
-  def findItem(id: Ident, account: AccountInfo): F[Option[ItemData]]
+  def findItem(id: Ident, collective: CollectiveId): F[Option[ItemData]]
 
   def findDeleted(
       collective: CollectiveId,
@@ -30,29 +29,29 @@ trait OItemSearch[F[_]] {
       limit: Int
   ): F[Vector[RItem]]
 
-  def findAttachment(id: Ident, account: AccountInfo): F[Option[AttachmentData[F]]]
+  def findAttachment(id: Ident, collective: CollectiveId): F[Option[AttachmentData[F]]]
 
   def findAttachmentSource(
       id: Ident,
-      account: AccountInfo
+      collective: CollectiveId
   ): F[Option[AttachmentSourceData[F]]]
 
   def findAttachmentArchive(
       id: Ident,
-      account: AccountInfo
+      collective: CollectiveId
   ): F[Option[AttachmentArchiveData[F]]]
 
   def findAttachmentPreview(
       id: Ident,
-      account: AccountInfo
+      collective: CollectiveId
   ): F[Option[AttachmentPreviewData[F]]]
 
   def findItemPreview(
       item: Ident,
-      account: AccountInfo
+      collective: CollectiveId
   ): F[Option[AttachmentPreviewData[F]]]
 
-  def findAttachmentMeta(id: Ident, account: AccountInfo): F[Option[RAttachmentMeta]]
+  def findAttachmentMeta(id: Ident, collective: CollectiveId): F[Option[RAttachmentMeta]]
 
   def findFile(key: FileKey, collective: CollectiveId): F[Option[BinaryData[F]]]
 
@@ -132,9 +131,9 @@ object OItemSearch {
   def apply[F[_]: Async](store: Store[F]): Resource[F, OItemSearch[F]] =
     Resource.pure[F, OItemSearch[F]](new OItemSearch[F] {
 
-      def findItem(id: Ident, account: AccountInfo): F[Option[ItemData]] =
+      def findItem(id: Ident, collective: CollectiveId): F[Option[ItemData]] =
         store
-          .transact(QItem.findItem(id, account))
+          .transact(QItem.findItem(id, collective))
 
       def findDeleted(
           collective: CollectiveId,
@@ -149,14 +148,10 @@ object OItemSearch {
 
       def findAttachment(
           id: Ident,
-          account: AccountInfo
+          collective: CollectiveId
       ): F[Option[AttachmentData[F]]] =
         store
-          .transact(
-            whenAttachmentAccessible(id, account)(
-              RAttachment.findByIdAndCollective(id, account.collectiveId)
-            )
-          )
+          .transact(RAttachment.findByIdAndCollective(id, collective))
           .flatMap {
             case Some(ra) =>
               makeBinaryData(ra.fileId) { m =>
@@ -173,14 +168,10 @@ object OItemSearch {
 
       def findAttachmentSource(
           id: Ident,
-          account: AccountInfo
+          collective: CollectiveId
       ): F[Option[AttachmentSourceData[F]]] =
         store
-          .transact(
-            whenAttachmentAccessible(id, account)(
-              RAttachmentSource.findByIdAndCollective(id, account.collectiveId)
-            )
-          )
+          .transact(RAttachmentSource.findByIdAndCollective(id, collective))
           .flatMap {
             case Some(ra) =>
               makeBinaryData(ra.fileId) { m =>
@@ -197,14 +188,10 @@ object OItemSearch {
 
       def findAttachmentPreview(
           id: Ident,
-          account: AccountInfo
+          collective: CollectiveId
       ): F[Option[AttachmentPreviewData[F]]] =
         store
-          .transact(
-            whenAttachmentAccessible(id, account)(
-              RAttachmentPreview.findByIdAndCollective(id, account.collectiveId)
-            )
-          )
+          .transact(RAttachmentPreview.findByIdAndCollective(id, collective))
           .flatMap {
             case Some(ra) =>
               makeBinaryData(ra.fileId) { m =>
@@ -221,14 +208,10 @@ object OItemSearch {
 
       def findItemPreview(
           item: Ident,
-          account: AccountInfo
+          collective: CollectiveId
       ): F[Option[AttachmentPreviewData[F]]] =
         store
-          .transact(
-            whenAccessible(QItem.isAccessible(item, account))(
-              RAttachmentPreview.findByItemAndCollective(item, account.collectiveId)
-            )
-          )
+          .transact(RAttachmentPreview.findByItemAndCollective(item, collective))
           .flatMap {
             case Some(ra) =>
               makeBinaryData(ra.fileId) { m =>
@@ -245,14 +228,10 @@ object OItemSearch {
 
       def findAttachmentArchive(
           id: Ident,
-          account: AccountInfo
+          collective: CollectiveId
       ): F[Option[AttachmentArchiveData[F]]] =
         store
-          .transact(
-            whenAttachmentAccessible(id, account)(
-              RAttachmentArchive.findByIdAndCollective(id, account.collectiveId)
-            )
-          )
+          .transact(RAttachmentArchive.findByIdAndCollective(id, collective))
           .flatMap {
             case Some(ra) =>
               makeBinaryData(ra.fileId) { m =>
@@ -267,19 +246,6 @@ object OItemSearch {
               (None: Option[AttachmentArchiveData[F]]).pure[F]
           }
 
-      private def whenAccessible[A](
-          check: ConnectionIO[Boolean]
-      )(find: ConnectionIO[Option[A]]): ConnectionIO[Option[A]] =
-        check.flatMap {
-          case true  => find
-          case false => (None: Option[A]).pure[ConnectionIO]
-        }
-
-      private def whenAttachmentAccessible[A](id: Ident, account: AccountInfo)(
-          find: ConnectionIO[Option[A]]
-      ): ConnectionIO[Option[A]] =
-        whenAccessible(QAttachment.isAccessible(id, account))(find)
-
       private def makeBinaryData[A](fileId: FileKey)(f: FileMetadata => A): F[Option[A]] =
         OptionT(
           store.fileRepo
@@ -290,13 +256,9 @@ object OItemSearch {
 
       def findAttachmentMeta(
           id: Ident,
-          account: AccountInfo
+          collective: CollectiveId
       ): F[Option[RAttachmentMeta]] =
-        store.transact(
-          whenAttachmentAccessible(id, account)(
-            QAttachment.getAttachmentMeta(id, account.collectiveId)
-          )
-        )
+        store.transact(QAttachment.getAttachmentMeta(id, collective))
 
       def findFile(key: FileKey, collective: CollectiveId): F[Option[BinaryData[F]]] =
         if (key.collective != collective) (None: Option[BinaryData[F]]).pure[F]

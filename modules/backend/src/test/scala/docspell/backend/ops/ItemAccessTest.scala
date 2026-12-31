@@ -26,7 +26,8 @@ import emil.javamail.JavaMailEmil
 import emil.{MailAddress, SSLType}
 
 /** Items, attachments and download archives must not be available to other collectives,
-  * even if their id is known. Items in a folder are only available to its members.
+  * even if their id is known. Folders only hide items from the search: everyone in the
+  * collective can still open them by id.
   */
 class ItemAccessTest extends DatabaseTest {
 
@@ -54,24 +55,18 @@ class ItemAccessTest extends DatabaseTest {
     OItemSearch[IO](store).use { search =>
       for {
         owner <- createCollective(store, "items-a", "owner")
-        member <- createUser(store, owner, "member")
         colleague <- createUser(store, owner, "colleague")
         stranger <- createCollective(store, "items-b", "stranger")
 
-        folder <- store.transact(createFolder(owner, member))
+        folder <- store.transact(createFolder(owner))
         open <- createItem(store, owner, "open", None)
-        restricted <- createItem(store, owner, "restricted", folder.some)
+        inFolder <- createItem(store, owner, "in-folder", folder.some)
 
-        _ <- List(owner, member, colleague).traverse_(
-          assertAccess(search, open, _, expected = true)
-        )
-        _ <- List(owner, member).traverse_(
-          assertAccess(search, restricted, _, expected = true)
-        )
-        _ <- assertAccess(search, restricted, colleague, expected = false)
-        _ <- List(open, restricted).traverse_(
-          assertAccess(search, _, stranger, expected = false)
-        )
+        _ <- List(open, inFolder).traverse_ { id =>
+          assertAccess(search, id, owner, expected = true) *>
+            assertAccess(search, id, colleague, expected = true) *>
+            assertAccess(search, id, stranger, expected = false)
+        }
       } yield ()
     }
 
@@ -83,13 +78,17 @@ class ItemAccessTest extends DatabaseTest {
       expected: Boolean
   ): IO[Unit] =
     List(
-      "item" -> search.findItem(id, account).map(_.isDefined),
-      "item preview" -> search.findItemPreview(id, account).map(_.isDefined),
-      "attachment" -> search.findAttachment(id, account).map(_.isDefined),
-      "source" -> search.findAttachmentSource(id, account).map(_.isDefined),
-      "archive" -> search.findAttachmentArchive(id, account).map(_.isDefined),
-      "preview" -> search.findAttachmentPreview(id, account).map(_.isDefined),
-      "meta" -> search.findAttachmentMeta(id, account).map(_.isDefined)
+      "item" -> search.findItem(id, account.collectiveId).map(_.isDefined),
+      "item preview" -> search.findItemPreview(id, account.collectiveId).map(_.isDefined),
+      "attachment" -> search.findAttachment(id, account.collectiveId).map(_.isDefined),
+      "source" -> search.findAttachmentSource(id, account.collectiveId).map(_.isDefined),
+      "archive" -> search
+        .findAttachmentArchive(id, account.collectiveId)
+        .map(_.isDefined),
+      "preview" -> search
+        .findAttachmentPreview(id, account.collectiveId)
+        .map(_.isDefined),
+      "meta" -> search.findAttachmentMeta(id, account.collectiveId).map(_.isDefined)
     ).traverse_ { case (what, result) =>
       result.map(assertEquals(_, expected, s"$what of ${id.id} for ${account.login.id}"))
     }
@@ -116,7 +115,8 @@ class ItemAccessTest extends DatabaseTest {
       def assertSend(id: Ident, account: AccountInfo, expected: Boolean): IO[Unit] =
         mail
           .sendMail(
-            account,
+            account.userId,
+            account.collectiveId,
             connection,
             OMail.ItemMail(
               id,
@@ -137,21 +137,21 @@ class ItemAccessTest extends DatabaseTest {
 
       for {
         owner <- createCollective(store, "mails-a", "mail-owner")
-        member <- createUser(store, owner, "mail-member")
         colleague <- createUser(store, owner, "mail-colleague")
         stranger <- createCollective(store, "mails-b", "mail-stranger")
-        _ <- List(owner, member, colleague, stranger).traverse_(a =>
+        _ <- List(owner, colleague, stranger).traverse_(a =>
           mail.createSmtpSettings(a.userId, smtp)
         )
 
-        folder <- store.transact(createFolder(owner, member))
+        folder <- store.transact(createFolder(owner))
         open <- createItem(store, owner, "mail-open", None)
-        restricted <- createItem(store, owner, "mail-restricted", folder.some)
+        inFolder <- createItem(store, owner, "mail-in-folder", folder.some)
 
-        _ <- List(owner, member, colleague).traverse_(assertSend(open, _, true))
-        _ <- List(owner, member).traverse_(assertSend(restricted, _, true))
-        _ <- assertSend(restricted, colleague, false)
-        _ <- List(open, restricted).traverse_(assertSend(_, stranger, false))
+        _ <- List(open, inFolder).traverse_ { id =>
+          assertSend(id, owner, true) *>
+            assertSend(id, colleague, true) *>
+            assertSend(id, stranger, false)
+        }
       } yield ()
     }
 
@@ -256,16 +256,11 @@ class ItemAccessTest extends DatabaseTest {
       .as(in.copy(userId = user.uid, login = user.login))
   }
 
-  private def createFolder(
-      owner: AccountInfo,
-      member: AccountInfo
-  ): ConnectionIO[Ident] =
+  private def createFolder(owner: AccountInfo): ConnectionIO[Ident] =
     for {
       folder <- RFolder
-        .newFolder[ConnectionIO]("restricted", owner.collectiveId, owner.userId)
+        .newFolder[ConnectionIO]("folder", owner.collectiveId, owner.userId)
       _ <- RFolder.insert(folder)
-      m <- RFolderMember.newMember[ConnectionIO](folder.id, member.userId)
-      _ <- RFolderMember.insert(m)
     } yield folder.id
 
   /** Creates an item with one attachment, both with the same id. */

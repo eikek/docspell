@@ -47,13 +47,13 @@ object AttachmentRoutes {
     HttpRoutes.of {
       case HEAD -> Root / Ident(id) =>
         for {
-          fileData <- backend.itemSearch.findAttachment(id, user.account)
+          fileData <- backend.itemSearch.findAttachment(id, user.account.collectiveId)
           resp <- BinaryUtil.respondHead(dsl)(fileData)
         } yield resp
 
       case req @ GET -> Root / Ident(id) =>
         for {
-          fileData <- backend.itemSearch.findAttachment(id, user.account)
+          fileData <- backend.itemSearch.findAttachment(id, user.account.collectiveId)
           resp <- BinaryUtil.respond[F](dsl, req)(fileData)
         } yield resp
 
@@ -61,7 +61,7 @@ object AttachmentRoutes {
         for {
           fileData <- backend.itemSearch.findAttachmentSource(
             id,
-            user.account
+            user.account.collectiveId
           )
           resp <-
             fileData
@@ -73,7 +73,7 @@ object AttachmentRoutes {
         for {
           fileData <- backend.itemSearch.findAttachmentSource(
             id,
-            user.account
+            user.account.collectiveId
           )
           inm = req.headers.get[`If-None-Match`].flatMap(_.tags)
           matches = BinaryUtil.matchETag(fileData.map(_.meta), inm)
@@ -89,7 +89,7 @@ object AttachmentRoutes {
       case HEAD -> Root / Ident(id) / "archive" =>
         for {
           fileData <-
-            backend.itemSearch.findAttachmentArchive(id, user.account)
+            backend.itemSearch.findAttachmentArchive(id, user.account.collectiveId)
           resp <-
             fileData
               .map(data => withResponseHeaders(Ok())(data))
@@ -99,7 +99,7 @@ object AttachmentRoutes {
       case req @ GET -> Root / Ident(id) / "archive" =>
         for {
           fileData <-
-            backend.itemSearch.findAttachmentArchive(id, user.account)
+            backend.itemSearch.findAttachmentArchive(id, user.account.collectiveId)
           inm = req.headers.get[`If-None-Match`].flatMap(_.tags)
           matches = BinaryUtil.matchETag(fileData.map(_.meta), inm)
           resp <-
@@ -114,14 +114,14 @@ object AttachmentRoutes {
       case req @ GET -> Root / Ident(id) / "preview" =>
         for {
           fileData <-
-            backend.itemSearch.findAttachmentPreview(id, user.account)
+            backend.itemSearch.findAttachmentPreview(id, user.account.collectiveId)
           resp <- BinaryUtil.respondPreview(dsl, req)(fileData)
         } yield resp
 
       case HEAD -> Root / Ident(id) / "preview" =>
         for {
           fileData <-
-            backend.itemSearch.findAttachmentPreview(id, user.account)
+            backend.itemSearch.findAttachmentPreview(id, user.account.collectiveId)
           resp <- BinaryUtil.respondPreviewHead(dsl)(fileData)
         } yield resp
 
@@ -146,7 +146,7 @@ object AttachmentRoutes {
 
       case GET -> Root / Ident(id) / "meta" =>
         for {
-          rm <- backend.itemSearch.findAttachmentMeta(id, user.account)
+          rm <- backend.itemSearch.findAttachmentMeta(id, user.account.collectiveId)
           md = rm.map(Conversions.mkAttachmentMeta)
           resp <- md
             .map(Ok(_))
@@ -163,7 +163,7 @@ object AttachmentRoutes {
       case req @ POST -> Root / Ident(id) / "extracted-text" =>
         (for {
           itemId <- OptionT(
-            backend.itemSearch.findAttachment(id, user.account)
+            backend.itemSearch.findAttachment(id, user.account.collectiveId)
           ).map(_.ra.itemId)
           nn <- OptionT.liftF(req.as[OptionalText])
           newText = nn.text.getOrElse("").pure[F]
@@ -180,7 +180,7 @@ object AttachmentRoutes {
       case DELETE -> Root / Ident(id) / "extracted-text" =>
         (for {
           itemId <- OptionT(
-            backend.itemSearch.findAttachment(id, user.account)
+            backend.itemSearch.findAttachment(id, user.account.collectiveId)
           ).map(_.ra.itemId)
           _ <- OptionT.liftF(
             backend.attachment
@@ -194,7 +194,7 @@ object AttachmentRoutes {
       case GET -> Root / Ident(id) / "extracted-text" =>
         (for {
           meta <- OptionT(
-            backend.itemSearch.findAttachmentMeta(id, user.account)
+            backend.itemSearch.findAttachmentMeta(id, user.account.collectiveId)
           )
           resp <- OptionT.liftF(Ok(OptionalText(meta.content)))
         } yield resp)

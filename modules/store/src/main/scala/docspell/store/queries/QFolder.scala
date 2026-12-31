@@ -254,19 +254,6 @@ object QFolder {
     ).build.query[FolderItem].to[Vector]
   }
 
-  /** Restricts to items of the given collective that are either in no folder or in a
-    * folder the user is a member of.
-    */
-  def itemAccessCondition(
-      item: RItem.Table,
-      cid: CollectiveId,
-      userId: Ident
-  ): Condition =
-    item.cid === cid && or(
-      item.folder.isNull,
-      item.folder.in(findMemberFolderIds(cid, userId))
-    )
-
   /** Select all folder_id where the given account is member or owner. */
   def findMemberFolderIds(cid: CollectiveId, userId: Ident): Select = {
     val user = RUser.as("u")
