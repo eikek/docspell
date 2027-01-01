@@ -12,6 +12,14 @@ object QueryWildcard {
     apply(s.toLowerCase)
 
   def apply(value: String): String = {
+    def escapeLike(n: String) =
+      n.flatMap {
+        case '\\' => "\\\\"
+        case '%'  => "\\%"
+        case '_'  => "\\_"
+        case c    => c.toString
+      }
+
     def prefix(n: String) =
       if (n.startsWith("*")) s"%${n.substring(1)}"
       else n
@@ -20,7 +28,7 @@ object QueryWildcard {
       if (n.endsWith("*")) s"${n.dropRight(1)}%"
       else n
 
-    val res = prefix(suffix(value))
+    val res = prefix(suffix(escapeLike(value)))
     if (res == "%%") "%"
     else res
   }
