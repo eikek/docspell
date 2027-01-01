@@ -21,6 +21,7 @@ import docspell.restserver.http4s.ResponseGenerator
 import org.http4s._
 import org.http4s.circe.CirceEntityEncoder._
 import org.http4s.dsl.Http4sDsl
+import org.http4s.multipart.Multipart
 import org.log4s._
 
 object UploadRoutes {
@@ -79,6 +80,23 @@ object UploadRoutes {
     }
   }
 
+  /** The default of http4s is to drop everything after 50 parts without an error. Here
+    * the limit is much higher and exceeding it fails the request. All parts together use
+    * about 10M of memory, the rest is written to temporary files.
+    */
+  private[routes] def decodeMultipart[F[_]: Async: Files](
+      req: Request[F],
+      maxParts: Int = 10000
+  ): Resource[F, Multipart[F]] =
+    EntityDecoder
+      .mixedMultipartResourceTotalLimit(
+        maxTotalSizeBeforeWrite = 10 * 1024 * 1024,
+        maxParts = maxParts,
+        failOnLimit = true
+      )
+      .evalMap(_.decode(req, strict = false).value)
+      .rethrow
+
   private def submitFiles[F[_]: Async: Files](
       backend: BackendApp[F],
       cfg: Config,
@@ -92,15 +110,7 @@ object UploadRoutes {
   ): F[Response[F]] = {
     import dsl._
 
-    val decodeMultipart =
-      EntityDecoder
-        .mixedMultipartResource(
-          maxSizeBeforeWrite = 10 * 1024 * 1024
-        )
-        .evalMap(_.decode(req, strict = false).value)
-        .rethrow
-
-    decodeMultipart.use { multipart =>
+    decodeMultipart(req).use { multipart =>
       for {
         updata <- readMultipart(
           multipart,
