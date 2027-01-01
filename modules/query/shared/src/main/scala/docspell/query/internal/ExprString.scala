@@ -233,5 +233,5 @@ object ExprString {
     }
 
   private def quote(s: String): String =
-    s"\"$s\""
+    s"\"${StringUtil.escape('"', s)}\""
 }

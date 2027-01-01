@@ -41,6 +41,19 @@ class ExprStringTest extends FunSuite with ScalaCheckSuite {
     assertEquals(q, Expr.YearMacro(Attr.Date, 1990))
   }
 
+  test("escape quotes and backslashes") {
+    val fulltext = Expr.Fulltext("\"Date\";\"Amount\"")
+    val parsedFulltext = singleParse(exprString(fulltext))
+    assertEquals(parsedFulltext, fulltext)
+
+    val value = Expr.SimpleExpr(
+      Operator.Eq,
+      Property.StringProperty(Attr.ItemName, "a\\b\"c\nline")
+    )
+    val parsedValue = singleParse(exprString(value))
+    assertEquals(parsedValue, value)
+  }
+
   test("macro: daterange") {
     val range = Expr.DateRangeMacro(
       attr = Attr.Date,
