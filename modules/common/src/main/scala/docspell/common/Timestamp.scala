@@ -50,7 +50,7 @@ case class Timestamp(value: Instant) {
 
   def forFilename: String =
     DateTimeFormatter
-      .ofPattern("YYYY-MM-dd'T'HH-mm-ss")
+      .ofPattern("yyyy-MM-dd'T'HH-mm-ss")
       .format(value.atOffset(ZoneOffset.UTC))
 
   def <(other: Timestamp): Boolean =
