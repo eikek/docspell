@@ -25,6 +25,14 @@ class QueryWildcardTest extends FunSuite {
     assertEquals("%some other name%", QueryWildcard("*some other name*"))
   }
 
+  test("escape sql wildcard characters") {
+    assertEquals("\\%", QueryWildcard("%"))
+    assertEquals("\\_", QueryWildcard("_"))
+    assertEquals("100\\% \\_", QueryWildcard("100% _"))
+    assertEquals("\\\\", QueryWildcard("\\"))
+    assertEquals("%\\%foo\\_%", QueryWildcard("*%foo_*"))
+  }
+
   test("do not use multiple wildcards") {
     assertEquals("%", QueryWildcard("**"))
     assertEquals("%*%", QueryWildcard("***"))
