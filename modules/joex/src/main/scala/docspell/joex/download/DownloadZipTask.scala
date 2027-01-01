@@ -75,21 +75,23 @@ object DownloadZipTask {
       store: Store[F]
   ): Pipe[F, ItemFileMeta, (String, Stream[F, Byte])] =
     _.map { itemFile =>
-      val name = itemFile.fileName.getOrElse(itemFile.name)
-      val month =
-        DateTimeFormatter
-          .ofPattern("YYYY-MM")
-          .format(itemFile.date.toUtcDate)
-      val entry = itemFile.corrOrg
-        .map(_.name)
-        .orElse(itemFile.corrPerson.map(_.name))
-        .map(_.replace('/', '_'))
-        .map(folder => s"$month/$folder/$name")
-        .getOrElse(s"$month/$name")
-
       val bytes = store.fileRepo.getBytes(itemFile.fileMeta.id)
-      (entry, bytes)
+      (entryName(itemFile), bytes)
     }
+
+  def entryName(itemFile: ItemFileMeta): String = {
+    val name = itemFile.fileName.getOrElse(itemFile.name)
+    val month =
+      DateTimeFormatter
+        .ofPattern("yyyy-MM")
+        .format(itemFile.date.toUtcDate)
+    itemFile.corrOrg
+      .map(_.name)
+      .orElse(itemFile.corrPerson.map(_.name))
+      .map(_.replace('/', '_'))
+      .map(folder => s"$month/$folder/$name")
+      .getOrElse(s"$month/$name")
+  }
 
   def createRow[F[_]: Sync](
       summary: DownloadSummary,
