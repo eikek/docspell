@@ -29,6 +29,9 @@ object StringUtil {
   def quoted(q: Char): P[String] =
     Util.escapedString(q)
 
+  def escape(quoteChar: Char, str: String): String =
+    Util.escape(quoteChar, str)
+
   private object Util extends GenericStringUtil {
     lazy val decodeTable: Map[Char, Char] =
       Map(
