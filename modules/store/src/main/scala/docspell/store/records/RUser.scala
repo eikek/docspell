@@ -40,7 +40,8 @@ object RUser {
       collId: CollectiveId,
       password: Password,
       source: AccountSource,
-      created: Timestamp
+      created: Timestamp,
+      email: Option[String] = None
   ): RUser =
     RUser(
       id,
@@ -49,7 +50,7 @@ object RUser {
       password,
       UserState.Active,
       source,
-      None,
+      email,
       0,
       None,
       created

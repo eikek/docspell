@@ -104,7 +104,8 @@ object OSignup {
                 cid,
                 Password(""),
                 AccountSource.OpenId,
-                now
+                now,
+                data.email
               )
               _ <- OptionT(RUser.findByLogin(data.login, cid.some))
                 .map(_ => 1)

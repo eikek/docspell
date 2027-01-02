@@ -11,7 +11,8 @@ import docspell.common._
 final case class ExternalAccount(
     collName: Ident,
     login: Ident,
-    source: AccountSource
+    source: AccountSource,
+    email: Option[String] = None
 ) {
 
   def toAccountId: AccountId =
@@ -21,5 +22,8 @@ final case class ExternalAccount(
 object ExternalAccount {
   def apply(accountId: AccountId): ExternalAccount =
     ExternalAccount(accountId.collective, accountId.user, AccountSource.OpenId)
+
+  def apply(accountId: AccountId, email: Option[String]): ExternalAccount =
+    ExternalAccount(accountId.collective, accountId.user, AccountSource.OpenId, email)
 
 }
