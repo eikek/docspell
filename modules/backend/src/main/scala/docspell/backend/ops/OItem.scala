@@ -799,7 +799,18 @@ object OItem {
         def setDeletedState(items: Nel[Ident], collective: CollectiveId): F[Int] =
           for {
             n <- store.transact(RItem.setState(items, collective, ItemState.Deleted))
-            _ <- items.traverse(id => fts.removeItem(logger, id))
+            _ <- items.traverse_ { id =>
+              fts
+                .removeItem(logger, id)
+                .attempt
+                .flatMap {
+                  case Right(()) => ().pure[F]
+                  case Left(ex) =>
+                    logger.warn(
+                      s"Error removing item from full-text index: ${ex.getMessage}"
+                    )
+                }
+            }
           } yield n
 
         def getProposals(item: Ident, collective: CollectiveId): F[MetaProposalList] =
