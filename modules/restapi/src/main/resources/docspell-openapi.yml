@@ -30,7 +30,10 @@ servers:
 security: []
 
 paths:
-  /api/info/version:
+  /info/version:
+    servers:
+      - url: /api
+        description: Current host without the version prefix
     get:
       operationId: "api-info-version"
       tags: [ Information ]
