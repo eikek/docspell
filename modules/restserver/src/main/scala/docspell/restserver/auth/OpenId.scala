@@ -50,6 +50,12 @@ object OpenId {
       userInfo match {
         case Some(userJson) =>
           val extractColl = cfg.collectiveKey.find(userJson)
+          val email = UserInfoDecoder
+            .findSomeString("email")
+            .decodeJson(userJson)
+            .toOption
+            .map(_.trim)
+            .filter(_.nonEmpty)
 
           extractColl match {
             case ExtractResult.Failure(message) =>
@@ -59,7 +65,7 @@ object OpenId {
                 SeeOther(location)
 
             case ExtractResult.Account(accountId) =>
-              signUpAndLogin[F](backend)(config, accountId, location, baseUrl)
+              signUpAndLogin[F](backend)(config, accountId, email, location, baseUrl)
 
             case ExtractResult.Identifier(coll) =>
               Extractor.Lookup(cfg.userKey).find(userJson) match {
@@ -73,6 +79,7 @@ object OpenId {
                   signUpAndLogin[F](backend)(
                     config,
                     AccountId(coll, name),
+                    email,
                     location,
                     baseUrl
                   )
@@ -81,6 +88,7 @@ object OpenId {
                   signUpAndLogin[F](backend)(
                     config,
                     accountId.copy(collective = coll),
+                    email,
                     location,
                     baseUrl
                   )
@@ -97,6 +105,7 @@ object OpenId {
   )(
       cfg: Config,
       accountId: AccountId,
+      email: Option[String],
       location: Location,
       baseUrl: LenientUri
   ): F[Response[F]] = {
@@ -106,7 +115,7 @@ object OpenId {
 
     for {
       _ <- logger.debug(s"Setting up external account: ${accountId.asString}")
-      setup <- backend.signup.setupExternal(ExternalAccount(accountId))
+      setup <- backend.signup.setupExternal(ExternalAccount(accountId, email))
       res <- setup match {
         case SignupResult.Failure(ex) =>
           logger.error(ex)(s"Error when creating external account!") *>
